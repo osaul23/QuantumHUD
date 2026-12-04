@@ -1,0 +1,1903 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+
+  <!-- iOS Standalone Full-Screen Web App Meta -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Value Engine">
+  <meta name="theme-color" content="#000000">
+  <meta name="format-detection" content="telephone=no">
+
+  <title>Value Engine · V2.0</title>
+
+  <!-- Dynamic Apple Touch Icon & Favicon (Rendered from 3D Quantum Sphere on Boot) -->
+  <link id="apple-touch-icon-link" rel="apple-touch-icon" href="">
+  <link id="favicon-link" rel="icon" type="image/png" href="">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            oled: '#000000',
+            panel: '#09090B',
+            elevated: '#111114',
+            muted: '#71717A',
+            silver: '#A1A1AA'
+          },
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"SF Pro Text"', '"Helvetica Neue"', 'sans-serif'],
+            mono: ['"SF Mono"', 'ui-monospace', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --safe-top: env(safe-area-inset-top, 14px);
+      --safe-bottom: env(safe-area-inset-bottom, 22px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    input, textarea, pre, .selectable {
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #000000;
+      color: #FFFFFF;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overscroll-behavior-y: none;
+      min-height: 100dvh;
+      overflow-x: hidden;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Swiss Instrument Frame & Hairline Surfaces */
+    .stage-frame {
+      background: radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.045) 0%, rgba(0, 0, 0, 0) 64%), #050506;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 14px;
+    }
+
+    .slip-card {
+      background: #0A0A0C;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slip-card-active {
+      background: #0E0E11;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 12px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.85);
+    }
+
+    .slip-card-active::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: #FFFFFF;
+    }
+
+    .slip-card-standby::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    /* Static Architectural Tab Navigation (Zero Floating Pills) */
+    .arch-nav {
+      background: #000000;
+      border-top: 1px solid rgba(255, 255, 255, 0.10);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+    }
+
+    .nav-tab {
+      position: relative;
+      color: #52525B;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: color 0.16s ease;
+    }
+
+    .nav-tab.active {
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .nav-tab.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background: #FFFFFF;
+    }
+
+    /* Tactile Micro-Interaction */
+    .pressable {
+      transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.12s ease, background-color 0.16s ease;
+    }
+    .pressable:active {
+      transform: scale(0.975);
+      opacity: 0.85;
+    }
+
+    /* Precision Monochrome Slider */
+    input[type=range].precision-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 2px;
+      outline: none;
+    }
+
+    input[type=range].precision-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      background: #FFFFFF;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+      cursor: pointer;
+    }
+
+    /* View Transition */
+    .view-panel {
+      animation: fadeSlideIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    ::-webkit-scrollbar {
+      width: 0px;
+      height: 0px;
+    }
+  </style>
+</head>
+<body class="bg-black text-white selection:bg-white/20 selection:text-white">
+
+  <!-- ========================================================= -->
+  <!-- MONOCHROME TOAST BANNER                                   -->
+  <!-- ========================================================= -->
+  <div id="capsule-toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 -translate-y-3 transition-all duration-200" style="margin-top: var(--safe-top);">
+    <div class="px-4 py-2 rounded-md bg-white text-black shadow-2xl flex items-center gap-2 text-[11px] font-mono font-semibold uppercase tracking-wider">
+      <span class="w-1.5 h-1.5 bg-black"></span>
+      <span id="toast-message">COPIED</span>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MAIN APPLICATION SHELL                                    -->
+  <!-- ========================================================= -->
+  <div class="relative max-w-md mx-auto min-h-[100dvh] flex flex-col px-4" style="padding-top: max(12px, var(--safe-top)); padding-bottom: calc(36px + var(--safe-bottom));">
+
+    <!-- ======================================================= -->
+    <!-- TOP INSTRUMENT HEADER (V2.0 STAMP)                      -->
+    <!-- ======================================================= -->
+    <header class="flex items-center justify-between py-3 border-b border-white/[0.10]">
+      <div class="flex items-center gap-2">
+        <span class="text-[11px] font-semibold tracking-[0.24em] uppercase text-white">Value Engine</span>
+        <span class="px-1.5 py-0.5 rounded bg-white text-black font-mono text-[9px] font-bold tracking-wider">V2.0</span>
+      </div>
+
+      <div class="flex items-center gap-2 font-mono text-[11px] tabular">
+        <span id="header-regime-label" class="text-[#71717A] uppercase tracking-wider">Normal</span>
+        <span class="text-[#3F3F46]">/</span>
+        <span id="header-cycle-badge" class="text-white font-semibold">2026-W49</span>
+      </div>
+    </header>
+
+    <!-- ======================================================= -->
+    <!-- HERO INSTRUMENT STAGE: 3D QUANTUM SPHERE + HUD GRID     -->
+    <!-- ======================================================= -->
+    <section class="py-4 space-y-3">
+      <div class="stage-frame relative overflow-hidden">
+        <!-- Subtle Corner Calibration Reticles -->
+        <span class="pointer-events-none absolute top-2.5 left-3 font-mono text-[9px] text-[#3F3F46] tracking-widest uppercase">BUFFETT · 65/35</span>
+        <span class="pointer-events-none absolute top-2.5 right-3 font-mono text-[9px] text-[#3F3F46] tracking-widest uppercase">$100 / WK</span>
+
+        <!-- Interactive 3D Kinetic Sphere Canvas -->
+        <div class="relative mx-auto w-[236px] h-[236px] sm:w-[256px] sm:h-[256px] flex items-center justify-center pt-3">
+          <canvas id="quantum-sphere-canvas" class="w-full h-full cursor-grab active:cursor-grabbing touch-none"></canvas>
+
+          <!-- Scanning Countdown Overlay -->
+          <div id="sphere-scan-overlay" class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center opacity-0 transition-opacity duration-300">
+            <div class="px-4 py-2 rounded-md bg-black border border-white/25 text-center">
+              <div id="sphere-scan-timer" class="font-mono text-sm font-semibold text-white tabular">35s</div>
+              <div id="sphere-scan-label" class="text-[9px] tracking-[0.2em] uppercase text-[#A1A1AA] mt-0.5">Scanning</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3-Column Precision Telemetry Footer Inside Stage -->
+        <div class="grid grid-cols-3 divide-x divide-white/[0.08] border-t border-white/[0.08] bg-black/60 font-mono tabular">
+          <div class="px-3 py-2.5">
+            <div class="text-[9px] uppercase tracking-[0.16em] text-[#71717A]">Primary</div>
+            <div class="flex items-baseline gap-1.5 mt-0.5">
+              <span id="hero-primary-ticker" class="text-sm font-semibold text-white">MU</span>
+              <span id="hero-primary-score" class="text-[11px] text-[#A1A1AA]">84.78</span>
+            </div>
+          </div>
+          <div class="px-3 py-2.5">
+            <div class="text-[9px] uppercase tracking-[0.16em] text-[#71717A]">ATR Limit</div>
+            <div id="hero-primary-limit" class="text-sm font-semibold text-white mt-0.5">$692.54</div>
+          </div>
+          <div class="px-3 py-2.5 text-right">
+            <div class="text-[9px] uppercase tracking-[0.16em] text-[#71717A]">Vault</div>
+            <div id="hero-vault-stat" class="text-sm font-semibold text-white mt-0.5">$1.18</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sync & Scan Command Bar -->
+      <div class="grid grid-cols-2 gap-2.5">
+        <button onclick="pollNtfyStream(false)" class="pressable py-2.5 px-4 rounded-lg bg-[#0D0D10] border border-white/15 text-white text-xs font-mono uppercase tracking-wider flex items-center justify-center gap-2">
+          <svg id="sync-spinner" class="w-3.5 h-3.5 text-white/80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+            <path d="M3 3v5h5"></path>
+            <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
+            <path d="M16 16h5v5"></path>
+          </svg>
+          <span>Sync State</span>
+        </button>
+
+        <button onclick="triggerLiveGitHubScan()" class="pressable py-2.5 px-4 rounded-lg bg-white text-black text-xs font-mono font-semibold uppercase tracking-wider flex items-center justify-center">
+          <span>Run Scan</span>
+        </button>
+      </div>
+
+      <p id="hero-sub-status" class="text-center text-[10px] font-mono text-[#71717A] tracking-wide">
+        2026-W49 · $85 Equity / $15 Vault · Private Uplink Ready
+      </p>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- STATIC FULL-WIDTH ARCHITECTURAL NAVIGATION              -->
+    <!-- ======================================================= -->
+    <nav class="arch-nav grid grid-cols-4 mb-5 -mx-4 px-4">
+      <button onclick="switchView('slate')" id="seg-slate" class="nav-tab py-3 text-[10px] text-center active">
+        Slate
+      </button>
+      <button onclick="switchView('vault')" id="seg-vault" class="nav-tab py-3 text-[10px] text-center">
+        Vault
+      </button>
+      <button onclick="switchView('universe')" id="seg-universe" class="nav-tab py-3 text-[10px] text-center">
+        Moats
+      </button>
+      <button onclick="switchView('system')" id="seg-system" class="nav-tab py-3 text-[10px] text-center">
+        System
+      </button>
+    </nav>
+
+    <!-- ======================================================= -->
+    <!-- VIEW 1: SLATE (SWISS ORDER SLIPS)                       -->
+    <!-- ======================================================= -->
+    <main id="view-slate" class="view-panel space-y-3.5">
+
+      <!-- Routing Gate & Buffett Guardrails Card -->
+      <div class="slip-card p-4 space-y-3">
+        <div class="flex items-start justify-between gap-3">
+          <div class="space-y-1">
+            <div class="text-[10px] font-mono uppercase tracking-[0.16em] text-[#71717A]">Execution Routing</div>
+            <div class="text-xs font-semibold text-white tracking-tight" id="routing-gate-title">60/40 Cross-Theme Split Active</div>
+            <p id="routing-gate-desc" class="text-[11px] text-[#A1A1AA] leading-relaxed"></p>
+          </div>
+          <span id="routing-gate-badge" class="shrink-0 px-2.5 py-1 rounded bg-white text-black font-mono text-[11px] font-bold tabular">$51 / $34</span>
+        </div>
+
+        <div id="governance-strip" class="pt-2.5 border-t border-white/[0.08] flex items-start justify-between gap-3 text-[10px] font-mono">
+          <span class="uppercase tracking-[0.14em] text-[#52525B] shrink-0">Guardrails</span>
+          <span id="governance-strip-text" class="text-[#A1A1AA] text-right leading-relaxed">NVDA (Quarantine) · ASML (Non-ISA) · TSM (Non-ISA) · ISRG (25% Cap)</span>
+        </div>
+      </div>
+
+      <!-- Dynamic 3-Slot Order Slips -->
+      <div id="slate-cards-list" class="space-y-3"></div>
+
+      <!-- Collapsible Raw ntfy.sh Stream -->
+      <div class="slip-card">
+        <button onclick="toggleRawPayloadDrawer()" class="w-full px-4 py-3.5 flex items-center justify-between text-left">
+          <span class="text-[11px] font-mono uppercase tracking-[0.14em] text-[#A1A1AA]">Raw Broadcast Log</span>
+          <span id="raw-drawer-label" class="font-mono text-[10px] uppercase tracking-wider text-white">Inspect</span>
+        </button>
+
+        <div id="raw-payload-drawer" class="hidden border-t border-white/[0.08] px-4 py-3.5 space-y-3 bg-black">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-[10px] uppercase tracking-widest text-[#52525B]">ntfy.sh ASCII Payload</span>
+            <button onclick="copyRawBroadcast()" class="pressable px-2.5 py-1 rounded bg-white/10 text-white font-mono text-[10px] uppercase">
+              Copy
+            </button>
+          </div>
+          <pre id="raw-payload-pre" class="selectable font-mono text-[11px] text-[#A1A1AA] whitespace-pre-wrap leading-relaxed overflow-x-auto"></pre>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- ======================================================= -->
+    <!-- VIEW 2: VAULT ($100/WK, 20% CAP MONITOR & CRASH GATE)   -->
+    <!-- ======================================================= -->
+    <main id="view-vault" class="view-panel hidden space-y-3.5">
+
+      <!-- Capital Allocation Architecture ($100/Week) -->
+      <div class="slip-card p-5 space-y-4">
+        <div class="flex items-baseline justify-between">
+          <div>
+            <div class="text-[10px] font-mono uppercase tracking-[0.18em] text-[#71717A]">Weekly Calibration</div>
+            <div class="text-3xl font-semibold tracking-tight text-white mt-1 font-mono tabular">$100.00</div>
+          </div>
+          <span class="px-2 py-1 rounded bg-white/[0.06] border border-white/10 font-mono text-[10px] text-[#A1A1AA] tabular">
+            85% / 15%
+          </span>
+        </div>
+
+        <div class="space-y-2.5">
+          <div class="w-full h-1.5 bg-white/10 overflow-hidden flex gap-0.5">
+            <div class="h-full bg-white" style="width: 85%"></div>
+            <div class="h-full bg-[#52525B]" style="width: 15%"></div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 pt-1 font-mono tabular text-xs">
+            <div class="p-2.5 rounded-lg bg-black border border-white/[0.08]">
+              <div class="text-[9px] uppercase tracking-wider text-[#71717A]">Active Equity (85%)</div>
+              <div class="text-sm font-semibold text-white mt-0.5">$85.00 <span class="text-[10px] text-[#71717A]">($51 / $34)</span></div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-black border border-white/[0.08]">
+              <div class="text-[9px] uppercase tracking-wider text-[#71717A]">Dry Powder (15%)</div>
+              <div class="text-sm font-semibold text-white mt-0.5">+$15.00 <span class="text-[10px] text-[#71717A]">/ wk</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dry Powder Vault Reserve -->
+      <div class="slip-card p-5 space-y-4">
+        <div class="flex items-start justify-between">
+          <div>
+            <div class="text-[10px] font-mono uppercase tracking-[0.18em] text-[#71717A]">Dry Powder Vault</div>
+            <div id="vault-balance-display" class="text-3xl font-semibold tracking-tight text-white mt-1 font-mono tabular">$1.18</div>
+          </div>
+          <div class="text-right font-mono tabular">
+            <div class="text-[9px] uppercase tracking-wider text-[#71717A]">50% Crash Tranche</div>
+            <div id="vault-tranche-display" class="text-sm font-semibold text-white mt-1">+$0.59</div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between text-[11px] font-mono text-[#71717A] border-t border-white/[0.08] pt-3">
+          <span>Cadence: $15.00 / wk</span>
+          <span id="vault-weeks-display" class="text-white tabular">0 Weeks Reserved</span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2">
+          <button onclick="adjustVaultBalance(-15)" class="pressable py-2.5 rounded-lg bg-black border border-white/15 font-mono text-xs text-[#A1A1AA] hover:text-white tabular">
+            -$15
+          </button>
+          <button onclick="adjustVaultBalance(15)" class="pressable py-2.5 rounded-lg bg-white text-black font-mono text-xs font-semibold tabular">
+            +$15
+          </button>
+          <button onclick="toggleVaultCustomEdit()" class="pressable py-2.5 rounded-lg bg-black border border-white/15 font-mono text-xs text-white">
+            Set Exact
+          </button>
+        </div>
+
+        <div id="vault-custom-row" class="hidden pt-2 border-t border-white/[0.08] flex items-center gap-2">
+          <input id="vault-custom-input" type="number" step="5" min="0" placeholder="0.00" class="w-full px-3.5 py-2 rounded-lg bg-black border border-white/20 font-mono text-xs text-white focus:outline-none focus:border-white">
+          <button onclick="saveCustomVaultBalance()" class="pressable px-4 py-2 rounded-lg bg-white text-black font-mono text-xs font-semibold shrink-0">
+            Save
+          </button>
+        </div>
+      </div>
+
+      <!-- Live ISA Concentration & 20% Single-Stock Cap Monitor -->
+      <div class="slip-card p-5 space-y-4">
+        <div class="flex items-baseline justify-between">
+          <div>
+            <div class="text-[10px] font-mono uppercase tracking-[0.18em] text-[#71717A]">ISA Cap Monitor</div>
+            <div class="text-sm font-semibold text-white mt-0.5">20% Single-Stock Guardrail</div>
+          </div>
+          <span id="holdings-total-display" class="font-mono text-xs text-white font-semibold tabular">$512.65</span>
+        </div>
+
+        <div id="holdings-cap-list" class="space-y-3.5"></div>
+
+        <div class="flex items-center justify-between pt-2 border-t border-white/[0.08] font-mono text-[9px] uppercase tracking-wider text-[#52525B]">
+          <span>0%</span>
+          <span class="text-[#A1A1AA]">20% Hard Cap Line</span>
+          <span>40%+</span>
+        </div>
+      </div>
+
+      <!-- Interactive S&P 500 Crash Gate Simulator -->
+      <div id="crash-gate-card" class="slip-card p-5 space-y-4">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <div class="text-[10px] font-mono uppercase tracking-[0.18em] text-[#71717A]">S&amp;P 500 Crash Gate</div>
+            <div class="text-sm font-semibold text-white mt-0.5">-15.0% Drawdown Override</div>
+          </div>
+          <span id="crash-gate-pill" class="px-2 py-1 rounded bg-white/[0.06] border border-white/10 font-mono text-[9px] text-[#A1A1AA] uppercase tracking-widest">Standby</span>
+        </div>
+
+        <p class="text-xs text-[#A1A1AA] leading-relaxed">
+          Slide past <span class="text-white font-mono">-15.0%</span> to deploy <span class="text-white font-mono">50%</span> of your Dry Powder Vault alongside the <span class="text-white font-mono">$85.00</span> weekly base order.
+        </p>
+
+        <div class="space-y-3 pt-1">
+          <div class="flex items-center justify-between font-mono text-xs tabular">
+            <span class="text-[#71717A]">Simulated S&amp;P 500 Drawdown</span>
+            <span id="drawdown-readout" class="text-white font-semibold">-4.0%</span>
+          </div>
+
+          <input id="drawdown-slider" type="range" min="-25" max="0" step="0.5" value="-4.0" oninput="updateDrawdownSimulator(this.value)" class="precision-slider">
+
+          <div class="flex items-center justify-between font-mono text-[9px] uppercase tracking-wider text-[#52525B] tabular">
+            <span>-25.0%</span>
+            <span class="text-[#A1A1AA]">Trigger: -15.0%</span>
+            <span>0.0% ATH</span>
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-white/[0.08] flex items-baseline justify-between font-mono tabular">
+          <div>
+            <div class="text-[9px] uppercase tracking-wider text-[#71717A]">Resulting Weekly Order</div>
+            <div id="drawdown-breakdown" class="text-[11px] text-[#A1A1AA] mt-0.5">$85.00 Base + $0.00 Vault (+$15.00 Saved)</div>
+          </div>
+          <div id="drawdown-total-deploy" class="text-2xl font-semibold text-white">$85.00</div>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- ======================================================= -->
+    <!-- VIEW 3: MOATS (ELITE 15 STRUCTURAL UNIVERSE)            -->
+    <!-- ======================================================= -->
+    <main id="view-universe" class="view-panel hidden space-y-3.5">
+
+      <div class="slip-card p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-[0.14em] text-white">Elite 15 Moats</span>
+          <span class="font-mono text-[10px] text-[#71717A]">13 ISA · 2 GIA ADR</span>
+        </div>
+
+        <input id="universe-search" type="text" oninput="renderUniverseList()" placeholder="Search ticker, theme, or monopoly..." class="w-full px-3.5 py-2.5 rounded-lg bg-black border border-white/15 font-mono text-xs text-white placeholder-[#52525B] focus:outline-none focus:border-white/50">
+
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5 text-[10px] font-mono">
+          <button onclick="setUniverseFilter('All')" id="u-pill-All" class="u-pill px-2.5 py-1.5 rounded bg-white text-black font-semibold shrink-0">All</button>
+          <button onclick="setUniverseFilter('AI_Infra')" id="u-pill-AI_Infra" class="u-pill px-2.5 py-1.5 rounded bg-black text-[#A1A1AA] border border-white/10 shrink-0">AI_Infra</button>
+          <button onclick="setUniverseFilter('Grid_Power')" id="u-pill-Grid_Power" class="u-pill px-2.5 py-1.5 rounded bg-black text-[#A1A1AA] border border-white/10 shrink-0">Grid_Power</button>
+          <button onclick="setUniverseFilter('Cloud_Moat')" id="u-pill-Cloud_Moat" class="u-pill px-2.5 py-1.5 rounded bg-black text-[#A1A1AA] border border-white/10 shrink-0">Cloud_Moat</button>
+          <button onclick="setUniverseFilter('Cyber_Toll')" id="u-pill-Cyber_Toll" class="u-pill px-2.5 py-1.5 rounded bg-black text-[#A1A1AA] border border-white/10 shrink-0">Cyber_Toll</button>
+          <button onclick="setUniverseFilter('Healthcare')" id="u-pill-Healthcare" class="u-pill px-2.5 py-1.5 rounded bg-black text-[#A1A1AA] border border-white/10 shrink-0">Healthcare</button>
+          <button onclick="setUniverseFilter('Fin_Toll')" id="u-pill-Fin_Toll" class="u-pill px-2.5 py-1.5 rounded bg-black text-[#A1A1AA] border border-white/10 shrink-0">Fin_Toll</button>
+        </div>
+      </div>
+
+      <div id="universe-list-container" class="slip-card divide-y divide-white/[0.07]"></div>
+
+    </main>
+
+    <!-- ======================================================= -->
+    <!-- VIEW 4: SYSTEM (PRIVATE GITHUB UPLINK & SOURCE EXPORT)  -->
+    <!-- ======================================================= -->
+    <main id="view-system" class="view-panel hidden space-y-3.5">
+
+      <div class="slip-card p-5 space-y-4">
+        <div>
+          <div class="text-[10px] font-mono uppercase tracking-[0.18em] text-[#71717A]">Telemetry &amp; Automation</div>
+          <div class="text-base font-semibold text-white mt-0.5">Uplink Configuration</div>
+          <p class="text-xs text-[#A1A1AA] mt-1 leading-relaxed">
+            Stored locally on this iPhone. Syncs <span class="text-white font-mono">value_engine_state.json</span> from your private repo and dispatches scans via GitHub Actions.
+          </p>
+        </div>
+
+        <div class="space-y-3">
+          <div>
+            <label class="block text-[10px] font-mono uppercase tracking-wider text-[#71717A] mb-1.5">ntfy.sh Topic</label>
+            <input id="cfg-ntfy-topic" type="text" placeholder="tradingengine" class="w-full px-3.5 py-2.5 rounded-lg bg-black border border-white/15 font-mono text-xs text-white placeholder-[#52525B] focus:outline-none focus:border-white/50">
+          </div>
+
+          <div>
+            <label class="block text-[10px] font-mono uppercase tracking-wider text-[#71717A] mb-1.5">GitHub Repository (owner/repo)</label>
+            <input id="cfg-gh-repo" type="text" placeholder="osaul23/fridayvalueengine" class="w-full px-3.5 py-2.5 rounded-lg bg-black border border-white/15 font-mono text-xs text-white placeholder-[#52525B] focus:outline-none focus:border-white/50">
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label class="text-[10px] font-mono uppercase tracking-wider text-[#71717A]">Fine-Grained PAT (Contents + Actions)</label>
+              <button onclick="togglePatVisibility()" type="button" id="pat-toggle-label" class="font-mono text-[10px] uppercase tracking-wider text-white/70 hover:text-white">Show</button>
+            </div>
+            <input id="cfg-gh-pat" type="password" placeholder="github_pat_..." class="w-full px-3.5 py-2.5 rounded-lg bg-black border border-white/15 font-mono text-xs text-white placeholder-[#52525B] focus:outline-none focus:border-white/50">
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 pt-1">
+          <button onclick="saveSystemConfig()" class="pressable flex-1 py-2.5 rounded-lg bg-white text-black font-mono text-xs font-semibold uppercase tracking-wider">
+            Save &amp; Sync
+          </button>
+          <button onclick="restoreVerifiedBaseline()" class="pressable px-4 py-2.5 rounded-lg bg-black border border-white/15 font-mono text-xs text-[#A1A1AA] hover:text-white uppercase tracking-wider">
+            Reset W49
+          </button>
+        </div>
+      </div>
+
+      <!-- Single-File Export -->
+      <div class="slip-card p-5 space-y-3.5">
+        <div class="flex items-start justify-between">
+          <div>
+            <div class="text-[10px] font-mono uppercase tracking-[0.18em] text-[#71717A]">Standalone Deployment</div>
+            <div class="text-base font-semibold text-white mt-0.5">Single-File Export</div>
+          </div>
+          <span class="font-mono text-[10px] text-[#A1A1AA] px-2 py-1 rounded bg-black border border-white/10">
+            V2.0
+          </span>
+        </div>
+
+        <p class="text-xs text-[#A1A1AA] leading-relaxed">
+          Copy the self-contained HTML source for GitHub Pages (`osaul23/QuantumHUD`) or Cloudflare Pages.
+        </p>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="copyCompleteHtmlSource()" class="pressable py-2.5 px-4 rounded-lg bg-white text-black font-mono text-xs font-semibold uppercase tracking-wider">
+            Copy HTML
+          </button>
+          <button onclick="toggleSourceInspector()" class="pressable py-2.5 px-4 rounded-lg bg-black border border-white/15 font-mono text-xs text-white uppercase tracking-wider">
+            Inspect
+          </button>
+        </div>
+
+        <div id="source-inspector-box" class="hidden pt-2">
+          <textarea id="source-inspector-textarea" readonly rows="7" class="w-full p-3 rounded-lg bg-black border border-white/15 font-mono text-[10px] text-[#A1A1AA] focus:outline-none"></textarea>
+        </div>
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- APPLICATION LOGIC & 3D QUANTUM POINT-CLOUD SPHERE ENGINE  -->
+  <!-- ========================================================= -->
+  <script>
+    /*****************************************************************
+     * 1. $100/WEEK ENGINE CALIBRATION & VERIFIED W49 BASELINE
+     *****************************************************************/
+    const ENGINE_CONFIG = {
+      TOTAL_WEEKLY_USD: 100.00,
+      WEEKLY_EQUITY_USD: 85.00,
+      WEEKLY_DRY_POWDER_USD: 15.00,
+      MAX_POSITION_WEIGHT: 0.20,
+      TAPER_START_WEIGHT: 0.10
+    };
+
+    const DEFAULT_RAW_STREAM = `Week: 2026-W49 | Dry Powder Route: $15.00
+Routing: 60/40 Cross-Theme Split Active ($51 / $34)
+
+#1 MU (AI_Infra) | Score: 84.78
+  Limit: $692.54 (Spot: $726.32)
+  Order: $51.00 (~0.0736 shs)
+
+#2 MCO (Fin_Toll) | Score: 74.41
+  Limit: $486.20 (Spot: $492.21)
+  Order: $34.00 (~0.0699 shs)
+
+#3 AVGO (AI_Infra) | Score: 84.35
+  Limit: $307.85 (Spot: $317.79)
+  Order: $51.00 (~0.1657 shs)
+
+Guardrails Filtered: NVDA (Quarantine), ASML (Non-ISA), TSM (Non-ISA), ISRG (25% Cap)`;
+
+    const DEFAULT_HOLDINGS_USD = {
+      NVDA: 181.33,
+      ISRG: 128.74,
+      META: 82.32,
+      MU: 62.13,
+      ETN: 58.13
+    };
+
+    const DEFAULT_SLATE = {
+      cycle: '2026-W49',
+      isHold: false,
+      gateTitle: '60/40 Cross-Theme Split Active',
+      gateDesc: '60% ($51) routed to <span class="text-white font-mono">MU (AI_Infra)</span> and 40% ($34) to <span class="text-white font-mono">MCO (Fin_Toll)</span>. #3 stands by as slippage guard.',
+      skippedGovernance: ['NVDA (Quarantine)', 'ASML (Non-ISA)', 'TSM (Non-ISA)', 'ISRG (25% Cap)'],
+      rawStream: DEFAULT_RAW_STREAM,
+      candidates: [
+        {
+          rank: 1,
+          ticker: 'MU',
+          name: 'Micron Technology',
+          theme: 'AI_Infra',
+          score: '84.78',
+          limit: '692.54',
+          spot: '726.32',
+          allocation_usd: 51.00,
+          allocation: '$51.00',
+          shares: '~0.0736 shs',
+          roleLabel: 'Primary Target · 60% Split ($51)'
+        },
+        {
+          rank: 2,
+          ticker: 'MCO',
+          name: 'Moody’s Corporation',
+          theme: 'Fin_Toll',
+          score: '74.41',
+          limit: '486.20',
+          spot: '492.21',
+          allocation_usd: 34.00,
+          allocation: '$34.00',
+          shares: '~0.0699 shs',
+          roleLabel: 'Co-Target #2 · 40% Split ($34)'
+        },
+        {
+          rank: 3,
+          ticker: 'AVGO',
+          name: 'Broadcom Inc.',
+          theme: 'AI_Infra',
+          score: '84.35',
+          limit: '307.85',
+          spot: '317.79',
+          allocation_usd: 51.00,
+          allocation: '$51.00',
+          shares: '~0.1657 shs',
+          roleLabel: 'Standby Fallback · Slippage Guard'
+        }
+      ]
+    };
+
+    const ELITE_15_UNIVERSE = [
+      { ticker: 'NVDA',  name: 'NVIDIA Corporation',     category: 'AI_Infra',   maxFpe: 35, isa: true,  role: 'Parallel AI compute & CUDA software monopoly' },
+      { ticker: 'ASML',  name: 'ASML Holding',           category: 'AI_Infra',   maxFpe: 32, isa: false, role: '100% global monopoly on EUV lithography systems' },
+      { ticker: 'TSM',   name: 'Taiwan Semiconductor',   category: 'AI_Infra',   maxFpe: 28, isa: false, role: '90%+ advanced node silicon foundry tollbooth' },
+      { ticker: 'AVGO',  name: 'Broadcom Inc.',          category: 'AI_Infra',   maxFpe: 35, isa: true,  role: 'Custom AI ASICs & hyperscale switching fabric' },
+      { ticker: 'AMD',   name: 'Advanced Micro Devices', category: 'AI_Infra',   maxFpe: 38, isa: true,  role: 'EPYC server CPUs & Instinct AI accelerators' },
+      { ticker: 'MU',    name: 'Micron Technology',      category: 'AI_Infra',   maxFpe: 22, isa: true,  role: 'HBM3E/HBM4 high-bandwidth memory bottleneck' },
+      { ticker: 'VRT',   name: 'Vertiv Holdings',        category: 'AI_Infra',   maxFpe: 38, isa: true,  role: 'High-density liquid cooling & thermal management' },
+      { ticker: 'ETN',   name: 'Eaton Corporation',      category: 'Grid_Power', maxFpe: 34, isa: true,  role: 'Grid-scale electrical transformers & switchgear' },
+      { ticker: 'GOOGL', name: 'Alphabet Inc.',          category: 'Cloud_Moat', maxFpe: 26, isa: true,  role: 'Global search intent, YouTube & custom TPU stack' },
+      { ticker: 'META',  name: 'Meta Platforms',         category: 'Cloud_Moat', maxFpe: 28, isa: true,  role: '3.2B+ daily social graph & AI ad monetization' },
+      { ticker: 'PANW',  name: 'Palo Alto Networks',     category: 'Cyber_Toll', maxFpe: 50, isa: true,  role: 'Enterprise zero-trust network security tollbooth' },
+      { ticker: 'ISRG',  name: 'Intuitive Surgical',     category: 'Healthcare', maxFpe: 55, isa: true,  role: 'da Vinci robotic surgery global monopoly' },
+      { ticker: 'TMO',   name: 'Thermo Fisher',          category: 'Healthcare', maxFpe: 28, isa: true,  role: 'Mission-critical biopharma lab infrastructure' },
+      { ticker: 'V',     name: 'Visa Inc.',              category: 'Fin_Toll',   maxFpe: 30, isa: true,  role: 'Global consumer payment processing rails' },
+      { ticker: 'MCO',   name: 'Moody’s Corporation',    category: 'Fin_Toll',   maxFpe: 34, isa: true,  role: 'Global sovereign & corporate credit rating authority' }
+    ];
+
+    const UNIVERSE_BY_TICKER = Object.fromEntries(ELITE_15_UNIVERSE.map(item => [item.ticker, item]));
+
+    // Active State
+    let activeSlate = JSON.parse(JSON.stringify(DEFAULT_SLATE));
+    let holdingsUSD = JSON.parse(JSON.stringify(DEFAULT_HOLDINGS_USD));
+    let vaultReserveUSD = 1.18;
+    let activeUniverseCategory = 'All';
+    let scanTimerInterval = null;
+
+    // Safe UTF-8 Base64 Decoder (prevents Â· mojibake from GitHub Contents API)
+    function decodeBase64Utf8(b64) {
+      const cleaned = b64.replace(/\s/g, '');
+      const binary = atob(cleaned);
+      const bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
+      return new TextDecoder('utf-8').decode(bytes);
+    }
+
+    /*****************************************************************
+     * 2. 3D QUANTUM POINT-CLOUD SPHERE ENGINE (KINETIC FLYWHEEL)
+     *****************************************************************/
+    const sphereCanvas = document.getElementById('quantum-sphere-canvas');
+    sphereCanvas.style.touchAction = 'none';
+    const sCtx = sphereCanvas.getContext('2d');
+
+    const SPHERE_PHYS = {
+      BASE_IDLE_SPEED: 0.0036,
+      SENSITIVITY: 0.0022,
+      FLICK_BOOST: 1.55,
+      MAX_SPEED: 0.28,
+      FRICTION: 0.989,
+      TAP_SPIN_KICK: 0.036
+    };
+
+    const sphereParticles = [];
+    let rotX = 0.18;
+    let rotY = 0.0;
+    let velX = 0.0;
+    let velY = SPHERE_PHYS.BASE_IDLE_SPEED;
+    let spinDirY = 1;
+
+    let isDraggingSphere = false;
+    let dragStartX = 0;
+    let dragStartY = 0;
+    let lastMoveTime = 0;
+    let pointerDownTime = 0;
+    let totalDragDist = 0;
+    let instVelX = 0;
+    let instVelY = 0;
+
+    let sphereEnergy = 1.0;
+    let targetSphereEnergy = 1.0;
+    let rippleTime = -100;
+    let clockTime = 0;
+
+    function clampSphereVelocity() {
+      const speed = Math.hypot(velX, velY);
+      if (speed > SPHERE_PHYS.MAX_SPEED) {
+        const scale = SPHERE_PHYS.MAX_SPEED / speed;
+        velX *= scale;
+        velY *= scale;
+      }
+    }
+
+    function buildQuantumSphereParticles() {
+      sphereParticles.length = 0;
+
+      const latRings = 44;
+      for (let i = 1; i < latRings; i++) {
+        const phi = (Math.PI * i) / latRings;
+        const sinPhi = Math.sin(phi);
+        const cosPhi = Math.cos(phi);
+        const lonCount = Math.max(14, Math.round(74 * sinPhi));
+        for (let j = 0; j < lonCount; j++) {
+          const theta = (2 * Math.PI * j) / lonCount;
+          sphereParticles.push({
+            bx: sinPhi * Math.cos(theta),
+            by: cosPhi,
+            bz: sinPhi * Math.sin(theta),
+            layer: 0,
+            seed: (i * 0.37) + (j * 0.19),
+            size: 1.02
+          });
+        }
+      }
+
+      const coronaCount = 1550;
+      const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+      for (let i = 0; i < coronaCount; i++) {
+        const y = 1 - (i / (coronaCount - 1)) * 2;
+        const radiusAtY = Math.sqrt(Math.max(0, 1 - y * y));
+        const theta = goldenAngle * i;
+        sphereParticles.push({
+          bx: Math.cos(theta) * radiusAtY,
+          by: y,
+          bz: Math.sin(theta) * radiusAtY,
+          layer: 1,
+          seed: i * 0.137,
+          radialScatter: 0.985 + (Math.random() * 0.085),
+          size: 0.92 + (Math.random() * 0.62)
+        });
+      }
+
+      for (let i = 0; i < 24; i++) {
+        const theta = 2 * Math.PI * Math.random();
+        const phi = Math.acos(2 * Math.random() - 1);
+        const rScale = 0.68 + Math.random() * 0.26;
+        sphereParticles.push({
+          bx: rScale * Math.sin(phi) * Math.cos(theta),
+          by: rScale * Math.cos(phi),
+          bz: rScale * Math.sin(phi) * Math.sin(theta),
+          layer: 2,
+          seed: i * 1.7,
+          size: 1.8 + (Math.random() * 0.45)
+        });
+      }
+    }
+
+    function resizeSphereCanvas() {
+      const rect = sphereCanvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 3);
+      sphereCanvas.width = Math.round(rect.width * dpr);
+      sphereCanvas.height = Math.round(rect.height * dpr);
+      sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function triggerSphereRipple(energyBoost = 1.65) {
+      rippleTime = clockTime;
+      sphereEnergy = Math.max(sphereEnergy, energyBoost);
+    }
+
+    sphereCanvas.addEventListener('pointerdown', (e) => {
+      isDraggingSphere = true;
+      dragStartX = e.clientX;
+      dragStartY = e.clientY;
+      const now = performance.now();
+      pointerDownTime = now;
+      lastMoveTime = now;
+      totalDragDist = 0;
+      instVelX = 0;
+      instVelY = 0;
+      try { sphereCanvas.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+
+    sphereCanvas.addEventListener('pointermove', (e) => {
+      if (!isDraggingSphere) return;
+      const now = performance.now();
+      const dt = Math.max(now - lastMoveTime, 7);
+      const dx = e.clientX - dragStartX;
+      const dy = e.clientY - dragStartY;
+      dragStartX = e.clientX;
+      dragStartY = e.clientY;
+      lastMoveTime = now;
+      totalDragDist += Math.hypot(dx, dy);
+
+      rotY += dx * 0.0072;
+      rotX += dy * 0.0072;
+
+      const frameNorm = 16.67 / dt;
+      instVelY = instVelY * 0.35 + (dx * SPHERE_PHYS.SENSITIVITY * frameNorm) * 0.65;
+      instVelX = instVelX * 0.35 + (dy * SPHERE_PHYS.SENSITIVITY * frameNorm) * 0.65;
+
+      velY = velY * 0.58 + instVelY * 0.88;
+      velX = velX * 0.58 + instVelX * 0.88;
+
+      if (Math.abs(velY) > 0.001) spinDirY = Math.sign(velY);
+      clampSphereVelocity();
+    });
+
+    function handleSpherePointerUp() {
+      if (!isDraggingSphere) return;
+      isDraggingSphere = false;
+      const now = performance.now();
+
+      if (now - pointerDownTime < 240 && totalDragDist < 9) {
+        triggerSphereRipple(1.85);
+        velY += spinDirY * SPHERE_PHYS.TAP_SPIN_KICK;
+        clampSphereVelocity();
+        return;
+      }
+
+      if (now - lastMoveTime < 75) {
+        velY += instVelY * SPHERE_PHYS.FLICK_BOOST;
+        velX += instVelX * SPHERE_PHYS.FLICK_BOOST;
+        if (Math.abs(velY) > 0.001) spinDirY = Math.sign(velY);
+        clampSphereVelocity();
+      }
+    }
+
+    sphereCanvas.addEventListener('pointerup', handleSpherePointerUp);
+    sphereCanvas.addEventListener('pointercancel', handleSpherePointerUp);
+
+    function renderQuantumSphereFrame() {
+      const width = sphereCanvas.clientWidth || 240;
+      const height = sphereCanvas.clientHeight || 240;
+      const cx = width / 2;
+      const cy = height / 2;
+
+      const currentSpeed = Math.hypot(velX, velY);
+      const speedRatio = Math.min(currentSpeed / SPHERE_PHYS.MAX_SPEED, 1.0);
+      const baseRadius = Math.min(width, height) * 0.39 * (1 + speedRatio * 0.045);
+
+      sCtx.clearRect(0, 0, width, height);
+
+      clockTime += 0.016 * (sphereEnergy + speedRatio * 1.15);
+      sphereEnergy += (targetSphereEnergy - sphereEnergy) * 0.04;
+
+      if (!isDraggingSphere) {
+        rotY += velY * sphereEnergy;
+        rotX += velX;
+        velX *= SPHERE_PHYS.FRICTION;
+        const targetIdleY = spinDirY * SPHERE_PHYS.BASE_IDLE_SPEED;
+        velY = targetIdleY + (velY - targetIdleY) * SPHERE_PHYS.FRICTION;
+      }
+
+      const cosY = Math.cos(rotY);
+      const sinY = Math.sin(rotY);
+      const cosX = Math.cos(rotX);
+      const sinX = Math.sin(rotX);
+
+      const timeSinceRipple = clockTime - rippleTime;
+      const rippleActive = timeSinceRipple >= 0 && timeSinceRipple < 2.6;
+
+      for (let i = 0; i < sphereParticles.length; i++) {
+        const p = sphereParticles[i];
+        const x1 = p.bx * cosY - p.bz * sinY;
+        const z1 = p.bz * cosY + p.bx * sinY;
+        const y1 = p.by * cosX - z1 * sinX;
+        const z2 = z1 * cosX + p.by * sinX;
+
+        const r2dNorm = Math.min(1.15, Math.hypot(x1, y1));
+        const absNz = Math.abs(z2);
+
+        const waveA = Math.sin(x1 * 6.5 + y1 * 5.5 + clockTime * 1.4 + p.seed);
+        const waveB = Math.cos(y1 * 8.0 - z2 * 6.0 - clockTime * 1.1);
+        const waveC = Math.sin(z2 * 10.0 + x1 * 7.0 + clockTime * 0.9);
+        const harmonicNoise = (waveA * 0.45 + waveB * 0.35 + waveC * 0.20);
+
+        let rippleOffset = 0;
+        if (rippleActive) {
+          const distFromWave = Math.abs((y1 + 1) - (timeSinceRipple * 1.35));
+          if (distFromWave < 0.35) {
+            rippleOffset = Math.cos((distFromWave / 0.35) * (Math.PI / 2)) * 0.055;
+          }
+        }
+
+        let radialScale = 1.0;
+        let alpha = 0.2;
+        let dotSize = p.size;
+
+        if (p.layer === 0) {
+          radialScale = 1.0 + harmonicNoise * 0.028 * (sphereEnergy + speedRatio * 0.45) + rippleOffset;
+          const limbFactor = Math.pow(Math.max(0, 1 - absNz), 2.15);
+          alpha = (0.13 + limbFactor * 0.68 + speedRatio * 0.14) * (z2 > 0 ? 1.0 : 0.58);
+          dotSize = 0.92 + limbFactor * 0.52;
+        } else if (p.layer === 1) {
+          if (r2dNorm < 0.58 && (i % 3 !== 0)) continue;
+          const rimConcentration = Math.pow(Math.min(1, r2dNorm), 2.4);
+          radialScale = (p.radialScatter || 1.0) + harmonicNoise * (0.045 + 0.055 * rimConcentration) * (sphereEnergy + speedRatio * 0.6) + rippleOffset * 1.3;
+          const limbGlow = Math.pow(Math.max(0, 1 - absNz * 0.85), 2.6);
+          alpha = 0.08 + limbGlow * 0.86 + speedRatio * 0.12;
+          dotSize = p.size * (0.85 + limbGlow * 0.65);
+        } else {
+          radialScale = 1.0 + harmonicNoise * 0.02 + rippleOffset;
+          alpha = 0.78 + 0.22 * Math.sin(clockTime * 2.5 + p.seed);
+          dotSize = p.size * (1 + speedRatio * 0.15);
+        }
+
+        const px = cx + x1 * baseRadius * radialScale;
+        const py = cy + y1 * baseRadius * radialScale;
+
+        sCtx.fillStyle = `rgba(255, 255, 255, ${Math.min(0.98, Math.max(0.05, alpha)).toFixed(3)})`;
+        sCtx.beginPath();
+        sCtx.arc(px, py, dotSize, 0, Math.PI * 2);
+        sCtx.fill();
+      }
+
+      requestAnimationFrame(renderQuantumSphereFrame);
+    }
+
+    /*****************************************************************
+     * 3. DYNAMIC APPLE TOUCH ICON GENERATOR
+     *****************************************************************/
+    function generateQuantumSphereTouchIcon() {
+      try {
+        const iconCanvas = document.createElement('canvas');
+        iconCanvas.width = 180;
+        iconCanvas.height = 180;
+        const ctx = iconCanvas.getContext('2d');
+        ctx.fillStyle = '#000000';
+        ctx.fillRect(0, 0, 180, 180);
+
+        for (let i = 0; i < sphereParticles.length; i++) {
+          const p = sphereParticles[i];
+          const r2d = Math.hypot(p.bx, p.by);
+          const absZ = Math.abs(p.bz);
+          const noise = Math.sin(p.bx * 7 + p.by * 6 + p.seed) * 0.05;
+          const scale = p.layer === 1 ? 1.02 + noise : 1.0 + noise * 0.4;
+          const limb = Math.pow(Math.max(0, 1 - absZ), 2.1);
+          const alpha = p.layer === 2 ? 0.95 : Math.min(0.95, 0.14 + limb * 0.78 + (r2d > 0.85 ? 0.25 : 0));
+
+          ctx.fillStyle = `rgba(255, 255, 255, ${alpha.toFixed(2)})`;
+          ctx.beginPath();
+          ctx.arc(90 + p.bx * 64 * scale, 90 + p.by * 64 * scale, p.layer === 2 ? 1.6 : 0.95, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        const dataUrl = iconCanvas.toDataURL('image/png');
+        document.getElementById('apple-touch-icon-link').href = dataUrl;
+        document.getElementById('favicon-link').href = dataUrl;
+      } catch (e) {}
+    }
+
+    /*****************************************************************
+     * 4. PORTFOLIO WEIGHTS & VIEW 1: SLATE RENDERER
+     *****************************************************************/
+    function getHoldingsTotal() {
+      return Object.values(holdingsUSD || {}).reduce((acc, v) => {
+        const n = Number(v);
+        return acc + (!isNaN(n) && n > 0 ? n : 0);
+      }, 0);
+    }
+
+    function getTickerWeightPct(ticker) {
+      const total = getHoldingsTotal();
+      if (total <= 0) return 0;
+      const val = Number((holdingsUSD || {})[ticker] || 0);
+      return !isNaN(val) && val > 0 ? (val / total) * 100 : 0;
+    }
+
+    function normalizeCandidate(item, idx, totalCandidates = 3) {
+      const rank = item.rank || (idx + 1);
+      const ticker = (item.ticker || 'MU').toUpperCase();
+      const uInfo = UNIVERSE_BY_TICKER[ticker] || { name: `${ticker} Corp.`, category: 'AI_Infra' };
+      const rawScore = item.score !== undefined ? item.score : (item.mos_score !== undefined ? item.mos_score : '0.00');
+      const rawLimit = item.limit !== undefined ? item.limit : (item.limit_price !== undefined ? item.limit_price : '0.00');
+      const rawSpot = item.spot !== undefined ? item.spot : (item.spot_price !== undefined ? item.spot_price : '0.00');
+
+      const numScore = parseFloat(rawScore);
+      const numLimit = parseFloat(String(rawLimit).replace(/[^0-9.]/g, ''));
+      const numSpot = parseFloat(String(rawSpot).replace(/[^0-9.]/g, ''));
+
+      const defaultPrimary = +(ENGINE_CONFIG.WEEKLY_EQUITY_USD * 0.60).toFixed(2);
+      const defaultSecondary = +(ENGINE_CONFIG.WEEKLY_EQUITY_USD * 0.40).toFixed(2);
+
+      let allocNum = ENGINE_CONFIG.WEEKLY_EQUITY_USD;
+      if (typeof item.allocation_usd === 'number' && !isNaN(item.allocation_usd)) {
+        allocNum = item.allocation_usd;
+      } else if (item.allocation) {
+        const parsedAlloc = parseFloat(String(item.allocation).replace(/[^0-9.]/g, ''));
+        if (!isNaN(parsedAlloc) && parsedAlloc > 0) allocNum = parsedAlloc;
+      } else if (totalCandidates >= 2) {
+        allocNum = rank === 1 ? defaultPrimary : defaultSecondary;
+      }
+
+      const discountPct = (!isNaN(numSpot) && numSpot > 0 && !isNaN(numLimit))
+        ? (((numLimit - numSpot) / numSpot) * 100)
+        : 0;
+
+      const formattedAlloc = `$${allocNum.toFixed(2)}`;
+      const computedShares = (!isNaN(numLimit) && numLimit > 0)
+        ? `~${(allocNum / numLimit).toFixed(4)} shs`
+        : 'Active';
+
+      return {
+        rank,
+        ticker,
+        name: item.name || uInfo.name,
+        theme: item.theme || uInfo.category || 'AI_Infra',
+        score: !isNaN(numScore) ? numScore.toFixed(2) : String(rawScore),
+        limit: !isNaN(numLimit) ? numLimit.toFixed(2) : String(rawLimit),
+        spot: !isNaN(numSpot) ? numSpot.toFixed(2) : String(rawSpot),
+        discountStr: `${discountPct.toFixed(1)}% vs spot`,
+        allocation_usd: allocNum,
+        allocation: item.allocation || formattedAlloc,
+        shares: item.shares || computedShares,
+        weightPct: typeof item.weight_pct === 'number' ? item.weight_pct : getTickerWeightPct(ticker),
+        roleLabel: item.roleLabel || (
+          rank === 1 ? `Primary Target · 60% Split ($${allocNum.toFixed(0)})` :
+          rank === 2 ? `Co-Target #2 · 40% Split ($${allocNum.toFixed(0)})` :
+          'Standby Fallback · Slippage Guard'
+        )
+      };
+    }
+
+    function renderSlateView(customSlate) {
+      const slate = customSlate || activeSlate || DEFAULT_SLATE;
+      const container = document.getElementById('slate-cards-list');
+      if (!container) return;
+
+      const cycleText = String(slate.cycle || '2026-W49').replace(/^Week\s+/i, '');
+      document.getElementById('header-cycle-badge').textContent = cycleText;
+      document.getElementById('hero-vault-stat').textContent = `$${vaultReserveUSD.toFixed(2)}`;
+
+      // Guardrails Filtered Strip
+      const govStrip = document.getElementById('governance-strip');
+      const govText = document.getElementById('governance-strip-text');
+      const skipped = Array.isArray(slate.skippedGovernance) ? slate.skippedGovernance : [];
+      if (skipped.length > 0) {
+        govStrip.classList.remove('hidden');
+        govText.textContent = skipped.join(' · ');
+      } else {
+        govStrip.classList.add('hidden');
+      }
+
+      document.getElementById('raw-payload-pre').textContent = slate.rawStream || DEFAULT_RAW_STREAM;
+
+      // Explicit HOLD State Handling
+      if (slate.isHold || (Array.isArray(slate.candidates) && slate.candidates.length === 0)) {
+        document.getElementById('hero-primary-ticker').textContent = 'HOLD';
+        document.getElementById('hero-primary-score').textContent = '—';
+        document.getElementById('hero-primary-limit').textContent = '$100 Vault';
+        document.getElementById('routing-gate-title').textContent = slate.gateTitle || '100% Cash Preservation (HOLD)';
+        document.getElementById('routing-gate-desc').innerHTML = slate.gateDesc || 'No ISA-eligible moats cleared Buffett quality and 20% cap guardrails. Full $100.00 routed to Dry Powder Vault.';
+        document.getElementById('routing-gate-badge').textContent = 'HOLD';
+
+        container.innerHTML = `
+          <div class="slip-card p-5 text-center space-y-1.5">
+            <div class="font-mono text-xs uppercase tracking-[0.18em] text-white">Capital Preserved</div>
+            <p class="text-xs text-[#A1A1AA]">Full $${ENGINE_CONFIG.TOTAL_WEEKLY_USD.toFixed(2)} weekly tranche held in cash reserve.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const rawCandidates = (slate.candidates && slate.candidates.length > 0)
+        ? slate.candidates
+        : DEFAULT_SLATE.candidates;
+
+      const normalized = rawCandidates.slice(0, 3).map((c, idx) =>
+        normalizeCandidate(c, idx, rawCandidates.length)
+      );
+
+      if (normalized[0]) {
+        document.getElementById('hero-primary-ticker').textContent = normalized[0].ticker;
+        document.getElementById('hero-primary-score').textContent = normalized[0].score;
+        document.getElementById('hero-primary-limit').textContent = `$${normalized[0].limit}`;
+      }
+
+      const c1 = normalized[0];
+      const c2 = normalized[1];
+      const isSplitActive = normalized.length >= 2 && c1.allocation_usd > c2.allocation_usd;
+
+      const computedTitle = slate.gateTitle || (
+        isSplitActive
+          ? (c1.theme !== c2.theme ? '60/40 Cross-Theme Split Active' : '60/40 Single-Stock Cap Active')
+          : '100% Single-Target Allocation'
+      );
+
+      const computedDesc = slate.gateDesc || (
+        isSplitActive
+          ? `60% ($${c1.allocation_usd.toFixed(0)}) routed to <span class="text-white font-mono">${c1.ticker} (${c1.theme})</span> and 40% ($${c2.allocation_usd.toFixed(0)}) to <span class="text-white font-mono">${c2.ticker} (${c2.theme})</span>. #3 stands by as slippage guard.`
+          : `Single moat cleared conviction floor. Full $${c1.allocation_usd.toFixed(2)} routed to #1.`
+      );
+
+      document.getElementById('routing-gate-title').textContent = computedTitle;
+      document.getElementById('routing-gate-desc').innerHTML = computedDesc;
+      document.getElementById('routing-gate-badge').textContent = isSplitActive
+        ? `$${c1.allocation_usd.toFixed(0)} / $${c2.allocation_usd.toFixed(0)}`
+        : `$${c1.allocation_usd.toFixed(0)}`;
+
+      // Render Swiss Order Slips
+      container.innerHTML = normalized.map((item) => {
+        const isActiveOrder = item.rank === 1 || (isSplitActive && item.rank === 2);
+        const cardClass = isActiveOrder ? 'slip-card-active' : 'slip-card slip-card-standby opacity-75';
+        const rankBadge = isActiveOrder
+          ? 'bg-white text-black font-bold'
+          : 'bg-white/10 text-[#A1A1AA] font-medium';
+        const wtLabel = item.weightPct > 0 ? `${item.weightPct.toFixed(1)}% WT` : 'NEW POS';
+
+        return `
+          <div class="${cardClass} p-4 pl-5 space-y-3.5">
+            <div class="flex items-start justify-between gap-2">
+              <div class="space-y-0.5 min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="px-1.5 py-0.5 rounded text-[10px] font-mono ${rankBadge}">0${item.rank}</span>
+                  <span class="font-mono text-base font-bold text-white tracking-tight">${item.ticker}</span>
+                  <span class="text-xs text-[#A1A1AA] truncate">${item.name}</span>
+                </div>
+                <div class="text-[11px] text-[#71717A]">${item.roleLabel}</div>
+              </div>
+
+              <div class="text-right shrink-0 font-mono tabular">
+                <div class="text-xs font-semibold text-white">${item.score}</div>
+                <div class="text-[9px] uppercase tracking-wider text-[#71717A] mt-0.5">${item.theme} · ${wtLabel}</div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 pt-3 border-t border-white/[0.08] font-mono tabular">
+              <div>
+                <div class="text-[9px] uppercase tracking-[0.14em] text-[#71717A]">ATR Limit</div>
+                <div class="text-base font-semibold text-white mt-0.5">$${item.limit}</div>
+                <div class="text-[10px] text-[#71717A]">${item.discountStr}</div>
+              </div>
+              <div>
+                <div class="text-[9px] uppercase tracking-[0.14em] text-[#71717A]">Spot</div>
+                <div class="text-sm text-[#A1A1AA] mt-1">$${item.spot}</div>
+              </div>
+              <div class="text-right">
+                <div class="text-[9px] uppercase tracking-[0.14em] text-[#71717A]">Order</div>
+                <div class="text-base font-semibold text-white mt-0.5">${item.allocation}</div>
+                <div class="text-[10px] text-[#71717A]">${item.shares}</div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 pt-0.5">
+              <button onclick="copyLimitToClipboard('${item.limit}', '${item.ticker}')" class="pressable flex-1 py-2.5 px-3 rounded-lg ${isActiveOrder ? 'bg-white text-black font-semibold' : 'bg-white/10 text-white font-medium'} text-xs font-mono tracking-tight">
+                Copy Limit $${item.limit}
+              </button>
+              <button onclick="copyFullTicketLine('${item.ticker}', '${item.limit}', '${item.allocation}', '${item.shares}')" class="pressable py-2.5 px-3.5 rounded-lg bg-black border border-white/15 text-[11px] text-[#A1A1AA] hover:text-white font-mono uppercase">
+                Ticket
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /*****************************************************************
+     * 5. VIEW 2: VAULT, 20% CAP MONITOR & CRASH GATE
+     *****************************************************************/
+    function renderHoldingsCapMonitor() {
+      const container = document.getElementById('holdings-cap-list');
+      const totalEl = document.getElementById('holdings-total-display');
+      if (!container) return;
+
+      const total = getHoldingsTotal();
+      totalEl.textContent = `$${total.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+      const entries = Object.entries(holdingsUSD || {})
+        .map(([ticker, usd]) => ({ ticker, usd: Number(usd) || 0 }))
+        .filter(x => x.usd > 0)
+        .sort((a, b) => b.usd - a.usd);
+
+      if (entries.length === 0) {
+        container.innerHTML = `<div class="text-xs text-[#71717A] font-mono">No holdings_usd synced yet.</div>`;
+        return;
+      }
+
+      container.innerHTML = entries.map(item => {
+        const pct = total > 0 ? (item.usd / total) * 100 : 0;
+        const barWidth = Math.min(100, (pct / 40) * 100);
+        const isCapped = pct >= ENGINE_CONFIG.MAX_POSITION_WEIGHT * 100;
+        const isTaper = !isCapped && pct > ENGINE_CONFIG.TAPER_START_WEIGHT * 100;
+        const statusTag = isCapped ? 'CAPPED' : isTaper ? 'TAPER' : 'OPEN';
+        const barFill = isCapped ? 'bg-white' : 'bg-[#71717A]';
+
+        return `
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between font-mono text-xs tabular">
+              <div class="flex items-center gap-2">
+                <span class="font-semibold text-white">${item.ticker}</span>
+                <span class="px-1.5 py-0.5 rounded bg-black border border-white/10 text-[9px] tracking-wider ${isCapped ? 'text-white' : 'text-[#71717A]'}">${statusTag}</span>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <span class="text-[#71717A]">$${item.usd.toFixed(2)}</span>
+                <span class="font-semibold w-11 text-right ${isCapped ? 'text-white' : 'text-[#A1A1AA]'}">${pct.toFixed(1)}%</span>
+              </div>
+            </div>
+            <div class="relative w-full h-1.5 bg-white/[0.08] overflow-hidden">
+              <div class="h-full ${barFill}" style="width: ${barWidth.toFixed(1)}%"></div>
+              <div class="absolute top-0 bottom-0 left-1/2 w-[1px] bg-white/60"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderVaultView() {
+      const storedVault = localStorage.getItem('ve_minimal_vault_usd');
+      if (storedVault !== null && !isNaN(parseFloat(storedVault))) {
+        vaultReserveUSD = parseFloat(storedVault);
+      }
+
+      const halfTranche = +(vaultReserveUSD * 0.5).toFixed(2);
+      const weeksReserved = Math.max(0, Math.round(vaultReserveUSD / ENGINE_CONFIG.WEEKLY_DRY_POWDER_USD));
+
+      document.getElementById('vault-balance-display').textContent =
+        `$${vaultReserveUSD.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      document.getElementById('hero-vault-stat').textContent = `$${vaultReserveUSD.toFixed(2)}`;
+      document.getElementById('vault-tranche-display').textContent =
+        `+$${halfTranche.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      document.getElementById('vault-weeks-display').textContent =
+        `${weeksReserved} Week${weeksReserved === 1 ? '' : 's'} Reserved`;
+
+      renderHoldingsCapMonitor();
+      updateDrawdownSimulator(document.getElementById('drawdown-slider').value);
+    }
+
+    function adjustVaultBalance(delta) {
+      vaultReserveUSD = Math.max(0, +(vaultReserveUSD + delta).toFixed(2));
+      localStorage.setItem('ve_minimal_vault_usd', String(vaultReserveUSD));
+      renderVaultView();
+      triggerSphereRipple(1.5);
+      showCapsuleToast(`VAULT $${vaultReserveUSD.toFixed(2)}`);
+    }
+
+    function toggleVaultCustomEdit() {
+      const row = document.getElementById('vault-custom-row');
+      row.classList.toggle('hidden');
+      document.getElementById('vault-custom-input').value = vaultReserveUSD;
+    }
+
+    function saveCustomVaultBalance() {
+      const val = parseFloat(document.getElementById('vault-custom-input').value);
+      if (!isNaN(val) && val >= 0) {
+        vaultReserveUSD = +val.toFixed(2);
+        localStorage.setItem('ve_minimal_vault_usd', String(vaultReserveUSD));
+        document.getElementById('vault-custom-row').classList.add('hidden');
+        renderVaultView();
+        triggerSphereRipple(1.6);
+        showCapsuleToast(`VAULT SET $${vaultReserveUSD.toFixed(2)}`);
+      }
+    }
+
+    function updateDrawdownSimulator(val) {
+      const drawdown = parseFloat(val);
+      const isOverride = drawdown <= -15.0;
+      const baseEq = ENGINE_CONFIG.WEEKLY_EQUITY_USD;
+      const weeklyVault = ENGINE_CONFIG.WEEKLY_DRY_POWDER_USD;
+
+      const cardEl = document.getElementById('crash-gate-card');
+      const pillEl = document.getElementById('crash-gate-pill');
+      const readoutEl = document.getElementById('drawdown-readout');
+      const breakdownEl = document.getElementById('drawdown-breakdown');
+      const totalEl = document.getElementById('drawdown-total-deploy');
+      const headerRegimeEl = document.getElementById('header-regime-label');
+
+      readoutEl.textContent = `${drawdown.toFixed(1)}%`;
+
+      if (isOverride) {
+        const vaultRelease = +(vaultReserveUSD * 0.5).toFixed(2);
+        const totalDeploy = +(baseEq + vaultRelease).toFixed(2);
+
+        cardEl.className = 'slip-card-active p-5 pl-6 space-y-4';
+        pillEl.className = 'px-2 py-1 rounded bg-white text-black font-mono text-[9px] font-bold uppercase tracking-widest';
+        pillEl.textContent = 'Override Active';
+        headerRegimeEl.textContent = 'Crash Override';
+        headerRegimeEl.className = 'text-white font-semibold uppercase tracking-wider';
+
+        breakdownEl.textContent = `$${baseEq.toFixed(2)} Base + $${vaultRelease.toFixed(2)} (50% Vault)`;
+        totalEl.textContent = `$${totalDeploy.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+        targetSphereEnergy = 1.95;
+      } else {
+        cardEl.className = 'slip-card p-5 space-y-4';
+        pillEl.className = 'px-2 py-1 rounded bg-white/[0.06] border border-white/10 font-mono text-[9px] text-[#A1A1AA] uppercase tracking-widest';
+        pillEl.textContent = 'Standby';
+        headerRegimeEl.textContent = 'Normal';
+        headerRegimeEl.className = 'text-[#71717A] uppercase tracking-wider';
+
+        breakdownEl.textContent = `$${baseEq.toFixed(2)} Base + $0.00 Vault (+$${weeklyVault.toFixed(2)} Saved)`;
+        totalEl.textContent = `$${baseEq.toFixed(2)}`;
+        targetSphereEnergy = 1.0;
+      }
+    }
+
+    /*****************************************************************
+     * 6. VIEW 3: ELITE 15 MOATS RENDERER
+     *****************************************************************/
+    function setUniverseFilter(category) {
+      activeUniverseCategory = category;
+      document.querySelectorAll('.u-pill').forEach(btn => {
+        btn.className = 'u-pill px-2.5 py-1.5 rounded bg-black text-[#A1A1AA] border border-white/10 shrink-0';
+      });
+      const activeBtn = document.getElementById(`u-pill-${category}`);
+      if (activeBtn) {
+        activeBtn.className = 'u-pill px-2.5 py-1.5 rounded bg-white text-black font-semibold shrink-0';
+      }
+      renderUniverseList();
+    }
+
+    function renderUniverseList() {
+      const query = (document.getElementById('universe-search').value || '').toLowerCase().trim();
+      const container = document.getElementById('universe-list-container');
+      container.innerHTML = '';
+
+      const filtered = ELITE_15_UNIVERSE.filter(item => {
+        const matchCat = activeUniverseCategory === 'All' || item.category === activeUniverseCategory;
+        const matchQuery = !query ||
+          item.ticker.toLowerCase().includes(query) ||
+          item.name.toLowerCase().includes(query) ||
+          item.role.toLowerCase().includes(query) ||
+          item.category.toLowerCase().includes(query);
+        return matchCat && matchQuery;
+      });
+
+      const cycleShort = String(activeSlate.cycle || 'W49').replace(/^202\d-/, '');
+
+      filtered.forEach(item => {
+        const inActiveSlate = (activeSlate.candidates || []).find(c => c.ticker === item.ticker);
+        const wtPct = getTickerWeightPct(item.ticker);
+        const isCapped = wtPct >= ENGINE_CONFIG.MAX_POSITION_WEIGHT * 100;
+        const dimmed = !item.isa || isCapped ? 'opacity-50' : '';
+
+        let statusTag = '';
+        if (inActiveSlate) {
+          statusTag = `<span class="px-1.5 py-0.5 rounded bg-white text-black font-mono text-[9px] font-bold">${cycleShort} #${inActiveSlate.rank || 1}</span>`;
+        } else if (!item.isa) {
+          statusTag = `<span class="px-1.5 py-0.5 rounded bg-black border border-white/10 text-[#71717A] font-mono text-[9px]">NON-ISA</span>`;
+        } else if (isCapped) {
+          statusTag = `<span class="px-1.5 py-0.5 rounded bg-black border border-white/15 text-[#A1A1AA] font-mono text-[9px]">${wtPct.toFixed(0)}% CAP</span>`;
+        } else if (wtPct > 0) {
+          statusTag = `<span class="px-1.5 py-0.5 rounded bg-black border border-white/10 text-[#A1A1AA] font-mono text-[9px]">${wtPct.toFixed(1)}% WT</span>`;
+        }
+
+        const rowHtml = `
+          <div class="p-4 flex items-center justify-between gap-3 ${dimmed}">
+            <div class="space-y-0.5 min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="font-mono text-sm font-bold text-white">${item.ticker}</span>
+                <span class="text-xs text-[#A1A1AA]">${item.name}</span>
+                ${statusTag}
+              </div>
+              <p class="text-[11px] text-[#71717A]">${item.role}</p>
+            </div>
+            <div class="text-right shrink-0 font-mono">
+              <div class="text-[10px] text-[#A1A1AA]">${item.category}</div>
+              <div class="text-[10px] text-[#52525B] mt-0.5">FPE ≤ ${item.maxFpe}x</div>
+            </div>
+          </div>
+        `;
+        container.insertAdjacentHTML('beforeend', rowHtml);
+      });
+    }
+
+    /*****************************************************************
+     * 7. VIEW 4: SYSTEM UPLINK (PRIVATE GITHUB API + NTFY.SH)
+     *****************************************************************/
+    function loadSystemConfig() {
+      const savedTopic = localStorage.getItem('ve_minimal_ntfy_topic') || 'tradingengine';
+      const savedRepo = localStorage.getItem('ve_minimal_gh_repo') || 'osaul23/fridayvalueengine';
+      const savedPat = localStorage.getItem('ve_minimal_gh_pat') || '';
+
+      document.getElementById('cfg-ntfy-topic').value = savedTopic;
+      document.getElementById('cfg-gh-repo').value = savedRepo;
+      document.getElementById('cfg-gh-pat').value = savedPat;
+
+      const cachedSlate = localStorage.getItem('ve_minimal_cached_slate');
+      if (cachedSlate) {
+        try {
+          const parsed = JSON.parse(cachedSlate);
+          if (parsed && (Array.isArray(parsed.candidates))) {
+            activeSlate = parsed;
+          }
+        } catch (e) {
+          activeSlate = JSON.parse(JSON.stringify(DEFAULT_SLATE));
+        }
+      }
+
+      const cachedHoldings = localStorage.getItem('ve_minimal_holdings_usd');
+      if (cachedHoldings) {
+        try {
+          const parsedH = JSON.parse(cachedHoldings);
+          if (parsedH && typeof parsedH === 'object') holdingsUSD = parsedH;
+        } catch (e) {}
+      }
+    }
+
+    function saveSystemConfig() {
+      const topic = document.getElementById('cfg-ntfy-topic').value.trim();
+      const repo = document.getElementById('cfg-gh-repo').value.trim() || 'osaul23/fridayvalueengine';
+      const pat = document.getElementById('cfg-gh-pat').value.trim();
+
+      localStorage.setItem('ve_minimal_ntfy_topic', topic);
+      localStorage.setItem('ve_minimal_gh_repo', repo);
+      localStorage.setItem('ve_minimal_gh_pat', pat);
+
+      triggerSphereRipple(1.7);
+      showCapsuleToast('UPLINK SAVED');
+      pollNtfyStream(false);
+    }
+
+    async function fetchLiveGitHubStateJson(repoPath, pat) {
+      const [owner, repo] = repoPath.split('/');
+      const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/value_engine_state.json?ref=main&t=${Date.now()}`;
+
+      if (pat) {
+        try {
+          const authRes = await fetch(apiUrl, {
+            headers: {
+              'Accept': 'application/vnd.github+json',
+              'Authorization': `Bearer ${pat}`
+            },
+            cache: 'no-store'
+          });
+          if (authRes.ok) {
+            const data = await authRes.json();
+            if (data && data.content) {
+              return JSON.parse(decodeBase64Utf8(data.content));
+            }
+          }
+        } catch (e) {}
+      }
+
+      try {
+        const pubRes = await fetch(apiUrl, {
+          headers: { 'Accept': 'application/vnd.github+json' },
+          cache: 'no-store'
+        });
+        if (pubRes.ok) {
+          const data = await pubRes.json();
+          if (data && data.content) {
+            return JSON.parse(decodeBase64Utf8(data.content));
+          }
+        }
+      } catch (e) {}
+
+      const rawUrl = `https://raw.githubusercontent.com/${repoPath}/main/value_engine_state.json?t=${Date.now()}`;
+      const rawRes = await fetch(rawUrl, { cache: 'no-store' });
+      return rawRes.ok ? await rawRes.json() : null;
+    }
+
+    async function pollNtfyStream(silentBoot = false) {
+      const topic = (localStorage.getItem('ve_minimal_ntfy_topic') || document.getElementById('cfg-ntfy-topic').value || 'tradingengine').trim();
+      const repoPath = (localStorage.getItem('ve_minimal_gh_repo') || document.getElementById('cfg-gh-repo').value || 'osaul23/fridayvalueengine').trim();
+      const pat = (localStorage.getItem('ve_minimal_gh_pat') || document.getElementById('cfg-gh-pat').value || '').trim();
+
+      const spinner = document.getElementById('sync-spinner');
+      if (spinner) spinner.classList.add('animate-spin');
+      targetSphereEnergy = 2.0;
+      document.getElementById('hero-sub-status').textContent = 'Syncing live state from GitHub...';
+
+      let syncedFromStateFile = false;
+
+      try {
+        // STEP 1: Authoritative Sync from Private GitHub value_engine_state.json
+        if (repoPath && repoPath.includes('/')) {
+          try {
+            const state = await fetchLiveGitHubStateJson(repoPath, pat);
+            if (state && typeof state === 'object') {
+              if (state.last_run_week) {
+                activeSlate.cycle = String(state.last_run_week);
+              }
+
+              const parsedPowder = Number(state.dry_powder_usd);
+              if (!isNaN(parsedPowder) && parsedPowder >= 0) {
+                vaultReserveUSD = +parsedPowder.toFixed(2);
+                localStorage.setItem('ve_minimal_vault_usd', String(vaultReserveUSD));
+              }
+
+              if (state.holdings_usd && typeof state.holdings_usd === 'object') {
+                holdingsUSD = state.holdings_usd;
+                localStorage.setItem('ve_minimal_holdings_usd', JSON.stringify(holdingsUSD));
+              }
+
+              if (Array.isArray(state.skipped_governance)) {
+                activeSlate.skippedGovernance = state.skipped_governance;
+              }
+
+              if (Array.isArray(state.candidates)) {
+                if (state.candidates.length > 0) {
+                  activeSlate.isHold = false;
+                  activeSlate.candidates = state.candidates
+                    .slice(0, 3)
+                    .map((c, i) => normalizeCandidate(c, i, state.candidates.length));
+                } else if (state.gate_title && /HOLD/i.test(state.gate_title)) {
+                  activeSlate.isHold = true;
+                  activeSlate.candidates = [];
+                }
+                if (state.gate_title) activeSlate.gateTitle = state.gate_title;
+                if (state.gate_desc) activeSlate.gateDesc = state.gate_desc;
+              }
+              syncedFromStateFile = true;
+            }
+          } catch (stateErr) {}
+        }
+
+        // STEP 2: Poll ntfy.sh for Raw Telemetry Broadcast
+        if (topic) {
+          const ntfyRes = await fetch(`https://ntfy.sh/${encodeURIComponent(topic)}/json?poll=1`, { cache: 'no-store' });
+          if (ntfyRes.ok) {
+            const rawNdjson = (await ntfyRes.text()).trim();
+            if (rawNdjson) {
+              const lines = rawNdjson.split(/\r?\n/).filter(Boolean);
+              let latestMessageText = '';
+
+              for (let i = lines.length - 1; i >= 0; i--) {
+                try {
+                  const obj = JSON.parse(lines[i]);
+                  if (obj && obj.event === 'message' && obj.message && (/#1\s+[A-Z]+/i.test(obj.message) || /Action:\s*HOLD/i.test(obj.message))) {
+                    latestMessageText = obj.message;
+                    break;
+                  }
+                } catch (e) {}
+              }
+
+              if (latestMessageText) {
+                activeSlate.rawStream = latestMessageText;
+                if (!syncedFromStateFile) {
+                  const parsed = parseNtfyBroadcast(latestMessageText);
+                  if (parsed && (parsed.candidates.length > 0 || parsed.isHold)) {
+                    activeSlate = parsed;
+                  }
+                }
+              }
+            }
+          }
+        }
+
+        localStorage.setItem('ve_minimal_cached_slate', JSON.stringify(activeSlate));
+        renderSlateView();
+        renderVaultView();
+        renderUniverseList();
+        triggerSphereRipple(2.1);
+
+        if (!silentBoot) {
+          showCapsuleToast(`SYNCED · ${activeSlate.cycle}`);
+        }
+        document.getElementById('hero-sub-status').textContent =
+          `${activeSlate.cycle} · $${ENGINE_CONFIG.WEEKLY_EQUITY_USD.toFixed(0)} Equity / $${ENGINE_CONFIG.WEEKLY_DRY_POWDER_USD.toFixed(0)} Vault · ${syncedFromStateFile ? 'Live GitHub Sync' : 'ntfy Stream'}`;
+      } catch (err) {
+        if (!silentBoot) showCapsuleToast('OFFLINE CACHE');
+        document.getElementById('hero-sub-status').textContent =
+          `${activeSlate.cycle} · Offline Cache · Vault $${vaultReserveUSD.toFixed(2)}`;
+      } finally {
+        if (spinner) spinner.classList.remove('animate-spin');
+        targetSphereEnergy = 1.0;
+      }
+    }
+
+    function parseNtfyBroadcast(rawText) {
+      const weekMatch = rawText.match(/Week:\s*([0-9A-Za-z-_]+)/i) || rawText.match(/202\d-W\d+/i);
+      const cycle = weekMatch ? (weekMatch[1] || weekMatch[0]) : '2026-W49';
+      const isHold = /Action:\s*HOLD/i.test(rawText);
+      const isSplit = /60\/40/i.test(rawText) && !/bypassed/i.test(rawText);
+
+      const lines = rawText.split(/\r?\n/);
+      const candidates = [];
+      let current = null;
+      let skippedGovernance = [];
+
+      for (const line of lines) {
+        const govMatch = line.match(/(?:Guardrails Filtered|Filtered):\s*(.+)/i);
+        if (govMatch) {
+          skippedGovernance = govMatch[1].split(',').map(s => s.trim()).filter(Boolean);
+          continue;
+        }
+
+        const headerMatch = line.match(/#([123])\s+([A-Z]{1,5})\s*(?:\(([^)]+)\))?\s*\|\s*Score:\s*([0-9.]+)/i);
+        if (headerMatch) {
+          if (current) candidates.push(current);
+          const rank = parseInt(headerMatch[1], 10);
+          const ticker = headerMatch[2].toUpperCase();
+          const uInfo = UNIVERSE_BY_TICKER[ticker] || { name: `${ticker} Corp.`, category: 'AI_Infra' };
+          const defaultOrderUsd = isSplit
+            ? (rank === 1 ? ENGINE_CONFIG.WEEKLY_EQUITY_USD * 0.60 : ENGINE_CONFIG.WEEKLY_EQUITY_USD * 0.40)
+            : ENGINE_CONFIG.WEEKLY_EQUITY_USD;
+
+          current = {
+            rank,
+            ticker,
+            name: uInfo.name,
+            theme: headerMatch[3] || uInfo.category,
+            score: headerMatch[4],
+            limit: '0.00',
+            spot: '0.00',
+            allocation_usd: +defaultOrderUsd.toFixed(2),
+            allocation: `$${defaultOrderUsd.toFixed(2)}`,
+            shares: 'Active'
+          };
+          continue;
+        }
+
+        if (current) {
+          const limSpot = line.match(/Limit:\s*\$?([0-9.]+)\s*\(Spot:\s*\$?([0-9.]+)\)/i);
+          if (limSpot) {
+            current.limit = parseFloat(limSpot[1]).toFixed(2);
+            current.spot = parseFloat(limSpot[2]).toFixed(2);
+          }
+          const ordMatch = line.match(/Order:\s*(\$[0-9.]+)\s*\(([^)]+)\)/i);
+          if (ordMatch) {
+            const ordNum = parseFloat(ordMatch[1].replace('$', ''));
+            if (!isNaN(ordNum)) {
+              current.allocation_usd = ordNum;
+              current.allocation = `$${ordNum.toFixed(2)}`;
+            }
+            current.shares = ordMatch[2];
+          }
+        }
+      }
+      if (current) candidates.push(current);
+
+      return {
+        cycle,
+        isHold,
+        skippedGovernance,
+        rawStream: rawText,
+        candidates: candidates.slice(0, 3)
+      };
+    }
+
+    async function triggerLiveGitHubScan() {
+      const repoPath = (localStorage.getItem('ve_minimal_gh_repo') || document.getElementById('cfg-gh-repo').value || 'osaul23/fridayvalueengine').trim();
+      const pat = (localStorage.getItem('ve_minimal_gh_pat') || document.getElementById('cfg-gh-pat').value || '').trim();
+
+      if (!repoPath || !pat || !repoPath.includes('/')) {
+        showCapsuleToast('ADD PAT IN SYSTEM');
+        switchView('system');
+        return;
+      }
+
+      const overlay = document.getElementById('sphere-scan-overlay');
+      const timerEl = document.getElementById('sphere-scan-timer');
+      const labelEl = document.getElementById('sphere-scan-label');
+
+      overlay.classList.remove('opacity-0');
+      overlay.classList.add('opacity-100');
+      timerEl.textContent = '35s';
+      labelEl.textContent = 'Dispatching';
+      targetSphereEnergy = 2.5;
+
+      try {
+        const [owner, repo] = repoPath.split('/');
+        const res = await fetch(`https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/actions/workflows/friday_deployment.yml/dispatches`, {
+          method: 'POST',
+          headers: {
+            'Authorization': `Bearer ${pat}`,
+            'Accept': 'application/vnd.github+json',
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ ref: 'main' })
+        });
+
+        if (res.status !== 204 && !res.ok) throw new Error(`HTTP ${res.status}`);
+
+        showCapsuleToast('SCAN DISPATCHED');
+        let remaining = 35;
+        if (scanTimerInterval) clearInterval(scanTimerInterval);
+
+        scanTimerInterval = setInterval(() => {
+          remaining -= 1;
+          timerEl.textContent = `${remaining}s`;
+          if (remaining === 24) labelEl.textContent = 'Buffett Filter';
+          if (remaining === 12) labelEl.textContent = 'ATR Limit Calc';
+          if (remaining === 4)  labelEl.textContent = 'Syncing JSON';
+
+          if (remaining <= 0) {
+            clearInterval(scanTimerInterval);
+            overlay.classList.remove('opacity-100');
+            overlay.classList.add('opacity-0');
+            targetSphereEnergy = 1.0;
+            pollNtfyStream(false);
+          }
+        }, 1000);
+      } catch (err) {
+        overlay.classList.remove('opacity-100');
+        overlay.classList.add('opacity-0');
+        targetSphereEnergy = 1.0;
+        showCapsuleToast(`ERR: ${err.message}`);
+      }
+    }
+
+    function restoreVerifiedBaseline() {
+      activeSlate = JSON.parse(JSON.stringify(DEFAULT_SLATE));
+      holdingsUSD = JSON.parse(JSON.stringify(DEFAULT_HOLDINGS_USD));
+      vaultReserveUSD = 1.18;
+      localStorage.setItem('ve_minimal_cached_slate', JSON.stringify(activeSlate));
+      localStorage.setItem('ve_minimal_holdings_usd', JSON.stringify(holdingsUSD));
+      localStorage.setItem('ve_minimal_vault_usd', String(vaultReserveUSD));
+      renderSlateView();
+      renderVaultView();
+      renderUniverseList();
+      switchView('slate');
+      triggerSphereRipple(1.8);
+      showCapsuleToast('W49 BASELINE RESTORED');
+    }
+
+    /*****************************************************************
+     * 8. CLIPBOARD, SOURCE EXPORT & NAVIGATION HELPERS
+     *****************************************************************/
+    function copyTextToClipboard(text, message) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          triggerSphereRipple(1.7);
+          showCapsuleToast(message);
+        }).catch(() => fallbackCopy(text, message));
+      } else {
+        fallbackCopy(text, message);
+      }
+    }
+
+    function fallbackCopy(text, message) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand('copy');
+        triggerSphereRipple(1.7);
+        showCapsuleToast(message);
+      } catch (e) {
+        showCapsuleToast('COPY FAILED');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function copyLimitToClipboard(limitPrice, ticker) {
+      const numeric = String(limitPrice).replace(/[^0-9.]/g, '');
+      copyTextToClipboard(numeric, `${ticker} LIMIT $${numeric}`);
+    }
+
+    function copyFullTicketLine(ticker, limitPrice, allocation, shares) {
+      copyTextToClipboard(`${ticker} | Limit: $${limitPrice} | Order: ${allocation} (${shares})`, `${ticker} TICKET COPIED`);
+    }
+
+    function copyRawBroadcast() {
+      copyTextToClipboard(activeSlate.rawStream || DEFAULT_RAW_STREAM, 'STREAM COPIED');
+    }
+
+    function copyCompleteHtmlSource() {
+      const patInput = document.getElementById('cfg-gh-pat');
+      const prevType = patInput.type;
+      patInput.type = 'password';
+      const fullSource = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      patInput.type = prevType;
+      copyTextToClipboard(fullSource, 'HTML COPIED');
+    }
+
+    function toggleSourceInspector() {
+      const box = document.getElementById('source-inspector-box');
+      const area = document.getElementById('source-inspector-textarea');
+      box.classList.toggle('hidden');
+      if (!box.classList.contains('hidden')) {
+        area.value = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      }
+    }
+
+    function toggleRawPayloadDrawer() {
+      const drawer = document.getElementById('raw-payload-drawer');
+      const label = document.getElementById('raw-drawer-label');
+      drawer.classList.toggle('hidden');
+      label.textContent = drawer.classList.contains('hidden') ? 'Inspect' : 'Hide';
+    }
+
+    function togglePatVisibility() {
+      const input = document.getElementById('cfg-gh-pat');
+      const btn = document.getElementById('pat-toggle-label');
+      if (input.type === 'password') {
+        input.type = 'text';
+        btn.textContent = 'Hide';
+      } else {
+        input.type = 'password';
+        btn.textContent = 'Show';
+      }
+    }
+
+    function switchView(viewName) {
+      const views = ['slate', 'vault', 'universe', 'system'];
+      views.forEach(v => {
+        const panel = document.getElementById(`view-${v}`);
+        const seg = document.getElementById(`seg-${v}`);
+        if (v === viewName) {
+          panel.classList.remove('hidden');
+          seg.classList.add('active');
+        } else {
+          panel.classList.add('hidden');
+          seg.classList.remove('active');
+        }
+      });
+    }
+
+    let capsuleToastTimeout = null;
+    function showCapsuleToast(message) {
+      const toast = document.getElementById('capsule-toast');
+      document.getElementById('toast-message').textContent = message;
+      toast.classList.remove('opacity-0', '-translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      if (capsuleToastTimeout) clearTimeout(capsuleToastTimeout);
+      capsuleToastTimeout = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', '-translate-y-3');
+      }, 2000);
+    }
+
+    /*****************************************************************
+     * 9. BOOT SEQUENCE
+     *****************************************************************/
+    window.onload = function () {
+      buildQuantumSphereParticles();
+      resizeSphereCanvas();
+      window.addEventListener('resize', resizeSphereCanvas);
+
+      generateQuantumSphereTouchIcon();
+      loadSystemConfig();
+      renderSlateView();
+      renderVaultView();
+      renderUniverseList();
+
+      renderQuantumSphereFrame();
+      pollNtfyStream(true);
+    };
+  </script>
+</body>
+</html>
