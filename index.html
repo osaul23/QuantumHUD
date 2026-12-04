@@ -164,15 +164,6 @@
       </div>
 
       <div class="flex items-center gap-2">
-        <button
-          id="currency-toggle-btn"
-          type="button"
-          onclick="toggleDisplayCurrency()"
-          title="Switch display currency between GBP (£) and USD ($)"
-          class="pressable px-2.5 py-0.5 rounded-full bg-[#121214] border border-white/15 font-mono text-[11px] font-semibold text-white tabular"
-        >
-          £ GBP
-        </button>
         <span id="header-top-industry" class="text-[11px] font-mono text-[#8E8E93]">AI_Infra</span>
         <span class="text-[#48484A]">·</span>
         <span id="header-cycle-badge" class="text-[11px] font-mono text-white font-medium tabular">2026-W49</span>
@@ -198,7 +189,7 @@
       <div class="text-center space-y-1 -mt-1">
         <div class="flex items-center justify-center gap-2 text-xs font-mono tracking-tight tabular">
           <span class="text-[#8E8E93]">WEEKLY</span>
-          <span id="hero-weekly-budget" class="text-white font-semibold">£100.00</span>
+          <span class="text-white font-semibold">£100.00</span>
           <span class="text-[#48484A]">·</span>
           <span id="hero-primary-ticker" class="text-white font-semibold">MU</span>
           <span class="text-[#48484A]">·</span>
@@ -299,7 +290,7 @@
         <div class="flex items-baseline justify-between">
           <div>
             <div class="text-[11px] uppercase tracking-[0.14em] text-[#8E8E93]">Weekly Commitment</div>
-            <div id="allocation-weekly-commitment" class="text-3xl font-semibold tracking-tight text-white mt-1 font-mono tabular">£100.00</div>
+            <div class="text-3xl font-semibold tracking-tight text-white mt-1 font-mono tabular">£100.00</div>
           </div>
           <span class="px-2.5 py-1 rounded-full bg-white text-black font-mono text-[11px] font-semibold tabular">
             100% Deployed
@@ -327,36 +318,21 @@
             <div class="text-[11px] uppercase tracking-[0.14em] text-[#8E8E93]">Industry Weighting</div>
             <div class="text-base font-medium text-white mt-0.5">Live Sector Distribution</div>
           </div>
-          <span id="holdings-total-display" class="font-mono text-xs text-[#8E8E93] tabular">£491.54</span>
+          <span id="holdings-total-display" class="font-mono text-xs text-[#8E8E93] tabular">£512.65</span>
         </div>
         <div id="industry-weight-list" class="space-y-3"></div>
       </div>
 
-      <!-- Weekly Deployment Log (with Tap Confirmation + Row Delete) -->
+      <!-- Weekly Deployment Log -->
       <div class="glass-surface p-5 space-y-3.5">
-        <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center justify-between">
           <div>
             <div class="text-[11px] uppercase tracking-[0.14em] text-[#8E8E93]">Execution Log</div>
-            <div id="execution-log-heading" class="text-base font-medium text-white mt-0.5">Weekly £100 Allocations</div>
+            <div class="text-base font-medium text-white mt-0.5">Weekly £100 Allocations</div>
           </div>
-          <div class="flex items-center gap-1.5">
-            <button
-              id="cancel-log-hundred-btn"
-              type="button"
-              onclick="cancelLogHundred()"
-              class="hidden pressable px-2.5 py-1.5 rounded-full bg-white/5 border border-white/15 font-mono text-[11px] text-[#8E8E93] hover:text-white"
-            >
-              Cancel
-            </button>
-            <button
-              id="log-hundred-btn"
-              type="button"
-              onclick="handleLogHundredClick()"
-              class="pressable px-3.5 py-1.5 rounded-full bg-white text-black font-mono text-xs font-semibold tabular"
-            >
-              + Log £100
-            </button>
-          </div>
+          <button onclick="logWeeklyHundredAllocation()" class="pressable px-3.5 py-1.5 rounded-full bg-white text-black font-mono text-xs font-semibold tabular">
+            + Log £100
+          </button>
         </div>
 
         <div id="allocation-log-list" class="divide-y divide-white/5"></div>
@@ -418,11 +394,6 @@
           </div>
 
           <div>
-            <label class="block text-[11px] text-[#8E8E93] mb-1.5">USD per GBP Rate (for $ toggle)</label>
-            <input id="cfg-fx-rate" type="number" step="0.001" min="0.1" placeholder="1.300" class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-white/10 font-mono text-xs text-white placeholder-[#48484A] focus:outline-none focus:border-white/40">
-          </div>
-
-          <div>
             <div class="flex items-center justify-between mb-1.5">
               <label class="text-[11px] text-[#8E8E93]">GitHub Token (repo + workflow)</label>
               <button onclick="togglePatVisibility()" type="button" id="pat-toggle-label" class="text-[11px] text-white/70 hover:text-white">Show</button>
@@ -447,7 +418,7 @@
             <div class="text-[11px] uppercase tracking-[0.14em] text-[#8E8E93]">Repository Deployment</div>
             <div class="text-base font-medium text-white mt-0.5">Single-File `index.html` Export</div>
           </div>
-          <span id="system-budget-badge" class="font-mono text-[10px] text-[#8E8E93] px-2.5 py-1 rounded-full bg-white/5 border border-white/10">
+          <span class="font-mono text-[10px] text-[#8E8E93] px-2.5 py-1 rounded-full bg-white/5 border border-white/10">
             £100 / WK
           </span>
         </div>
@@ -484,8 +455,7 @@
     const HARDCODED_DEFAULTS = {
       ntfyTopic: "tradingengine",
       ghRepo: "osaul23/fridayvalueengine",
-      ghPat: "",
-      fxRate: 1.30
+      ghPat: ""
     };
 
     const DEFAULT_RAW_STREAM = `Week: 2026-W49 | Weekly Allocation: £100.00 (100% Deployed)
@@ -502,22 +472,12 @@
   Limit: £307.85 (Spot: £317.79)
   Order: £100.00 (~0.3248 shs) [Standby]`;
 
-    const DEFAULT_HOLDINGS_GBP = {
-      NVDA: 139.99,
-      ISRG: 98.03,
-      META: 62.45,
-      MU: 106.44,
-      ETN: 44.60,
-      MCO: 41.13
-    };
-
-    const DEFAULT_HOLDINGS_USD = {
-      NVDA: 181.79,
-      ISRG: 127.41,
-      META: 81.13,
-      MU: 138.39,
-      ETN: 57.95,
-      MCO: 53.43
+    const DEFAULT_HOLDINGS = {
+      NVDA: 181.33,
+      ISRG: 128.74,
+      META: 82.32,
+      MU: 62.13,
+      ETN: 58.13
     };
 
     const DEFAULT_SLATE = {
@@ -599,118 +559,11 @@
     ];
 
     let activeSlate = JSON.parse(JSON.stringify(DEFAULT_SLATE));
-    let holdingsGbp = JSON.parse(JSON.stringify(DEFAULT_HOLDINGS_GBP));
-    let holdingsUsd = JSON.parse(JSON.stringify(DEFAULT_HOLDINGS_USD));
-    let portfolioHoldings = getActiveCurrencyHoldings();
+    let portfolioHoldings = JSON.parse(JSON.stringify(DEFAULT_HOLDINGS));
     let allocationLog = JSON.parse(JSON.stringify(DEFAULT_ALLOCATION_LOG));
-    let industryWeightsPct = computeIndustryWeights(portfolioHoldings);
+    let industryWeightsPct = computeIndustryWeights(DEFAULT_HOLDINGS);
     let activeUniverseCategory = "All";
-    let displayCurrency = localStorage.getItem("ve_display_currency") === "USD" ? "USD" : "GBP";
-    let fxUsdPerGbp = HARDCODED_DEFAULTS.fxRate;
-    let pendingHundredLogConfirm = false;
     let scanTimerInterval = null;
-
-    function getFxRate() {
-      const rate = Number(fxUsdPerGbp);
-      return Number.isFinite(rate) && rate > 0 ? rate : HARDCODED_DEFAULTS.fxRate;
-    }
-
-    function getCurrencySymbol() {
-      return displayCurrency === "USD" ? "$" : "£";
-    }
-
-    function formatFromGbp(gbpVal) {
-      const num = Number(gbpVal) || 0;
-      if (displayCurrency === "USD") {
-        return `$${(num * getFxRate()).toFixed(2)}`;
-      }
-      return `£${num.toFixed(2)}`;
-    }
-
-    function formatDisplayVal(val) {
-      return `${getCurrencySymbol()}${(Number(val) || 0).toFixed(2)}`;
-    }
-
-    function getActiveCurrencyHoldings() {
-      const fx = getFxRate();
-      const result = {};
-
-      if (displayCurrency === "GBP") {
-        if (holdingsGbp && Object.keys(holdingsGbp).length > 0) {
-          for (const [k, v] of Object.entries(holdingsGbp)) {
-            result[k] = Number(v) || 0;
-          }
-          return result;
-        }
-        if (holdingsUsd && Object.keys(holdingsUsd).length > 0) {
-          for (const [k, v] of Object.entries(holdingsUsd)) {
-            result[k] = (Number(v) || 0) / fx;
-          }
-          return result;
-        }
-      } else {
-        if (holdingsUsd && Object.keys(holdingsUsd).length > 0) {
-          for (const [k, v] of Object.entries(holdingsUsd)) {
-            result[k] = Number(v) || 0;
-          }
-          return result;
-        }
-        if (holdingsGbp && Object.keys(holdingsGbp).length > 0) {
-          for (const [k, v] of Object.entries(holdingsGbp)) {
-            result[k] = (Number(v) || 0) * fx;
-          }
-          return result;
-        }
-      }
-      return result;
-    }
-
-    function refreshHoldingsForCurrency() {
-      portfolioHoldings = getActiveCurrencyHoldings();
-      renderIndustryWeightSummary();
-    }
-
-    function toggleDisplayCurrency() {
-      displayCurrency = displayCurrency === "GBP" ? "USD" : "GBP";
-      localStorage.setItem("ve_display_currency", displayCurrency);
-      cancelLogHundred();
-      updateCurrencyBadges();
-      refreshHoldingsForCurrency();
-      renderSlateView();
-      renderUniverseList();
-      triggerSphereRipple(1.5);
-      showCapsuleToast(`Currency: ${getCurrencySymbol()} ${displayCurrency}`);
-    }
-
-    function updateCurrencyBadges() {
-      const sym = getCurrencySymbol();
-      const btn = document.getElementById("currency-toggle-btn");
-      if (btn) btn.textContent = `${sym} ${displayCurrency}`;
-
-      const heroBudget = document.getElementById("hero-weekly-budget");
-      if (heroBudget) heroBudget.textContent = formatFromGbp(WEEKLY_BUDGET_GBP);
-
-      const allocCommit = document.getElementById("allocation-weekly-commitment");
-      if (allocCommit) allocCommit.textContent = formatFromGbp(WEEKLY_BUDGET_GBP);
-
-      const logHeading = document.getElementById("execution-log-heading");
-      if (logHeading) {
-        const amtStr = displayCurrency === "USD" ? `$${(WEEKLY_BUDGET_GBP * getFxRate()).toFixed(0)}` : "£100";
-        logHeading.textContent = `Weekly ${amtStr} Allocations`;
-      }
-
-      const sysBadge = document.getElementById("system-budget-badge");
-      if (sysBadge) {
-        const amtStr = displayCurrency === "USD" ? `$${(WEEKLY_BUDGET_GBP * getFxRate()).toFixed(0)}` : "£100";
-        sysBadge.textContent = `${amtStr} / WK`;
-      }
-
-      const logBtn = document.getElementById("log-hundred-btn");
-      if (logBtn && !pendingHundredLogConfirm) {
-        const amtStr = displayCurrency === "USD" ? `$${(WEEKLY_BUDGET_GBP * getFxRate()).toFixed(0)}` : "£100";
-        logBtn.textContent = `+ Log ${amtStr}`;
-      }
-    }
 
     function decodeBase64Utf8(b64) {
       const cleaned = b64.replace(/\s/g, "");
@@ -1170,7 +1023,7 @@
       }
 
       document.getElementById("holdings-total-display").textContent =
-        `${getCurrencySymbol()}${industryWeightsPct.grandTotal.toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+        `£${industryWeightsPct.grandTotal.toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
       const listEl = document.getElementById("industry-weight-list");
       listEl.innerHTML = sortedSectors.map(s => {
@@ -1180,7 +1033,7 @@
             <div class="flex items-center justify-between font-mono text-xs tabular">
               <span class="font-medium text-white">${s.sector}</span>
               <div class="flex items-center gap-2.5">
-                <span class="text-[#8E8E93]">${formatDisplayVal(s.amount)}</span>
+                <span class="text-[#8E8E93]">£${s.amount.toFixed(2)}</span>
                 <span class="font-semibold text-white w-12 text-right">${s.pct.toFixed(1)}%</span>
               </div>
             </div>
@@ -1196,8 +1049,6 @@
       const slate = customSlate || activeSlate || DEFAULT_SLATE;
       const container = document.getElementById("slate-cards-list");
       if (!container) return;
-
-      updateCurrencyBadges();
 
       const cycleText = String(slate.cycle || "2026-W49").replace(/^Week\s+/i, "");
       document.getElementById("header-cycle-badge").textContent = cycleText;
@@ -1224,20 +1075,19 @@
       if (secondary) {
         document.getElementById("routing-gate-title").textContent = slate.gateTitle || "Full £100 Split Allocation";
         document.getElementById("routing-gate-desc").innerHTML = slate.gateDesc ||
-          `<span class="text-white font-mono">${formatFromGbp(primary.allocation_gbp)}</span> to <span class="text-white font-mono">${primary.ticker}</span> and <span class="text-white font-mono">${formatFromGbp(secondary.allocation_gbp)}</span> to <span class="text-white font-mono">${secondary.ticker}</span> · 100% of ${formatFromGbp(WEEKLY_BUDGET_GBP)} deployed.`;
+          `<span class="text-white font-mono">£${primary.allocation_gbp.toFixed(0)}</span> to <span class="text-white font-mono">${primary.ticker}</span> and <span class="text-white font-mono">£${secondary.allocation_gbp.toFixed(0)}</span> to <span class="text-white font-mono">${secondary.ticker}</span> · 100% of £100 deployed.`;
         document.getElementById("routing-gate-badge").textContent =
-          `${formatFromGbp(primary.allocation_gbp).replace(/\.\d{2}$/, "")} / ${formatFromGbp(secondary.allocation_gbp).replace(/\.\d{2}$/, "")}`;
+          `£${primary.allocation_gbp.toFixed(0)} / £${secondary.allocation_gbp.toFixed(0)}`;
       } else if (primary) {
         document.getElementById("routing-gate-title").textContent = slate.gateTitle || "Full £100 Single Allocation";
         document.getElementById("routing-gate-desc").innerHTML = slate.gateDesc ||
-          `Full <span class="text-white font-mono">${formatFromGbp(WEEKLY_BUDGET_GBP)}</span> allocated to <span class="text-white font-mono">${primary.ticker} (${primary.theme})</span>.`;
-        document.getElementById("routing-gate-badge").textContent = `${formatFromGbp(WEEKLY_BUDGET_GBP).replace(/\.\d{2}$/, "")} / 100%`;
+          `Full <span class="text-white font-mono">£100.00</span> allocated to <span class="text-white font-mono">${primary.ticker} (${primary.theme})</span>.`;
+        document.getElementById("routing-gate-badge").textContent = "£100 / 100%";
       }
 
       container.innerHTML = normalized.map((item) => {
         const isDeployedSlot = deployed.some(d => d.ticker === item.ticker && d.rank === item.rank);
-        const allocGbpVal = isDeployedSlot ? item.allocation_gbp : WEEKLY_BUDGET_GBP;
-        const cardAlloc = formatFromGbp(allocGbpVal);
+        const cardAlloc = isDeployedSlot ? item.allocation : "£100.00";
         const surfaceClass = isDeployedSlot ? "glass-surface-active" : "glass-surface";
         const badgeClass = isDeployedSlot ? "bg-white text-black font-semibold" : "bg-white/10 text-white font-medium";
 
@@ -1295,9 +1145,8 @@
       const activeSlots = deployed || getDeployedWeeklyCandidates(list);
 
       const totalSum = activeSlots.reduce((acc, s) => acc + (Number(s.allocation_gbp) || 0), 0);
-      const effectiveTotal = totalSum > 0 ? totalSum : WEEKLY_BUDGET_GBP;
       document.getElementById("allocation-total-deployed").textContent =
-        `${formatFromGbp(effectiveTotal)} (100%)`;
+        `£${(totalSum > 0 ? totalSum : WEEKLY_BUDGET_GBP).toFixed(2)} (100%)`;
 
       const breakdownEl = document.getElementById("allocation-split-breakdown");
       breakdownEl.innerHTML = activeSlots.map(slot => {
@@ -1308,64 +1157,21 @@
               <span class="font-semibold text-white">${slot.ticker}</span>
               <span class="text-[#8E8E93]">${slot.theme} · ${pct}%</span>
             </div>
-            <span class="font-semibold text-white">${formatFromGbp(slot.allocation_gbp || WEEKLY_BUDGET_GBP)}</span>
+            <span class="font-semibold text-white">£${(slot.allocation_gbp || WEEKLY_BUDGET_GBP).toFixed(2)}</span>
           </div>
         `;
       }).join("");
 
       const logContainer = document.getElementById("allocation-log-list");
-      if (!allocationLog || allocationLog.length === 0) {
-        logContainer.innerHTML = `<div class="py-4 text-xs font-mono text-[#8E8E93]">No allocations logged yet.</div>`;
-        return;
-      }
-
-      logContainer.innerHTML = allocationLog.slice(0, 15).map((entry, idx) => `
+      logContainer.innerHTML = allocationLog.slice(0, 10).map(entry => `
         <div class="py-3 flex items-center justify-between gap-3 font-mono text-xs tabular">
-          <div class="min-w-0">
-            <div class="font-medium text-white truncate">${entry.week} · ${entry.summary}</div>
+          <div>
+            <div class="font-medium text-white">${entry.week} · ${entry.summary}</div>
             <div class="text-[11px] text-[#8E8E93] mt-0.5">${entry.timestamp}</div>
           </div>
-          <div class="flex items-center gap-2.5 shrink-0">
-            <span class="font-semibold text-white">${formatFromGbp(entry.amount ?? WEEKLY_BUDGET_GBP)}</span>
-            <button
-              type="button"
-              onclick="deleteAllocationLogEntry(${idx})"
-              aria-label="Delete log entry"
-              class="pressable w-6 h-6 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-[#8E8E93] hover:text-white flex items-center justify-center text-xs"
-            >
-              ×
-            </button>
-          </div>
+          <span class="font-semibold text-white">£${Number(entry.amount || WEEKLY_BUDGET_GBP).toFixed(2)}</span>
         </div>
       `).join("");
-    }
-
-    function handleLogHundredClick() {
-      const btn = document.getElementById("log-hundred-btn");
-      const cancelBtn = document.getElementById("cancel-log-hundred-btn");
-      const amtLabel = displayCurrency === "USD" ? `$${(WEEKLY_BUDGET_GBP * getFxRate()).toFixed(0)}` : "£100";
-
-      if (!pendingHundredLogConfirm) {
-        pendingHundredLogConfirm = true;
-        if (btn) btn.textContent = `Confirm ${amtLabel}`;
-        if (cancelBtn) cancelBtn.classList.remove("hidden");
-        return;
-      }
-      confirmLogHundred();
-    }
-
-    function cancelLogHundred() {
-      pendingHundredLogConfirm = false;
-      const btn = document.getElementById("log-hundred-btn");
-      const cancelBtn = document.getElementById("cancel-log-hundred-btn");
-      const amtLabel = displayCurrency === "USD" ? `$${(WEEKLY_BUDGET_GBP * getFxRate()).toFixed(0)}` : "£100";
-      if (btn) btn.textContent = `+ Log ${amtLabel}`;
-      if (cancelBtn) cancelBtn.classList.add("hidden");
-    }
-
-    function confirmLogHundred() {
-      cancelLogHundred();
-      logWeeklyHundredAllocation();
     }
 
     function logWeeklyHundredAllocation() {
@@ -1386,15 +1192,7 @@
       localStorage.setItem("ve_allocation_log_100", JSON.stringify(allocationLog));
       renderAllocationTab(normalized, deployed);
       triggerSphereRipple(1.7);
-      showCapsuleToast(`Logged ${formatFromGbp(WEEKLY_BUDGET_GBP)}`);
-    }
-
-    function deleteAllocationLogEntry(index) {
-      if (index < 0 || index >= allocationLog.length) return;
-      allocationLog.splice(index, 1);
-      localStorage.setItem("ve_allocation_log_100", JSON.stringify(allocationLog));
-      renderAllocationTab();
-      showCapsuleToast("Log Entry Removed");
+      showCapsuleToast("Logged £100.00 Allocation");
     }
 
     /*****************************************************************
@@ -1461,12 +1259,9 @@
       const savedTopic = localStorage.getItem("ve_minimal_ntfy_topic") || HARDCODED_DEFAULTS.ntfyTopic;
       const savedRepo = localStorage.getItem("ve_minimal_gh_repo") || HARDCODED_DEFAULTS.ghRepo;
       const savedPat = localStorage.getItem("ve_minimal_gh_pat") || HARDCODED_DEFAULTS.ghPat;
-      const savedFx = parseFloat(localStorage.getItem("ve_fx_usd_per_gbp"));
-      fxUsdPerGbp = (!Number.isNaN(savedFx) && savedFx > 0) ? savedFx : HARDCODED_DEFAULTS.fxRate;
 
       document.getElementById("cfg-ntfy-topic").value = savedTopic;
       document.getElementById("cfg-gh-repo").value = savedRepo;
-      document.getElementById("cfg-fx-rate").value = getFxRate().toFixed(3);
       document.getElementById("cfg-gh-pat").value = savedPat;
 
       const cachedSlate = localStorage.getItem("ve_minimal_cached_slate");
@@ -1475,27 +1270,15 @@
           const parsed = JSON.parse(cachedSlate);
           if (parsed && Array.isArray(parsed.candidates)) {
             activeSlate = parsed;
-            if (typeof parsed.fx_usd_per_gbp === "number" && parsed.fx_usd_per_gbp > 0 && Number.isNaN(savedFx)) {
-              fxUsdPerGbp = parsed.fx_usd_per_gbp;
-              document.getElementById("cfg-fx-rate").value = getFxRate().toFixed(3);
-            }
           }
         } catch (e) {}
       }
 
-      const cachedHoldingsGbp = localStorage.getItem("ve_minimal_holdings_gbp");
-      if (cachedHoldingsGbp) {
+      const cachedHoldings = localStorage.getItem("ve_minimal_holdings_usd");
+      if (cachedHoldings) {
         try {
-          const parsedG = JSON.parse(cachedHoldingsGbp);
-          if (parsedG && typeof parsedG === "object") holdingsGbp = parsedG;
-        } catch (e) {}
-      }
-
-      const cachedHoldingsUsd = localStorage.getItem("ve_minimal_holdings_usd");
-      if (cachedHoldingsUsd) {
-        try {
-          const parsedU = JSON.parse(cachedHoldingsUsd);
-          if (parsedU && typeof parsedU === "object") holdingsUsd = parsedU;
+          const parsedH = JSON.parse(cachedHoldings);
+          if (parsedH && typeof parsedH === "object") portfolioHoldings = parsedH;
         } catch (e) {}
       }
 
@@ -1507,29 +1290,18 @@
         } catch (e) {}
       }
 
-      updateCurrencyBadges();
-      refreshHoldingsForCurrency();
+      renderIndustryWeightSummary();
     }
 
     function saveSystemConfig() {
       const topic = document.getElementById("cfg-ntfy-topic").value.trim() || HARDCODED_DEFAULTS.ntfyTopic;
       const repo = document.getElementById("cfg-gh-repo").value.trim() || HARDCODED_DEFAULTS.ghRepo;
       const pat = document.getElementById("cfg-gh-pat").value.trim();
-      const fxVal = parseFloat(document.getElementById("cfg-fx-rate").value);
 
       localStorage.setItem("ve_minimal_ntfy_topic", topic);
       localStorage.setItem("ve_minimal_gh_repo", repo);
       localStorage.setItem("ve_minimal_gh_pat", pat);
 
-      if (!Number.isNaN(fxVal) && fxVal > 0) {
-        fxUsdPerGbp = fxVal;
-        localStorage.setItem("ve_fx_usd_per_gbp", String(fxVal));
-      }
-
-      updateCurrencyBadges();
-      refreshHoldingsForCurrency();
-      renderSlateView();
-      renderUniverseList();
       triggerSphereRipple(1.7);
       showCapsuleToast("System Uplink Saved");
       pollNtfyStream(false);
@@ -1580,20 +1352,11 @@
             if (state.last_run_week) {
               activeSlate.cycle = String(state.last_run_week);
             }
-            if (typeof state.fx_usd_per_gbp === "number" && state.fx_usd_per_gbp > 0 && !localStorage.getItem("ve_fx_usd_per_gbp")) {
-              fxUsdPerGbp = state.fx_usd_per_gbp;
-              document.getElementById("cfg-fx-rate").value = getFxRate().toFixed(3);
-            }
-            if (state.holdings_gbp && typeof state.holdings_gbp === "object") {
-              holdingsGbp = state.holdings_gbp;
-              localStorage.setItem("ve_minimal_holdings_gbp", JSON.stringify(holdingsGbp));
-            }
             if (state.holdings_usd && typeof state.holdings_usd === "object") {
-              holdingsUsd = state.holdings_usd;
-              localStorage.setItem("ve_minimal_holdings_usd", JSON.stringify(holdingsUsd));
+              portfolioHoldings = state.holdings_usd;
+              localStorage.setItem("ve_minimal_holdings_usd", JSON.stringify(portfolioHoldings));
+              renderIndustryWeightSummary();
             }
-            refreshHoldingsForCurrency();
-
             if (Array.isArray(state.candidates) && state.candidates.length > 0) {
               activeSlate.candidates = state.candidates
                 .slice(0, 3)
@@ -1760,23 +1523,14 @@
     }
 
     function restoreDefaults() {
-      cancelLogHundred();
       activeSlate = JSON.parse(JSON.stringify(DEFAULT_SLATE));
-      holdingsGbp = JSON.parse(JSON.stringify(DEFAULT_HOLDINGS_GBP));
-      holdingsUsd = JSON.parse(JSON.stringify(DEFAULT_HOLDINGS_USD));
+      portfolioHoldings = JSON.parse(JSON.stringify(DEFAULT_HOLDINGS));
       allocationLog = JSON.parse(JSON.stringify(DEFAULT_ALLOCATION_LOG));
-      fxUsdPerGbp = HARDCODED_DEFAULTS.fxRate;
-      displayCurrency = "GBP";
-
       localStorage.setItem("ve_minimal_ntfy_topic", HARDCODED_DEFAULTS.ntfyTopic);
       localStorage.setItem("ve_minimal_gh_repo", HARDCODED_DEFAULTS.ghRepo);
-      localStorage.setItem("ve_display_currency", "GBP");
-      localStorage.removeItem("ve_fx_usd_per_gbp");
       localStorage.setItem("ve_minimal_cached_slate", JSON.stringify(activeSlate));
-      localStorage.setItem("ve_minimal_holdings_gbp", JSON.stringify(holdingsGbp));
-      localStorage.setItem("ve_minimal_holdings_usd", JSON.stringify(holdingsUsd));
+      localStorage.setItem("ve_minimal_holdings_usd", JSON.stringify(portfolioHoldings));
       localStorage.setItem("ve_allocation_log_100", JSON.stringify(allocationLog));
-
       loadSystemConfig();
       renderSlateView();
       renderUniverseList();
