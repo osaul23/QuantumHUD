@@ -181,7 +181,7 @@
         >
           £ GBP
         </button>
-        <span id="header-top-industry" class="text-[11px] font-mono text-[#8E8E93]">AI_Infra</span>
+        <span id="header-top-industry" class="text-[11px] font-mono text-[#8E8E93]">AI_Infra 50%</span>
         <span class="text-[#48484A]">·</span>
         <span id="header-cycle-badge" class="text-[11px] font-mono text-white font-medium tabular">2026-W49</span>
       </div>
@@ -210,12 +210,12 @@
           <span class="text-[#48484A]">·</span>
           <span id="hero-primary-ticker" class="text-white font-semibold">MU</span>
           <span class="text-[#48484A]">·</span>
-          <span id="hero-primary-limit" class="text-white font-semibold">£692.54</span>
+          <span id="hero-primary-limit" class="text-white font-semibold">£536.57</span>
         </div>
         <p id="hero-sub-status" class="text-[11px] font-mono text-[#8E8E93] tracking-tight tabular">100% Allocated · 2026-W49</p>
       </div>
 
-      <!-- Compact Industry Weight Strip Derived from JSON Holdings -->
+      <!-- Full 6-Industry Weight Strip Derived from JSON Holdings -->
       <div id="sphere-industry-strip" class="mt-3 w-full flex items-center justify-center gap-1.5 flex-wrap font-mono text-[10px] tabular"></div>
 
       <!-- Two Action Pills -->
@@ -266,10 +266,10 @@
         <div class="space-y-0.5">
           <div class="text-[11px] font-medium text-white tracking-tight" id="routing-gate-title">Full £100 Weekly Deployment</div>
           <p id="routing-gate-desc" class="text-[11px] text-[#8E8E93] leading-relaxed tabular">
-            £100.00 allocated across active targets with zero unallocated cash.
+            £60.00 (60%) routed to MU (AI_Infra) and £40.00 (40%) to MCO (Fin_Toll) · 100% of £100 deployed.
           </p>
         </div>
-        <span id="routing-gate-badge" class="shrink-0 px-2.5 py-1 rounded-full bg-white text-black font-mono text-[10px] font-semibold tabular">£100 / 100%</span>
+        <span id="routing-gate-badge" class="shrink-0 px-2.5 py-1 rounded-full bg-white text-black font-mono text-[10px] font-semibold tabular">£60 / £40</span>
       </div>
 
       <div id="slate-cards-list" class="space-y-3"></div>
@@ -328,11 +328,11 @@
         <div id="allocation-split-breakdown" class="pt-3 border-t border-white/10 space-y-2 font-mono text-xs tabular"></div>
       </div>
 
-      <!-- Live Industry Weight Breakdown Across Portfolio -->
+      <!-- All 6 Weighted Industries Across Portfolio -->
       <div class="glass-surface p-5 space-y-3.5">
         <div class="flex items-baseline justify-between">
           <div>
-            <div class="text-[11px] uppercase tracking-[0.14em] text-[#8E8E93]">Industry Weighting</div>
+            <div class="text-[11px] uppercase tracking-[0.14em] text-[#8E8E93]">Industry Weighting (6 Sectors)</div>
             <div class="text-base font-medium text-white mt-0.5">Live Sector Distribution</div>
           </div>
           <span id="holdings-total-display" class="font-mono text-xs text-[#8E8E93] tabular">£491.54</span>
@@ -487,7 +487,7 @@
   <!-- ========================================================= -->
   <script>
     const WEEKLY_BUDGET_GBP = 100.00;
-    const INDUSTRIES = ["AI_Infra", "Grid_Power", "Cloud_Moat", "Cyber_Toll", "Healthcare", "Fin_Toll"];
+    const INDUSTRIES = ["AI_Infra", "Healthcare", "Cloud_Moat", "Grid_Power", "Fin_Toll", "Cyber_Toll"];
 
     const HARDCODED_DEFAULTS = {
       ntfyTopic: "tradingengine",
@@ -499,16 +499,16 @@
     const DEFAULT_RAW_STREAM = `Week: 2026-W49 | Weekly Allocation: £100.00 (100% Deployed)
 
 #1 MU (AI_Infra) | Score: 84.78
-  Limit: £692.54 (Spot: £726.32)
-  Order: £60.00 (~0.0866 shs)
+  Limit: $697.54 USD (~£536.57) | Spot: $731.73 USD (~£562.87)
+  Order: £60.00 (~0.1118 shs)
 
-#2 MCO (Fin_Toll) | Score: 74.41
-  Limit: £486.20 (Spot: £492.21)
-  Order: £40.00 (~0.0823 shs)
+#2 MCO (Fin_Toll) | Score: 75.11
+  Limit: $484.95 USD (~£373.04) | Spot: $490.95 USD (~£377.65)
+  Order: £40.00 (~0.1072 shs)
 
-#3 AVGO (AI_Infra) | Score: 84.35
-  Limit: £307.85 (Spot: £317.79)
-  Order: £100.00 (~0.3248 shs) [Standby]`;
+#3 AVGO (AI_Infra) | Score: 84.33
+  Limit: $307.95 USD (~£236.88) | Spot: $317.89 USD (~£244.53)
+  Order: £60.00 (~0.2533 shs) [Standby]`;
 
     const DEFAULT_HOLDINGS_GBP = {
       NVDA: 139.99,
@@ -531,7 +531,7 @@
     const DEFAULT_SLATE = {
       cycle: "2026-W49",
       gateTitle: "Full £100 Weekly Deployment",
-      gateDesc: "£60.00 (60%) routed to MU (AI_Infra) and £40.00 (40%) to MCO (Fin_Toll). #3 stands by as execution guard.",
+      gateDesc: "£60.00 (60%) routed to MU (AI_Infra) and £40.00 (40%) to MCO (Fin_Toll) · 100% of £100 deployed.",
       rawStream: DEFAULT_RAW_STREAM,
       candidates: [
         {
@@ -540,11 +540,15 @@
           name: "Micron Technology",
           theme: "AI_Infra",
           score: "84.78",
-          limit: "692.54",
-          spot: "726.32",
+          limit_price_usd: 697.54,
+          spot_price_usd: 731.73,
+          limit_price_gbp: 536.57,
+          spot_price_gbp: 562.87,
+          limit: "697.54",
+          spot: "731.73",
           allocation_gbp: 60.00,
           allocation: "£60.00",
-          shares: "~0.0866 shs",
+          shares: "~0.1118 shs",
           roleLabel: "Primary Target · £60 (60%)"
         },
         {
@@ -552,12 +556,16 @@
           ticker: "MCO",
           name: "Moody’s Corporation",
           theme: "Fin_Toll",
-          score: "74.41",
-          limit: "486.20",
-          spot: "492.21",
+          score: "75.11",
+          limit_price_usd: 484.95,
+          spot_price_usd: 490.95,
+          limit_price_gbp: 373.04,
+          spot_price_gbp: 377.65,
+          limit: "484.95",
+          spot: "490.95",
           allocation_gbp: 40.00,
           allocation: "£40.00",
-          shares: "~0.0823 shs",
+          shares: "~0.1072 shs",
           roleLabel: "Co-Target #2 · £40 (40%)"
         },
         {
@@ -565,12 +573,16 @@
           ticker: "AVGO",
           name: "Broadcom Inc.",
           theme: "AI_Infra",
-          score: "84.35",
-          limit: "307.85",
-          spot: "317.79",
-          allocation_gbp: 100.00,
-          allocation: "£100.00",
-          shares: "~0.3248 shs",
+          score: "84.33",
+          limit_price_usd: 307.95,
+          spot_price_usd: 317.89,
+          limit_price_gbp: 236.88,
+          spot_price_gbp: 244.53,
+          limit: "307.95",
+          spot: "317.89",
+          allocation_gbp: 60.00,
+          allocation: "£60.00",
+          shares: "~0.2533 shs",
           roleLabel: "Standby Fallback · Execution Guard"
         }
       ]
@@ -598,11 +610,11 @@
 
     const DEFAULT_ALLOCATION_LOG = [
       {
-        id: "w49-100",
+        id: "w49-mu-mco-100",
         week: "2026-W49",
         summary: "£60.00 MU · £40.00 MCO",
         amount: 100.00,
-        timestamp: "Dec 4, 2026"
+        timestamp: "4 Dec 2026"
       }
     ];
 
@@ -637,6 +649,22 @@
 
     function formatDisplayVal(val) {
       return `${getCurrencySymbol()}${(Number(val) || 0).toFixed(2)}`;
+    }
+
+    function formatPriceForActiveCurrency(usdVal, gbpVal) {
+      const fx = getFxRate();
+      const numUsd = Number(usdVal);
+      const numGbp = Number(gbpVal);
+
+      if (displayCurrency === "USD") {
+        if (Number.isFinite(numUsd) && numUsd > 0) return `$${numUsd.toFixed(2)}`;
+        if (Number.isFinite(numGbp) && numGbp > 0) return `$${(numGbp * fx).toFixed(2)}`;
+        return "$0.00";
+      } else {
+        if (Number.isFinite(numGbp) && numGbp > 0) return `£${numGbp.toFixed(2)}`;
+        if (Number.isFinite(numUsd) && numUsd > 0) return `£${(numUsd / fx).toFixed(2)}`;
+        return "£0.00";
+      }
     }
 
     function getActiveCurrencyHoldings() {
@@ -1084,19 +1112,29 @@
     }
 
     /*****************************************************************
-     * 2. FULL £100/WEEK ALLOCATION & INDUSTRY WEIGHT RENDERERS
+     * 2. FULL £100/WEEK ALLOCATION & 6-INDUSTRY WEIGHT RENDERERS
      *****************************************************************/
     function normalizeCandidate(item, idx, totalCandidates = 2) {
+      const fx = getFxRate();
       const rank = item.rank || (idx + 1);
       const ticker = (item.ticker || "MU").toUpperCase();
       const uInfo = UNIVERSE_BY_TICKER[ticker] || { name: `${ticker} Corp.`, category: "AI_Infra" };
       const rawScore = item.score !== undefined ? item.score : (item.mos_score !== undefined ? item.mos_score : "0.00");
-      const rawLimit = item.limit !== undefined ? item.limit : (item.limit_price !== undefined ? item.limit_price : "0.00");
-      const rawSpot = item.spot !== undefined ? item.spot : (item.spot_price !== undefined ? item.spot_price : "0.00");
+
+      const rawLimitUsd = item.limit_price_usd !== undefined ? item.limit_price_usd : (item.limit !== undefined ? item.limit : item.limit_price);
+      const rawSpotUsd = item.spot_price_usd !== undefined ? item.spot_price_usd : (item.spot !== undefined ? item.spot : item.spot_price);
 
       const numScore = parseFloat(rawScore);
-      const numLimit = parseFloat(String(rawLimit).replace(/[^0-9.]/g, ""));
-      const numSpot = parseFloat(String(rawSpot).replace(/[^0-9.]/g, ""));
+      const numLimitUsd = parseFloat(String(rawLimitUsd ?? "0").replace(/[^0-9.]/g, ""));
+      const numSpotUsd = parseFloat(String(rawSpotUsd ?? "0").replace(/[^0-9.]/g, ""));
+
+      const numLimitGbp = (item.limit_price_gbp !== undefined && !isNaN(parseFloat(item.limit_price_gbp)))
+        ? parseFloat(item.limit_price_gbp)
+        : (!isNaN(numLimitUsd) && numLimitUsd > 0 ? +(numLimitUsd / fx).toFixed(2) : 0);
+
+      const numSpotGbp = (item.spot_price_gbp !== undefined && !isNaN(parseFloat(item.spot_price_gbp)))
+        ? parseFloat(item.spot_price_gbp)
+        : (!isNaN(numSpotUsd) && numSpotUsd > 0 ? +(numSpotUsd / fx).toFixed(2) : 0);
 
       let allocGbp = WEEKLY_BUDGET_GBP;
       if (typeof item.allocation_gbp === "number" && !isNaN(item.allocation_gbp)) {
@@ -1111,8 +1149,8 @@
       }
 
       const isSplit = totalCandidates >= 2 && allocGbp < WEEKLY_BUDGET_GBP;
-      const computedShares = (!isNaN(numLimit) && numLimit > 0)
-        ? `~${(allocGbp / numLimit).toFixed(4)} shs`
+      const computedShares = (numLimitGbp > 0)
+        ? `~${(allocGbp / numLimitGbp).toFixed(4)} shs`
         : "Active";
 
       const roleLabel = item.roleLabel || (
@@ -1133,8 +1171,10 @@
         name: item.name || uInfo.name,
         theme: item.theme || uInfo.category || "AI_Infra",
         score: !isNaN(numScore) ? numScore.toFixed(2) : String(rawScore),
-        limit: !isNaN(numLimit) ? numLimit.toFixed(2) : String(rawLimit),
-        spot: !isNaN(numSpot) ? numSpot.toFixed(2) : String(rawSpot),
+        limit_price_usd: !isNaN(numLimitUsd) ? numLimitUsd.toFixed(2) : "0.00",
+        spot_price_usd: !isNaN(numSpotUsd) ? numSpotUsd.toFixed(2) : "0.00",
+        limit_price_gbp: numLimitGbp > 0 ? numLimitGbp.toFixed(2) : "0.00",
+        spot_price_gbp: numSpotGbp > 0 ? numSpotGbp.toFixed(2) : "0.00",
         allocation_gbp: +allocGbp.toFixed(2),
         allocation: `£${allocGbp.toFixed(2)}`,
         shares: item.shares || computedShares,
@@ -1168,26 +1208,23 @@
       document.getElementById("header-top-industry").textContent =
         topSector && topSector.pct > 0 ? `${topSector.sector} ${topSector.pct.toFixed(0)}%` : "Balanced";
 
+      // Show all 6 industries in the sphere strip so Fin_Toll, Cyber_Toll, etc. are always visible
       const stripEl = document.getElementById("sphere-industry-strip");
-      const activeSectors = sortedSectors.filter(s => s.pct > 0);
-      if (activeSectors.length === 0) {
-        stripEl.innerHTML = `<span class="text-[#8E8E93]">No sector weights in JSON</span>`;
-      } else {
-        stripEl.innerHTML = activeSectors.slice(0, 4).map(s => `
-          <span class="px-2 py-0.5 rounded-full bg-[#121214] border border-white/10 text-white">
-            ${s.sector} <span class="text-[#8E8E93]">${s.pct.toFixed(1)}%</span>
-          </span>
-        `).join("");
-      }
+      stripEl.innerHTML = sortedSectors.map(s => `
+        <span class="px-2 py-0.5 rounded-full bg-[#121214] border border-white/10 ${s.pct > 0 ? "text-white" : "text-[#8E8E93]"}">
+          ${s.sector} <span class="text-[#8E8E93]">${s.pct.toFixed(1)}%</span>
+        </span>
+      `).join("");
 
       document.getElementById("holdings-total-display").textContent =
         `${getCurrencySymbol()}${industryWeightsPct.grandTotal.toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
+      // Show all 6 weighted industries in Live Sector Distribution
       const listEl = document.getElementById("industry-weight-list");
       listEl.innerHTML = sortedSectors.map(s => {
         const isActive = s.pct > 0;
         return `
-          <div class="space-y-1.5 ${isActive ? "opacity-100" : "opacity-45"}">
+          <div class="space-y-1.5 ${isActive ? "opacity-100" : "opacity-60"}">
             <div class="flex items-center justify-between font-mono text-xs tabular">
               <span class="font-medium text-white">${s.sector}</span>
               <div class="flex items-center gap-2.5">
@@ -1228,8 +1265,9 @@
       const secondary = deployed[1] || null;
 
       if (primary) {
+        const primaryLimitFormatted = formatPriceForActiveCurrency(primary.limit_price_usd, primary.limit_price_gbp);
         document.getElementById("hero-primary-ticker").textContent = primary.ticker;
-        document.getElementById("hero-primary-limit").textContent = `£${primary.limit}`;
+        document.getElementById("hero-primary-limit").textContent = primaryLimitFormatted;
       }
 
       if (secondary) {
@@ -1249,6 +1287,9 @@
         const isDeployedSlot = deployed.some(d => d.ticker === item.ticker && d.rank === item.rank);
         const allocGbpVal = isDeployedSlot ? item.allocation_gbp : WEEKLY_BUDGET_GBP;
         const cardAlloc = formatFromGbp(allocGbpVal);
+        const limitFormatted = formatPriceForActiveCurrency(item.limit_price_usd, item.limit_price_gbp);
+        const spotFormatted = formatPriceForActiveCurrency(item.spot_price_usd, item.spot_price_gbp);
+        const numericLimit = limitFormatted.replace(/[^0-9.]/g, "");
         const surfaceClass = isDeployedSlot ? "glass-surface-active" : "glass-surface";
         const badgeClass = isDeployedSlot ? "bg-white text-black font-semibold" : "bg-white/10 text-white font-medium";
 
@@ -1273,11 +1314,11 @@
             <div class="grid grid-cols-3 gap-2 pt-2 border-t border-white/10 font-mono tabular">
               <div>
                 <div class="text-[10px] uppercase tracking-wider text-[#8E8E93]">Limit Price</div>
-                <div class="text-sm font-semibold text-white mt-0.5">£${item.limit}</div>
+                <div class="text-sm font-semibold text-white mt-0.5">${limitFormatted}</div>
               </div>
               <div>
                 <div class="text-[10px] uppercase tracking-wider text-[#8E8E93]">Spot Price</div>
-                <div class="text-sm text-[#8E8E93] mt-0.5">£${item.spot}</div>
+                <div class="text-sm text-[#8E8E93] mt-0.5">${spotFormatted}</div>
               </div>
               <div class="text-right">
                 <div class="text-[10px] uppercase tracking-wider text-[#8E8E93]">Allocation</div>
@@ -1287,10 +1328,10 @@
             </div>
 
             <div class="flex items-center gap-2 pt-1">
-              <button onclick="copyLimitToClipboard('${item.limit}', '${item.ticker}')" class="pressable flex-1 py-2 px-3 rounded-full ${isDeployedSlot ? "bg-white text-black font-semibold" : "bg-white/10 text-white font-medium"} text-xs font-mono tracking-tight">
-                Copy Limit £${item.limit}
+              <button onclick="copyLimitToClipboard('${numericLimit}', '${item.ticker}', '${limitFormatted}')" class="pressable flex-1 py-2 px-3 rounded-full ${isDeployedSlot ? "bg-white text-black font-semibold" : "bg-white/10 text-white font-medium"} text-xs font-mono tracking-tight">
+                Copy Limit ${limitFormatted}
               </button>
-              <button onclick="copyFullTicketLine('${item.ticker}', '${item.limit}', '${cardAlloc}', '${item.shares}')" class="pressable py-2 px-3.5 rounded-full bg-white/5 border border-white/10 text-xs text-[#8E8E93] hover:text-white font-mono">
+              <button onclick="copyFullTicketLine('${item.ticker}', '${limitFormatted}', '${cardAlloc}', '${item.shares}')" class="pressable py-2 px-3.5 rounded-full bg-white/5 border border-white/10 text-xs text-[#8E8E93] hover:text-white font-mono">
                 Ticket
               </button>
             </div>
@@ -1610,6 +1651,8 @@
                 .slice(0, 3)
                 .map((c, i) => normalizeCandidate(c, i, state.candidates.length));
             }
+            if (state.gate_title) activeSlate.gateTitle = state.gate_title;
+            if (state.gate_desc) activeSlate.gateDesc = state.gate_desc;
             syncedFromState = true;
           }
         }
@@ -1675,8 +1718,10 @@
             name: uInfo.name,
             theme: headerMatch[3] || uInfo.category,
             score: headerMatch[4],
-            limit: "0.00",
-            spot: "0.00",
+            limit_price_usd: "0.00",
+            spot_price_usd: "0.00",
+            limit_price_gbp: "0.00",
+            spot_price_gbp: "0.00",
             allocation_gbp: rank === 1 ? 60.00 : 40.00,
             allocation: rank === 1 ? "£60.00" : "£40.00",
             shares: "Active"
@@ -1684,10 +1729,13 @@
           continue;
         }
         if (current) {
-          const limSpot = line.match(/Limit:\s*[£$]?([0-9.]+)\s*\(Spot:\s*[£$]?([0-9.]+)\)/i);
+          const limSpot = line.match(/Limit:\s*[$]?([0-9.]+)(?:\s*USD)?(?:\s*\(~£([0-9.]+)\))?\s*\|\s*Spot:\s*[$]?([0-9.]+)/i);
           if (limSpot) {
-            current.limit = parseFloat(limSpot[1]).toFixed(2);
-            current.spot = parseFloat(limSpot[2]).toFixed(2);
+            current.limit_price_usd = parseFloat(limSpot[1]).toFixed(2);
+            current.spot_price_usd = parseFloat(limSpot[3]).toFixed(2);
+            if (limSpot[2]) {
+              current.limit_price_gbp = parseFloat(limSpot[2]).toFixed(2);
+            }
           }
           const ordMatch = line.match(/Order:\s*([£$]?[0-9.]+)\s*\(([^)]+)\)/i);
           if (ordMatch) {
@@ -1817,13 +1865,13 @@
       document.body.removeChild(ta);
     }
 
-    function copyLimitToClipboard(limitPrice, ticker) {
-      const numeric = String(limitPrice).replace(/[^0-9.]/g, "");
-      copyTextToClipboard(numeric, `Copied ${ticker} Limit · £${numeric}`);
+    function copyLimitToClipboard(numericPrice, ticker, formattedPrice) {
+      const cleanNum = String(numericPrice).replace(/[^0-9.]/g, "");
+      copyTextToClipboard(cleanNum, `Copied ${ticker} Limit · ${formattedPrice || cleanNum}`);
     }
 
-    function copyFullTicketLine(ticker, limitPrice, allocation, shares) {
-      copyTextToClipboard(`${ticker} | Limit: £${limitPrice} | Order: ${allocation} (${shares})`, `Copied ${ticker} Ticket`);
+    function copyFullTicketLine(ticker, limitFormatted, allocation, shares) {
+      copyTextToClipboard(`${ticker} | Limit: ${limitFormatted} | Order: ${allocation} (${shares})`, `Copied ${ticker} Ticket`);
     }
 
     function copyRawBroadcast() {
