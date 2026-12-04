@@ -37,7 +37,7 @@
 
   <style>
     :root {
-      --safe-top: env(safe-area-inset-top, 14px);
+      --safe-top: env(safe-area-inset-top, 16px);
       --safe-bottom: env(safe-area-inset-bottom, 20px);
     }
 
@@ -53,7 +53,15 @@
       -webkit-user-select: text;
     }
 
-    html, body {
+    html {
+      margin: 0;
+      padding: 0;
+      background-color: #000000;
+      color: #FFFFFF;
+      min-height: 100dvh;
+    }
+
+    body {
       margin: 0;
       padding: 0;
       background-color: #000000;
@@ -63,7 +71,7 @@
       -moz-osx-font-smoothing: grayscale;
       overscroll-behavior-y: none;
       min-height: 100dvh;
-      overflow-x: hidden;
+      overflow-x: clip;
     }
 
     .tabular {
@@ -144,7 +152,7 @@
   <!-- ========================================================= -->
   <!-- FLOATING APPLE DYNAMIC-ISLAND STYLE CAPSULE TOAST         -->
   <!-- ========================================================= -->
-  <div id="capsule-toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 -translate-y-3 transition-all duration-300" style="margin-top: var(--safe-top);">
+  <div id="capsule-toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 -translate-y-3 transition-all duration-300" style="margin-top: calc(var(--safe-top) + 6px);">
     <div class="px-4 py-2 rounded-full bg-white text-black shadow-2xl flex items-center gap-2.5 text-xs font-medium tracking-tight">
       <span class="w-2 h-2 rounded-full bg-black"></span>
       <span id="toast-message" class="font-mono font-semibold">Copied</span>
@@ -154,7 +162,7 @@
   <!-- ========================================================= -->
   <!-- MAIN APP CONTAINER                                        -->
   <!-- ========================================================= -->
-  <div class="relative max-w-md mx-auto min-h-[100dvh] flex flex-col px-4" style="padding-top: max(12px, var(--safe-top)); padding-bottom: calc(32px + var(--safe-bottom));">
+  <div class="relative max-w-md mx-auto min-h-[100dvh] flex flex-col px-4" style="padding-top: calc(var(--safe-top) + 20px); padding-bottom: calc(32px + var(--safe-bottom));">
 
     <!-- Top Status Header -->
     <header class="flex items-center justify-between py-2">
