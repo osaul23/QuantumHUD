@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#000000" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Value Engine" />
   <title>Value Engine</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -165,7 +166,7 @@
           <!-- Top-Left Minimal Mode Label -->
           <div class="absolute top-3.5 left-4 pointer-events-none">
             <div id="orb-mode-kicker" class="text-[10px] uppercase tracking-[0.14em] text-[#636366] font-medium">Live Telemetry</div>
-            <div id="orb-mode-sub" class="tnum text-[12px] text-[#A1A1AA] mt-0.5">Avg Discount · 3.67%</div>
+            <div id="orb-mode-sub" class="tnum text-[12px] text-[#A1A1AA] mt-0.5">Avg Discount · 3.00%</div>
           </div>
 
           <!-- Top-Right Interactive Reset Button (visible only when scrubbing != 0%) -->
@@ -187,10 +188,10 @@
           <div id="orb-telemetry-live">
             <div class="flex items-center justify-between gap-2">
               <h2 id="gate-title" class="text-[14px] font-semibold text-white tracking-[-0.01em]">60/40 Cross-Theme Split Active</h2>
-              <span id="slate-split-pill" class="tnum text-[11px] text-[#A1A1AA] font-medium shrink-0">$340 / $60</span>
+              <span id="slate-split-pill" class="tnum text-[11px] text-[#A1A1AA] font-medium shrink-0">$85 / $15</span>
             </div>
             <p id="gate-desc" class="text-[12px] text-[#A1A1AA] leading-relaxed mt-1">
-              60% ($204) routed to NVDA (AI_Infra) and 40% ($136) to ISRG (Healthcare). #3 stands by as slippage guard.
+              60% ($51) routed to MU (AI_Infra) and 40% ($34) to MCO (Fin_Toll). #3 stands by as slippage guard.
             </p>
           </div>
 
@@ -207,7 +208,7 @@
               </div>
               <div class="border-l border-white/[0.09] pl-3 text-right">
                 <div class="text-[10px] uppercase tracking-[0.08em] text-[#636366]">Unlocked Cash</div>
-                <div id="orb-sim-cash" class="tnum text-[16px] font-semibold text-white mt-0.5">$132.00</div>
+                <div id="orb-sim-cash" class="tnum text-[16px] font-semibold text-white mt-0.5">$0.59</div>
               </div>
             </div>
           </div>
@@ -235,24 +236,24 @@
             <div class="text-[13px] font-medium text-white">Weekly Capital Routing</div>
             <div class="text-[11px] text-[#636366] mt-0.5">Live balance of active bids vs. reserve rollover</div>
           </div>
-          <span class="tnum text-[12px] text-[#A1A1AA] font-medium">$400.00 Total</span>
+          <span class="tnum text-[12px] text-[#A1A1AA] font-medium">$100.00 Total</span>
         </div>
 
         <div class="grid grid-cols-2 gap-3 pt-3 border-t border-white/[0.09]">
           <div>
             <div class="text-[11px] text-[#636366]">Active Equity Orders</div>
-            <div id="summary-active-equity" class="tnum text-[20px] font-semibold text-white mt-0.5 tracking-[-0.02em]">$340.00</div>
+            <div id="summary-active-equity" class="tnum text-[20px] font-semibold text-white mt-0.5 tracking-[-0.02em]">$85.00</div>
             <div id="summary-active-sub" class="tnum text-[11px] text-[#A1A1AA] mt-0.5">2 active limit tickets</div>
           </div>
           <div class="border-l border-white/[0.09] pl-3">
             <div class="text-[11px] text-[#636366]">Rolled to Reserve</div>
-            <div id="summary-vault-route" class="tnum text-[20px] font-semibold text-white mt-0.5 tracking-[-0.02em]">$60.00</div>
-            <div id="summary-vault-sub" class="tnum text-[11px] text-[#A1A1AA] mt-0.5">$60 base + $0 skipped</div>
+            <div id="summary-vault-route" class="tnum text-[20px] font-semibold text-white mt-0.5 tracking-[-0.02em]">$15.00</div>
+            <div id="summary-vault-sub" class="tnum text-[11px] text-[#A1A1AA] mt-0.5">$15 base + $0 skipped</div>
           </div>
         </div>
 
         <button id="btn-commit-week-vault" type="button" class="mt-4 w-full min-h-[44px] rounded-xl bg-[#161618] border border-white/[0.14] hover:border-white/35 active:bg-white active:text-black text-[13px] font-medium text-white transition-colors">
-          Log $<span id="btn-commit-amount" class="tnum">60.00</span> to Dry Powder Reserve
+          Log $<span id="btn-commit-amount" class="tnum">15.00</span> to Dry Powder Reserve
         </button>
       </div>
     </section>
@@ -279,7 +280,7 @@
         </div>
 
         <div id="vault-hero-balance" class="tnum text-[42px] font-semibold tracking-[-0.04em] text-white leading-none mt-4">
-          $264.00
+          $1.18
         </div>
 
         <!-- Primary Monochrome Action Buttons -->
@@ -287,12 +288,12 @@
           <button id="btn-toggle-adjust" type="button" class="min-h-[44px] rounded-xl bg-white text-black font-medium text-[13px] hover:bg-[#E4E4E7] active:scale-[0.99] transition-all">
             + Adjust Balance
           </button>
-          <button id="btn-log-weekly-60" type="button" class="min-h-[44px] rounded-xl bg-[#161618] border border-white/[0.14] text-white font-medium text-[13px] hover:border-white/35 active:bg-[#27272A] transition-colors">
-            Log Weekly +$60
+          <button id="btn-log-weekly-15" type="button" class="min-h-[44px] rounded-xl bg-[#161618] border border-white/[0.14] text-white font-medium text-[13px] hover:border-white/35 active:bg-[#27272A] transition-colors">
+            Log Weekly +$15
           </button>
         </div>
 
-        <!-- Clean Inline Balance Adjustment Drawer (No Steppers) -->
+        <!-- Clean Inline Balance Adjustment Drawer -->
         <div id="vault-adjust-drawer" class="hidden mt-4 pt-4 border-t border-white/[0.09]">
           <div class="grid grid-cols-3 gap-1.5 bg-[#09090B] p-1 rounded-xl border border-white/[0.09]">
             <button type="button" data-adjust-mode="deposit" class="adjust-mode-btn min-h-[36px] rounded-lg text-[12px] font-medium bg-white text-black transition-colors">Deposit</button>
@@ -305,7 +306,7 @@
               <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#A1A1AA] text-[15px] tnum">$</span>
               <input id="vault-adjust-amount" type="number" step="0.01" min="0" inputmode="decimal" placeholder="0.00" class="tnum w-full min-h-[44px] bg-[#161618] border border-white/[0.12] focus:border-white/40 rounded-xl pl-8 pr-4 text-[15px] text-white placeholder-[#636366] focus:outline-none" />
             </div>
-            <input id="vault-adjust-note" type="text" placeholder="Optional note (e.g. W49 skipped NVDA rollover)" class="w-full min-h-[44px] bg-[#161618] border border-white/[0.12] focus:border-white/40 rounded-xl px-3.5 text-[13px] text-white placeholder-[#636366] focus:outline-none" />
+            <input id="vault-adjust-note" type="text" placeholder="Optional note (e.g. W49 skipped rollover)" class="w-full min-h-[44px] bg-[#161618] border border-white/[0.12] focus:border-white/40 rounded-xl px-3.5 text-[13px] text-white placeholder-[#636366] focus:outline-none" />
             <div class="grid grid-cols-2 gap-2">
               <button id="btn-cancel-adjust" type="button" class="min-h-[44px] rounded-xl bg-[#161618] border border-white/[0.09] text-[13px] font-medium text-[#A1A1AA] hover:text-white">
                 Cancel
@@ -318,14 +319,14 @@
         </div>
       </div>
 
-      <!-- 2. Weekly Allocation Bar ($400/wk) -->
+      <!-- 2. Weekly Allocation Bar ($100/wk) -->
       <div class="mt-4 bg-[#0E0E10] border border-white/[0.09] rounded-2xl p-4">
         <div class="flex items-center justify-between">
           <div>
             <h2 class="text-[14px] font-semibold text-white tracking-[-0.01em]">Weekly Commitment Split</h2>
-            <p class="text-[11px] text-[#636366] mt-0.5">Standard $400 weekly capital schedule</p>
+            <p class="text-[11px] text-[#636366] mt-0.5">Standard $100 weekly capital schedule</p>
           </div>
-          <span class="tnum text-[13px] font-medium text-white">$400 / wk</span>
+          <span class="tnum text-[13px] font-medium text-white">$100 / wk</span>
         </div>
 
         <!-- Monochrome Segmented Progress Bar -->
@@ -338,14 +339,14 @@
           <div class="flex items-start gap-2.5">
             <span class="w-2 h-2 rounded-full bg-white mt-1.5 shrink-0"></span>
             <div>
-              <div class="tnum text-[13px] font-medium text-white">85% · $340.00</div>
+              <div class="tnum text-[13px] font-medium text-white">85% · $85.00</div>
               <div class="text-[11px] text-[#636366]">Active Equities Slate</div>
             </div>
           </div>
           <div class="flex items-start gap-2.5">
             <span class="w-2 h-2 rounded-full bg-[#52525B] mt-1.5 shrink-0"></span>
             <div>
-              <div class="tnum text-[13px] font-medium text-[#D4D4D8]">15% · $60.00</div>
+              <div class="tnum text-[13px] font-medium text-[#D4D4D8]">15% · $15.00</div>
               <div class="text-[11px] text-[#636366]">Automatic Reserve Deposit</div>
             </div>
           </div>
@@ -387,7 +388,7 @@
               <div class="text-[11px] text-[#636366] mt-0.5">Deploy 25% of reserve into top moat</div>
             </div>
             <div class="text-right">
-              <div id="tier-amount-1" class="tnum text-[15px] font-semibold text-white">$66.00</div>
+              <div id="tier-amount-1" class="tnum text-[15px] font-semibold text-white">$0.30</div>
               <div class="tnum text-[10px] text-[#636366] uppercase tracking-wider">Tranche 1</div>
             </div>
           </div>
@@ -401,7 +402,7 @@
               <div class="text-[11px] text-[#636366] mt-0.5">Deploy 50% · Matches CRASH_DRAWDOWN_LIMIT</div>
             </div>
             <div class="text-right">
-              <div id="tier-amount-2" class="tnum text-[15px] font-semibold text-white">$132.00</div>
+              <div id="tier-amount-2" class="tnum text-[15px] font-semibold text-white">$0.59</div>
               <div class="tnum text-[10px] text-[#636366] uppercase tracking-wider">Tranche 2</div>
             </div>
           </div>
@@ -415,7 +416,7 @@
               <div class="text-[11px] text-[#636366] mt-0.5">Deploy 100% of reserve on generational fear</div>
             </div>
             <div class="text-right">
-              <div id="tier-amount-3" class="tnum text-[15px] font-semibold text-white">$264.00</div>
+              <div id="tier-amount-3" class="tnum text-[15px] font-semibold text-white">$1.18</div>
               <div class="tnum text-[10px] text-[#636366] uppercase tracking-wider">Tranche 3</div>
             </div>
           </div>
@@ -517,7 +518,7 @@
     </section>
 
     <!-- ====================================================== -->
-    <!-- TAB 4: SYSTEM (GITHUB SYNC, JSON, NTFY, EXPORT)        -->
+    <!-- TAB 4: SYSTEM (GITHUB SYNC, PAT, JSON, NTFY, EXPORT)   -->
     <!-- ====================================================== -->
     <section id="tab-system" class="tab-panel px-5 pt-6">
 
@@ -527,12 +528,12 @@
         <p class="text-[12px] text-[#636366] mt-1.5">Live repository sync, offline import, and device alerts</p>
       </header>
 
-      <!-- 1. GitHub Repository Sync -->
+      <!-- 1. GitHub Repository Sync (Private Repo PAT Enabled) -->
       <div class="mt-5 bg-[#0E0E10] border border-white/[0.09] rounded-2xl p-4">
         <div class="flex items-start justify-between">
           <div>
             <h2 class="text-[14px] font-semibold text-white tracking-[-0.01em]">GitHub State Sync</h2>
-            <p class="text-[11px] text-[#636366] mt-0.5">Fetch weekly_value_engine.py output directly from raw GitHub</p>
+            <p class="text-[11px] text-[#636366] mt-0.5">Authenticates with your private repository via GitHub API</p>
           </div>
           <span id="system-last-sync" class="tnum text-[11px] text-[#636366]">Local Seed</span>
         </div>
@@ -540,7 +541,7 @@
         <div class="mt-4 space-y-3">
           <div>
             <label for="input-gh-repo" class="block text-[11px] text-[#A1A1AA] mb-1">GitHub Username / Repo</label>
-            <input id="input-gh-repo" type="text" placeholder="osaul23/value-engine" class="w-full min-h-[44px] bg-[#161618] border border-white/[0.12] focus:border-white/40 rounded-xl px-3.5 text-[13px] font-mono text-white placeholder-[#636366] focus:outline-none" />
+            <input id="input-gh-repo" type="text" placeholder="osaul23/fridayvalueengine" class="w-full min-h-[44px] bg-[#161618] border border-white/[0.12] focus:border-white/40 rounded-xl px-3.5 text-[13px] font-mono text-white placeholder-[#636366] focus:outline-none" />
           </div>
 
           <div class="grid grid-cols-2 gap-2.5">
@@ -554,13 +555,26 @@
             </div>
           </div>
 
-          <div id="gh-url-preview" class="text-[11px] font-mono text-[#636366] bg-[#09090B] border border-white/[0.07] rounded-lg px-3 py-2 break-all">
-            https://raw.githubusercontent.com/osaul23/value-engine/main/value_engine_state.json
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label for="input-gh-pat" class="block text-[11px] text-[#A1A1AA]">GitHub Fine-Grained PAT (Contents + Actions)</label>
+              <button id="btn-toggle-pat" type="button" class="text-[11px] text-[#A1A1AA] hover:text-white">Show</button>
+            </div>
+            <input id="input-gh-pat" type="password" placeholder="github_pat_..." class="w-full min-h-[44px] bg-[#161618] border border-white/[0.12] focus:border-white/40 rounded-xl px-3.5 text-[13px] font-mono text-white placeholder-[#636366] focus:outline-none" />
           </div>
 
-          <button id="btn-system-sync" type="button" class="w-full min-h-[44px] rounded-xl bg-white text-black font-semibold text-[13px] hover:bg-[#E4E4E7] active:scale-[0.99] transition-all">
-            Sync Live JSON
-          </button>
+          <div id="gh-url-preview" class="text-[11px] font-mono text-[#636366] bg-[#09090B] border border-white/[0.07] rounded-lg px-3 py-2 break-all">
+            https://api.github.com/repos/osaul23/fridayvalueengine/contents/value_engine_state.json
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <button id="btn-system-sync" type="button" class="min-h-[44px] rounded-xl bg-white text-black font-semibold text-[13px] hover:bg-[#E4E4E7] active:scale-[0.99] transition-all">
+              Sync Live JSON
+            </button>
+            <button id="btn-run-scan" type="button" class="min-h-[44px] rounded-xl bg-[#161618] border border-white/[0.16] hover:border-white/40 text-[13px] font-medium text-white transition-colors">
+              Run Live Scan
+            </button>
+          </div>
 
           <p id="gh-sync-feedback" class="hidden text-[12px] text-[#A1A1AA] pt-1"></p>
         </div>
@@ -578,7 +592,7 @@
           </button>
         </div>
 
-        <textarea id="textarea-manual-json" rows="5" spellcheck="false" placeholder='{"last_run_week":"2026-W49","dry_powder_usd":264.0,"candidates":[...]}' class="mt-3 w-full bg-[#161618] border border-white/[0.12] focus:border-white/40 rounded-xl p-3 text-[12px] font-mono text-[#D4D4D8] placeholder-[#636366] focus:outline-none resize-y"></textarea>
+        <textarea id="textarea-manual-json" rows="5" spellcheck="false" placeholder='{"last_run_week":"2026-W49","dry_powder_usd":1.18,"candidates":[...]}' class="mt-3 w-full bg-[#161618] border border-white/[0.12] focus:border-white/40 rounded-xl p-3 text-[12px] font-mono text-[#D4D4D8] placeholder-[#636366] focus:outline-none resize-y"></textarea>
 
         <div class="mt-2.5 flex items-center justify-between gap-2.5">
           <button id="btn-apply-manual-json" type="button" class="flex-1 min-h-[44px] rounded-xl bg-[#161618] border border-white/[0.16] hover:border-white/40 text-[13px] font-medium text-white transition-colors">
@@ -672,9 +686,13 @@
     /**
      * =========================================================================
      * VALUE ENGINE — CLIENT APPLICATION LOGIC
-     * Pure Monochrome Apple HIG Architecture wired to weekly_value_engine.py
+     * Pure Monochrome Apple HIG Architecture · $100/Week Calibration
      * =========================================================================
      */
+
+    const WEEKLY_TOTAL = 100.0;
+    const WEEKLY_EQUITY_CAP = 85.0;
+    const BASE_VAULT = 15.0;
 
     // -------------------------------------------------------------------------
     // 1. STATIC DOMAIN METADATA (EXACT 15 TICKERS FROM MOAT_WATCHLIST)
@@ -803,86 +821,85 @@
     ];
 
     const UNIVERSE_BY_TICKER = Object.fromEntries(ELITE_UNIVERSE.map(item => [item.ticker, item]));
-
     const THEME_FILTERS = ["All", "AI_Infra", "Grid_Power", "Cloud_Moat", "Cyber_Toll", "Healthcare", "Fin_Toll"];
 
-    // Exact Preloaded Week 2026-W49 Seed matching weekly_value_engine.py schema
+    // Preloaded Week 2026-W49 Seed ($100/week calibrated)
     const DEFAULT_STATE = {
       last_run_week: "2026-W49",
-      dry_powder_usd: 264.00,
+      dry_powder_usd: 1.18,
       gate_title: "60/40 Cross-Theme Split Active",
-      gate_desc: "60% ($204) routed to NVDA (AI_Infra) and 40% ($136) to ISRG (Healthcare). #3 stands by as slippage guard.",
-      holdings_usd: {},
+      gate_desc: "60% ($51) routed to MU (AI_Infra) and 40% ($34) to MCO (Fin_Toll). #3 stands by as slippage guard.",
+      holdings_usd: {
+        NVDA: 181.33,
+        ISRG: 128.74,
+        META: 82.32,
+        MU: 62.13,
+        ETN: 58.13
+      },
       candidates: [
         {
           rank: 1,
-          ticker: "NVDA",
+          ticker: "MU",
           theme: "AI_Infra",
-          spot_price: 136.75,
-          limit_price: 130.26,
-          mos_score: 90.81,
-          allocation_usd: 204.00,
-          allocation: "$204.00",
-          shares: "~1.5661 shs",
-          roleLabel: "Primary Target · 60% Split ($204)"
+          spot_price: 726.32,
+          limit_price: 692.54,
+          mos_score: 84.78,
+          allocation_usd: 51.00,
+          allocation: "$51.00",
+          shares: "~0.0736 shs",
+          roleLabel: "Primary Target · 60% Split ($51)"
         },
         {
           rank: 2,
-          ticker: "ISRG",
-          theme: "Healthcare",
-          spot_price: 428.36,
-          limit_price: 421.29,
-          mos_score: 82.89,
-          allocation_usd: 136.00,
-          allocation: "$136.00",
-          shares: "~0.3228 shs",
-          roleLabel: "Co-Target #2 · 40% Split ($136)"
+          ticker: "MCO",
+          theme: "Fin_Toll",
+          spot_price: 492.21,
+          limit_price: 486.20,
+          mos_score: 74.41,
+          allocation_usd: 34.00,
+          allocation: "$34.00",
+          shares: "~0.0699 shs",
+          roleLabel: "Co-Target #2 · 40% Split ($34)"
         },
         {
           rank: 3,
-          ticker: "ASML",
+          ticker: "AVGO",
           theme: "AI_Infra",
-          spot_price: 1326.20,
-          limit_price: 1291.58,
-          mos_score: 90.46,
-          allocation_usd: 204.00,
-          allocation: "$204.00",
-          shares: "~0.1579 shs",
+          spot_price: 317.79,
+          limit_price: 307.85,
+          mos_score: 84.35,
+          allocation_usd: 51.00,
+          allocation: "$51.00",
+          shares: "~0.1657 shs",
           roleLabel: "Standby Fallback · Slippage Guard"
         }
       ]
     };
 
     const DEFAULT_SETTINGS = {
-      repo: "osaul23/value-engine",
+      repo: "osaul23/fridayvalueengine",
       branch: "main",
       path: "value_engine_state.json",
+      pat: "",
       ntfyTopic: "tradingengine",
       lastSync: null
     };
 
     const DEFAULT_LOG = [
       {
-        id: "seed-2",
-        label: "W49 Unfilled / Skipped Rollover",
-        amount: 204.00,
-        balanceAfter: 264.00,
-        timestamp: "Dec 4, 2026"
-      },
-      {
         id: "seed-1",
-        label: "W49 Weekly Base Reserve (15%)",
-        amount: 60.00,
-        balanceAfter: 60.00,
+        label: "W49 Synced Dry Powder Reserve",
+        amount: 1.18,
+        balanceAfter: 1.18,
         timestamp: "Dec 4, 2026"
       }
     ];
 
     const STORAGE_KEYS = {
-      STATE: "ve_monochrome_state_v1",
-      STATUSES: "ve_monochrome_statuses_v1",
-      LOG: "ve_monochrome_vault_log_v1",
-      SETTINGS: "ve_monochrome_settings_v1"
+      STATE: "ve_monochrome_state_v2",
+      STATUSES: "ve_monochrome_statuses_v2",
+      LOG: "ve_monochrome_vault_log_v2",
+      SETTINGS: "ve_monochrome_settings_v2"
     };
 
     // -------------------------------------------------------------------------
@@ -892,6 +909,15 @@
     let cardStatuses = loadFromStorage(STORAGE_KEYS.STATUSES, {});
     let vaultLog = loadFromStorage(STORAGE_KEYS.LOG, structuredCloneSafe(DEFAULT_LOG));
     let settings = loadFromStorage(STORAGE_KEYS.SETTINGS, structuredCloneSafe(DEFAULT_SETTINGS));
+
+    // Inherit existing PAT from prior QuantumHUD localStorage if present
+    if (!settings.pat) {
+      const legacyPat = localStorage.getItem("ve_minimal_gh_pat");
+      if (legacyPat) {
+        settings.pat = legacyPat;
+        saveToStorage(STORAGE_KEYS.SETTINGS, settings);
+      }
+    }
 
     let activeTab = "slate";
     let activeThemeFilter = "All";
@@ -928,10 +954,13 @@
       }
     }
 
-    /**
-     * Strips any raw HTML tags (such as <span class='...'> emitted by weekly_value_engine.py)
-     * into safe, clean plain English text.
-     */
+    function decodeBase64Utf8(b64) {
+      const cleaned = b64.replace(/\s/g, "");
+      const binary = atob(cleaned);
+      const bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
+      return new TextDecoder("utf-8").decode(bytes);
+    }
+
     function stripHtml(input) {
       if (!input || typeof input !== "string") return "";
       const temp = document.createElement("div");
@@ -978,9 +1007,6 @@
       }, 2400);
     }
 
-    /**
-     * Reliable iframe-safe clipboard copy using document.execCommand('copy')
-     */
     function copyTextToClipboard(text) {
       try {
         const ta = document.createElement("textarea");
@@ -995,9 +1021,7 @@
         const success = document.execCommand("copy");
         document.body.removeChild(ta);
         if (success) return true;
-      } catch (err) {
-        // Fallback below
-      }
+      } catch (err) {}
       try {
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(text);
@@ -1009,52 +1033,22 @@
       return false;
     }
 
-    /**
-     * Computes drawdown tranche state from simulatedDrawdown (0..30)
-     */
     function getDrawdownTranche(ddPercent) {
       const balance = Math.max(0, Number(appState.dry_powder_usd) || 0);
       if (ddPercent >= 25) {
-        return {
-          tierIndex: 3,
-          label: "Tranche 3 · 100%",
-          pct: 1.0,
-          unlocked: balance
-        };
+        return { tierIndex: 3, label: "Tranche 3 · 100%", pct: 1.0, unlocked: balance };
       }
       if (ddPercent >= 15) {
-        return {
-          tierIndex: 2,
-          label: "Tranche 2 · 50%",
-          pct: 0.50,
-          unlocked: balance * 0.50
-        };
+        return { tierIndex: 2, label: "Tranche 2 · 50%", pct: 0.50, unlocked: balance * 0.50 };
       }
       if (ddPercent >= 10) {
-        return {
-          tierIndex: 1,
-          label: "Tranche 1 · 25%",
-          pct: 0.25,
-          unlocked: balance * 0.25
-        };
+        return { tierIndex: 1, label: "Tranche 1 · 25%", pct: 0.25, unlocked: balance * 0.25 };
       }
-      return {
-        tierIndex: 0,
-        label: "Standby · 0%",
-        pct: 0.0,
-        unlocked: 0.0
-      };
+      return { tierIndex: 0, label: "Standby · 0%", pct: 0.0, unlocked: 0.0 };
     }
 
-    /**
-     * Calculates live weekly active equity vs rolled-to-vault totals cleanly
-     * without double-counting the #3 Standby Fallback unless it replaces a skipped slot.
-     */
     function computeWeeklyRoutingTotals() {
       const candidates = Array.isArray(appState.candidates) ? appState.candidates : [];
-      const WEEKLY_TOTAL = 400.0;
-      const WEEKLY_EQUITY_CAP = 340.0;
-      const BASE_VAULT = 60.0;
 
       if (candidates.length === 0) {
         return {
@@ -1069,7 +1063,6 @@
       let activeEquity = 0;
       let activeCount = 0;
 
-      // Sum active/executed primary slots
       for (let i = 0; i < Math.min(primaryCount, candidates.length); i++) {
         const c = candidates[i];
         const st = getCardStatus(c.ticker);
@@ -1079,7 +1072,6 @@
         }
       }
 
-      // If a standby fallback (#3) is explicitly marked Executed and there is unallocated equity room, count it
       if (candidates.length > primaryCount) {
         for (let i = primaryCount; i < candidates.length; i++) {
           const c = candidates[i];
@@ -1097,12 +1089,7 @@
       const skippedRollover = Math.max(0, Math.round((WEEKLY_EQUITY_CAP - activeEquity) * 100) / 100);
       const totalVaultRoute = Math.round((BASE_VAULT + skippedRollover) * 100) / 100;
 
-      return {
-        activeEquity,
-        activeCount,
-        skippedRollover,
-        totalVaultRoute
-      };
+      return { activeEquity, activeCount, skippedRollover, totalVaultRoute };
     }
 
     function computeAverageDiscountPct() {
@@ -1133,7 +1120,6 @@
     function syncDrawdownUI() {
       const tranche = getDrawdownTranche(simulatedDrawdown);
 
-      // Update Slate Orb Readout
       const livePanel = document.getElementById("orb-telemetry-live");
       const simPanel = document.getElementById("orb-telemetry-sim");
       const resetWrap = document.getElementById("orb-reset-wrap");
@@ -1161,7 +1147,6 @@
         hint.textContent = "Drag orb horizontally to test S&P 500 drawdowns";
       }
 
-      // Update Vault Slider & Ladder Cards
       const slider = document.getElementById("vault-drawdown-slider");
       const sliderReadout = document.getElementById("vault-slider-readout");
       const vaultResetBtn = document.getElementById("btn-vault-slider-reset");
@@ -1206,7 +1191,7 @@
       document.getElementById("summary-active-equity").textContent = formatCurrency(totals.activeEquity);
       document.getElementById("summary-active-sub").textContent = `${totals.activeCount} active limit ${totals.activeCount === 1 ? "ticket" : "tickets"}`;
       document.getElementById("summary-vault-route").textContent = formatCurrency(totals.totalVaultRoute);
-      document.getElementById("summary-vault-sub").textContent = `$60 base + ${formatCurrency(totals.skippedRollover).replace(".00", "")} skipped`;
+      document.getElementById("summary-vault-sub").textContent = `$15 base + ${formatCurrency(totals.skippedRollover).replace(".00", "")} skipped`;
       document.getElementById("btn-commit-amount").textContent = totals.totalVaultRoute.toFixed(2);
 
       const container = document.getElementById("slate-cards-container");
@@ -1217,7 +1202,7 @@
           <div class="bg-[#0E0E10] border border-white/[0.09] rounded-2xl p-6 text-center">
             <div class="text-[15px] font-semibold text-white">100% Cash Preservation</div>
             <p class="text-[12px] text-[#A1A1AA] mt-1.5 leading-relaxed">
-              No stocks cleared Buffett margin-of-safety filters this week. Full $400.00 routes cleanly to Dry Powder Reserve.
+              No stocks cleared Buffett margin-of-safety filters this week. Full $100.00 routes cleanly to Dry Powder Reserve.
             </p>
           </div>
         `;
@@ -1248,7 +1233,6 @@
 
         return `
           <article class="bg-[#0E0E10] border ${isExecuted ? "border-white/35" : "border-white/[0.09]"} rounded-2xl overflow-hidden transition-opacity duration-200 ${isSkipped ? "opacity-45" : "opacity-100"}">
-            <!-- Clickable Card Header (Expands Inline Buffett Mechanics) -->
             <button type="button" data-expand-ticker="${c.ticker}" class="card-expand-btn w-full text-left px-4 pt-4 pb-3 flex items-start justify-between gap-3 hover:bg-white/[0.02] transition-colors">
               <div class="min-w-0">
                 <div class="flex items-center gap-2 flex-wrap">
@@ -1271,7 +1255,6 @@
               </div>
             </button>
 
-            <!-- Primary Financial Figures (Robinhood Legibility) -->
             <div class="px-4 pb-3.5 pt-2 border-t border-white/[0.06] grid grid-cols-2 gap-3 items-end">
               <div>
                 <div class="text-[11px] text-[#636366]">Order Size</div>
@@ -1285,7 +1268,6 @@
               </div>
             </div>
 
-            <!-- Action Row: Copy Limit + Monochrome State Toggle -->
             <div class="px-4 pb-4 flex items-center justify-between gap-2">
               <button type="button" data-copy-limit="${limit.toFixed(2)}" class="copy-limit-btn min-h-[38px] px-3 rounded-xl bg-[#161618] border border-white/[0.12] hover:border-white/35 text-[12px] font-medium text-white transition-colors shrink-0">
                 Copy Limit
@@ -1304,7 +1286,6 @@
               </div>
             </div>
 
-            <!-- Inline Expandable Buffett & Mechanics Breakdown -->
             <div class="${isExpanded ? "block" : "hidden"} bg-[#161618]/70 border-t border-white/[0.09] px-4 py-3.5">
               <div class="text-[11px] uppercase tracking-[0.08em] text-[#636366] mb-2">Buffett &amp; Entry Mechanics</div>
               <p class="text-[12px] text-[#D4D4D8] leading-relaxed mb-3">${meta.moat}</p>
@@ -1331,7 +1312,6 @@
         `;
       }).join("");
 
-      // Bind Card Events
       container.querySelectorAll(".card-expand-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           const t = btn.getAttribute("data-expand-ticker");
@@ -1397,7 +1377,6 @@
     }
 
     function renderUniverse() {
-      // Render Filter Tabs
       const tabsEl = document.getElementById("universe-theme-tabs");
       tabsEl.innerHTML = THEME_FILTERS.map(theme => {
         const isActive = activeThemeFilter === theme;
@@ -1415,7 +1394,6 @@
         });
       });
 
-      // Ranked Set for Current Week Tag
       const rankedTickers = new Set((appState.candidates || []).map(c => c.ticker));
       const shortWeek = (appState.last_run_week || "W49").replace(/^\d{4}-/, "");
 
@@ -1468,20 +1446,20 @@
     }
 
     function renderSystem() {
-      document.getElementById("input-gh-repo").value = settings.repo || "";
+      document.getElementById("input-gh-repo").value = settings.repo || "osaul23/fridayvalueengine";
       document.getElementById("input-gh-branch").value = settings.branch || "main";
       document.getElementById("input-gh-path").value = settings.path || "value_engine_state.json";
+      document.getElementById("input-gh-pat").value = settings.pat || "";
       document.getElementById("input-ntfy-topic").value = settings.ntfyTopic || "tradingengine";
       document.getElementById("system-last-sync").textContent = settings.lastSync ? `Synced ${settings.lastSync}` : "Local Seed";
       updateGithubUrlPreview();
     }
 
     function updateGithubUrlPreview() {
-      const repo = (document.getElementById("input-gh-repo").value || "osaul23/value-engine").trim();
-      const branch = (document.getElementById("input-gh-branch").value || "main").trim();
+      const repo = (document.getElementById("input-gh-repo").value || "osaul23/fridayvalueengine").trim();
       const path = (document.getElementById("input-gh-path").value || "value_engine_state.json").trim();
       document.getElementById("gh-url-preview").textContent =
-        `https://raw.githubusercontent.com/${repo}/${branch}/${path}`;
+        `https://api.github.com/repos/${repo}/contents/${path}`;
     }
 
     function renderAll() {
@@ -1516,7 +1494,7 @@
     }
 
     // -------------------------------------------------------------------------
-    // 7. GITHUB LIVE SYNC & MANUAL JSON APPLY
+    // 7. GITHUB LIVE SYNC (PRIVATE PAT API + RAW FALLBACK) & WORKFLOW TRIGGER
     // -------------------------------------------------------------------------
     function applyImportedState(parsed, sourceLabel) {
       if (!parsed || typeof parsed !== "object") {
@@ -1545,11 +1523,12 @@
     }
 
     async function syncFromGithub() {
-      const repo = (document.getElementById("input-gh-repo").value || settings.repo || "").trim();
+      const repo = (document.getElementById("input-gh-repo").value || settings.repo || "osaul23/fridayvalueengine").trim();
       const branch = (document.getElementById("input-gh-branch").value || settings.branch || "main").trim();
       const path = (document.getElementById("input-gh-path").value || settings.path || "value_engine_state.json").trim();
+      const pat = (document.getElementById("input-gh-pat").value || settings.pat || "").trim();
 
-      if (!repo) {
+      if (!repo || !repo.includes("/")) {
         showToast("Enter GitHub username/repo in System");
         return;
       }
@@ -1557,6 +1536,7 @@
       settings.repo = repo;
       settings.branch = branch;
       settings.path = path;
+      settings.pat = pat;
       saveToStorage(STORAGE_KEYS.SETTINGS, settings);
 
       const syncIcon = document.getElementById("sync-icon");
@@ -1566,14 +1546,33 @@
       syncIcon.classList.add("animate-spin");
       syncLabel.textContent = "Syncing";
 
-      const url = `https://raw.githubusercontent.com/${repo}/${branch}/${path}?t=${Date.now()}`;
-
       try {
-        const res = await fetch(url, { cache: "no-store" });
-        if (!res.ok) {
-          throw new Error(`HTTP ${res.status} — verify repo is public and path exists`);
+        const [owner, repoName] = repo.split("/");
+        const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repoName)}/contents/${path}?ref=${encodeURIComponent(branch)}&t=${Date.now()}`;
+        let data = null;
+
+        if (pat) {
+          const authRes = await fetch(apiUrl, {
+            headers: {
+              "Accept": "application/vnd.github+json",
+              "Authorization": `Bearer ${pat}`
+            },
+            cache: "no-store"
+          });
+          if (!authRes.ok) {
+            throw new Error(`HTTP ${authRes.status} — check PAT permissions`);
+          }
+          const payload = await authRes.json();
+          data = JSON.parse(decodeBase64Utf8(payload.content));
+        } else {
+          const rawUrl = `https://raw.githubusercontent.com/${repo}/${branch}/${path}?t=${Date.now()}`;
+          const rawRes = await fetch(rawUrl, { cache: "no-store" });
+          if (!rawRes.ok) {
+            throw new Error(`HTTP ${rawRes.status} — add PAT for private repo`);
+          }
+          data = await rawRes.json();
         }
-        const data = await res.json();
+
         applyImportedState(data, "GitHub Sync Complete");
         if (feedback) {
           feedback.textContent = `Synced live JSON from ${repo} (${data.last_run_week || "OK"}).`;
@@ -1583,12 +1582,40 @@
         const msg = err && err.message ? err.message : "Network error";
         showToast(`Sync failed: ${msg}`);
         if (feedback) {
-          feedback.textContent = `Unable to fetch raw JSON (${msg}). Use Manual Import below for private repos or offline testing.`;
+          feedback.textContent = `Sync error (${msg}). Verify your Fine-Grained PAT in System.`;
           feedback.classList.remove("hidden");
         }
       } finally {
         syncIcon.classList.remove("animate-spin");
         syncLabel.textContent = "Sync";
+      }
+    }
+
+    async function triggerLiveScan() {
+      const repo = (document.getElementById("input-gh-repo").value || settings.repo || "osaul23/fridayvalueengine").trim();
+      const branch = (document.getElementById("input-gh-branch").value || settings.branch || "main").trim();
+      const pat = (document.getElementById("input-gh-pat").value || settings.pat || "").trim();
+
+      if (!pat || !repo.includes("/")) {
+        showToast("Add GitHub PAT in System first");
+        return;
+      }
+
+      const [owner, repoName] = repo.split("/");
+      try {
+        const res = await fetch(`https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repoName)}/actions/workflows/friday_deployment.yml/dispatches`, {
+          method: "POST",
+          headers: {
+            "Authorization": `Bearer ${pat}`,
+            "Accept": "application/vnd.github+json",
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ ref: branch })
+        });
+        if (res.status !== 204 && !res.ok) throw new Error(`HTTP ${res.status}`);
+        showToast("Scan dispatched · sync in ~35s");
+      } catch (err) {
+        showToast(`Dispatch failed: ${err.message}`);
       }
     }
 
@@ -1607,9 +1634,8 @@
       let dragStartX = 0;
       let dragStartY = 0;
       let dragStartDD = 0;
-      let gestureLockedAxis = null; // 'x' | 'y' | null
+      let gestureLockedAxis = null;
 
-      // Generate Fibonacci sphere points for refined platinum micro-lattice
       function buildPoints(count) {
         const pts = [];
         const goldenAngle = Math.PI * (3 - Math.sqrt(5));
@@ -1655,7 +1681,6 @@
       function frame(ts) {
         if (!ctx) return;
 
-        // Smoothly interpolate tightness from live discount or simulated drawdown
         const discountNorm = Math.min(1, computeAverageDiscountPct() / 8.0);
         targetTightness = simulatedDrawdown > 0 ? (simulatedDrawdown / 30.0) : (discountNorm * 0.18);
         currentTightness += (targetTightness - currentTightness) * 0.1;
@@ -1672,7 +1697,6 @@
         const breathe = Math.sin(ts * (0.0014 + currentTightness * 0.0025)) * (2.2 - currentTightness * 1.1);
         const coreRadius = Math.min(width, height) * 0.255 + breathe;
 
-        // 1. Subtle Ambient Platinum Radial Halo (Pure Monochrome)
         const halo = ctx.createRadialGradient(cx, cy, coreRadius * 0.35, cx, cy, coreRadius * 2.15);
         halo.addColorStop(0, `rgba(255, 255, 255, ${0.075 + currentTightness * 0.055})`);
         halo.addColorStop(0.55, "rgba(180, 180, 190, 0.02)");
@@ -1682,7 +1706,6 @@
         ctx.arc(cx, cy, coreRadius * 2.15, 0, Math.PI * 2);
         ctx.fill();
 
-        // 2. Outer Precision Dial & Drawdown Arc
         const dialRadius = coreRadius * (1.46 - currentTightness * 0.14);
         ctx.beginPath();
         ctx.arc(cx, cy, dialRadius, 0, Math.PI * 2);
@@ -1690,7 +1713,6 @@
         ctx.lineWidth = 1;
         ctx.stroke();
 
-        // Precision Watchmaker Ticks (36 ticks)
         for (let i = 0; i < 36; i++) {
           const ang = (i / 36) * Math.PI * 2 - Math.PI / 2;
           const isMajor = i % 9 === 0;
@@ -1704,11 +1726,10 @@
           ctx.stroke();
         }
 
-        // Active Progress Arc (either simulated drawdown or active weekly equity deployment %)
         const totals = computeWeeklyRoutingTotals();
         const arcFraction = simulatedDrawdown > 0
           ? (simulatedDrawdown / 30.0)
-          : (totals.activeEquity / 340.0);
+          : (totals.activeEquity / WEEKLY_EQUITY_CAP);
 
         if (arcFraction > 0.005) {
           ctx.beginPath();
@@ -1718,7 +1739,6 @@
           ctx.stroke();
         }
 
-        // 3. Concentric Gyroscopic Orbital Rings (tighten as drawdown increases)
         const ringSpread = 1 - currentTightness * 0.24;
         drawTiltedRing(
           cx, cy,
@@ -1739,7 +1759,6 @@
           true
         );
 
-        // 4. Brushed Obsidian Metallic Core Sphere
         const sphereGrad = ctx.createRadialGradient(
           cx - coreRadius * 0.34,
           cy - coreRadius * 0.34,
@@ -1758,14 +1777,12 @@
         ctx.fillStyle = sphereGrad;
         ctx.fill();
 
-        // Crisp Hairline Platinum Rim
         ctx.beginPath();
         ctx.arc(cx, cy, coreRadius, 0, Math.PI * 2);
         ctx.strokeStyle = `rgba(255, 255, 255, ${0.22 + currentTightness * 0.28})`;
         ctx.lineWidth = 1;
         ctx.stroke();
 
-        // 5. 3D Projected Fibonacci Micro-Lattice
         const cosY = Math.cos(rotY);
         const sinY = Math.sin(rotY);
         const cosX = Math.cos(rotX + currentTightness * 0.32);
@@ -1773,14 +1790,11 @@
 
         for (let i = 0; i < points.length; i++) {
           const p = points[i];
-          // Rotate Y
           const x1 = p.x * cosY - p.z * sinY;
           const z1 = p.z * cosY + p.x * sinY;
-          // Rotate X
           const y2 = p.y * cosX - z1 * sinX;
           const z2 = z1 * cosX + p.y * sinX;
 
-          // Perspective projection
           const depth = (z2 + 1.5) / 2.5;
           const px = cx + x1 * coreRadius * 0.94;
           const py = cy + y2 * coreRadius * 0.94;
@@ -1795,7 +1809,6 @@
           }
         }
 
-        // 6. Center Live Readout Watermark inside Orb during Scrubbing
         if (simulatedDrawdown > 0) {
           ctx.save();
           ctx.font = '600 18px -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif';
@@ -1828,8 +1841,6 @@
 
         if (gestureLockedAxis === "x") {
           if (preventDefaultFn) preventDefaultFn();
-          // Dragging left increases drawdown (down to -30%), dragging right reduces it back toward 0%
-          // Also allow dragging right from 0% to smoothly test pullbacks if user scrubs right first
           const sensitivity = 30 / Math.max(180, width * 0.62);
           let nextDD;
           if (dragStartDD === 0 && dx > 0) {
@@ -1855,7 +1866,6 @@
         points = buildPoints(130);
         resize();
 
-        // Mouse interactions
         container.addEventListener("mousedown", (e) => {
           if (e.target.closest("button")) return;
           handlePointerDown(e.clientX, e.clientY);
@@ -1865,7 +1875,6 @@
         });
         window.addEventListener("mouseup", handlePointerUp);
 
-        // Touch interactions (preserving smooth vertical page scroll)
         container.addEventListener("touchstart", (e) => {
           if (e.target.closest("button")) return;
           if (e.touches.length === 1) {
@@ -1913,22 +1922,18 @@
     }
 
     function bindEvents() {
-      // Bottom Docked Navigation
       document.querySelectorAll(".nav-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           switchTab(btn.getAttribute("data-tab"));
         });
       });
 
-      // Header Sync Button
       document.getElementById("btn-header-sync").addEventListener("click", syncFromGithub);
 
-      // Orb Reset Button
       document.getElementById("btn-orb-reset").addEventListener("click", () => {
         setSimulatedDrawdown(0);
       });
 
-      // Commit Weekly Vault Route from Slate Footer
       document.getElementById("btn-commit-week-vault").addEventListener("click", () => {
         const totals = computeWeeklyRoutingTotals();
         const nextBal = (Number(appState.dry_powder_usd) || 0) + totals.totalVaultRoute;
@@ -1940,7 +1945,6 @@
         showToast(`Logged +${formatCurrency(totals.totalVaultRoute)} to Vault`);
       });
 
-      // Vault: Toggle Inline Adjust Drawer
       const adjustDrawer = document.getElementById("vault-adjust-drawer");
       document.getElementById("btn-toggle-adjust").addEventListener("click", () => {
         adjustDrawer.classList.toggle("hidden");
@@ -1952,7 +1956,6 @@
         adjustDrawer.classList.add("hidden");
       });
 
-      // Vault: Mode Selector (Deposit / Withdraw / Set Exact)
       document.querySelectorAll(".adjust-mode-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           adjustMode = btn.getAttribute("data-adjust-mode");
@@ -1965,7 +1968,6 @@
         });
       });
 
-      // Vault: Apply Inline Balance Change
       document.getElementById("btn-apply-adjust").addEventListener("click", () => {
         const amtInput = document.getElementById("vault-adjust-amount");
         const noteInput = document.getElementById("vault-adjust-note");
@@ -2000,14 +2002,12 @@
         showToast(`Vault updated to ${formatCurrency(nextBalance)}`);
       });
 
-      // Vault: Quick Log Weekly +$60
-      document.getElementById("btn-log-weekly-60").addEventListener("click", () => {
+      document.getElementById("btn-log-weekly-15").addEventListener("click", () => {
         const current = Number(appState.dry_powder_usd) || 0;
-        recordVaultChange(60.00, current + 60.00, `${appState.last_run_week || "Weekly"} Base Reserve (15%)`);
-        showToast("Logged +$60.00 weekly reserve");
+        recordVaultChange(BASE_VAULT, current + BASE_VAULT, `${appState.last_run_week || "Weekly"} Base Reserve (15%)`);
+        showToast("Logged +$15.00 weekly reserve");
       });
 
-      // Vault: Drawdown Slider (Bidirectional with Orb)
       document.getElementById("vault-drawdown-slider").addEventListener("input", (e) => {
         setSimulatedDrawdown(parseFloat(e.target.value) || 0);
       });
@@ -2015,7 +2015,6 @@
         setSimulatedDrawdown(0);
       });
 
-      // Vault: Clear Activity Log (Inline 2-tap confirm, no confirm())
       const clearLogBtn = document.getElementById("btn-clear-log");
       clearLogBtn.addEventListener("click", () => {
         if (!clearLogArmed) {
@@ -2038,21 +2037,32 @@
         showToast("Activity ledger cleared");
       });
 
-      // Universe: Search
       document.getElementById("universe-search").addEventListener("input", (e) => {
         universeQuery = e.target.value || "";
         renderUniverse();
       });
 
-      // System: Live URL Preview & Settings Persist
-      ["input-gh-repo", "input-gh-branch", "input-gh-path"].forEach(id => {
+      ["input-gh-repo", "input-gh-branch", "input-gh-path", "input-gh-pat"].forEach(id => {
         document.getElementById(id).addEventListener("input", () => {
           settings.repo = document.getElementById("input-gh-repo").value.trim();
           settings.branch = document.getElementById("input-gh-branch").value.trim();
           settings.path = document.getElementById("input-gh-path").value.trim();
+          settings.pat = document.getElementById("input-gh-pat").value.trim();
           saveToStorage(STORAGE_KEYS.SETTINGS, settings);
           updateGithubUrlPreview();
         });
+      });
+
+      document.getElementById("btn-toggle-pat").addEventListener("click", () => {
+        const input = document.getElementById("input-gh-pat");
+        const btn = document.getElementById("btn-toggle-pat");
+        if (input.type === "password") {
+          input.type = "text";
+          btn.textContent = "Hide";
+        } else {
+          input.type = "password";
+          btn.textContent = "Show";
+        }
       });
 
       document.getElementById("input-ntfy-topic").addEventListener("input", (e) => {
@@ -2060,15 +2070,13 @@
         saveToStorage(STORAGE_KEYS.SETTINGS, settings);
       });
 
-      // System: Sync Live JSON
       document.getElementById("btn-system-sync").addEventListener("click", syncFromGithub);
+      document.getElementById("btn-run-scan").addEventListener("click", triggerLiveScan);
 
-      // System: Inspect Active JSON
       document.getElementById("btn-load-current-json").addEventListener("click", () => {
         document.getElementById("textarea-manual-json").value = JSON.stringify(appState, null, 2);
       });
 
-      // System: Apply Manual JSON
       document.getElementById("btn-apply-manual-json").addEventListener("click", () => {
         const raw = document.getElementById("textarea-manual-json").value.trim();
         if (!raw) {
@@ -2083,7 +2091,6 @@
         }
       });
 
-      // System: ntfy.sh Test Push
       document.getElementById("btn-test-ntfy").addEventListener("click", async () => {
         const topic = (document.getElementById("input-ntfy-topic").value || "tradingengine").trim();
         if (!topic) {
@@ -2108,10 +2115,13 @@
         }
       });
 
-      // System: Download Single-File HTML
       document.getElementById("btn-download-html").addEventListener("click", () => {
         try {
+          const patInput = document.getElementById("input-gh-pat");
+          const prevType = patInput.type;
+          patInput.type = "password";
           const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+          patInput.type = prevType;
           const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
           const url = URL.createObjectURL(blob);
           const a = document.createElement("a");
@@ -2127,7 +2137,6 @@
         }
       });
 
-      // System: Reset Demo Data (Inline 2-tap confirm, no confirm())
       const resetBtn = document.getElementById("btn-reset-demo");
       resetBtn.addEventListener("click", () => {
         if (!resetConfirmArmed) {
@@ -2169,6 +2178,9 @@
       bindEvents();
       renderAll();
       OrbEngine.init();
+      if (settings.pat) {
+        syncFromGithub();
+      }
     };
   </script>
 </body>
