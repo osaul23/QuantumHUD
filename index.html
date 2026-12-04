@@ -25,7 +25,6 @@
     };
   </script>
   <style>
-    /* Strict Monochrome System Overrides & Native iOS Polish */
     :root {
       color-scheme: dark;
     }
@@ -45,7 +44,6 @@
       font-feature-settings: "tnum" 1;
     }
 
-    /* Hide scrollbars cleanly for horizontal filter strip */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -54,7 +52,6 @@
       scrollbar-width: none;
     }
 
-    /* Custom Pure Monochrome Range Slider */
     input[type="range"].mono-slider {
       -webkit-appearance: none;
       appearance: none;
@@ -102,12 +99,10 @@
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
     }
 
-    /* Safe area bottom padding for docked navigation on iPhone */
     .dock-safe-pad {
       padding-bottom: env(safe-area-inset-bottom, 0px);
     }
 
-    /* Subtle fade transition for tab switching */
     .tab-panel {
       display: none;
     }
@@ -123,7 +118,6 @@
 </head>
 <body class="bg-[#000000] text-[#FFFFFF] min-h-screen selection:bg-white selection:text-black">
 
-  <!-- Centered Mobile-First Instrument Frame -->
   <div id="app-shell" class="w-full max-w-[480px] mx-auto min-h-screen bg-[#000000] sm:border-x sm:border-white/[0.09] relative pb-28">
 
     <!-- Subtle Inline Monochrome Status Toast -->
@@ -139,55 +133,68 @@
     <!-- ====================================================== -->
     <section id="tab-slate" class="tab-panel active px-5 pt-6">
 
-      <!-- Header -->
-      <header class="flex items-center justify-between pb-5 border-b border-white/[0.09]">
-        <div>
-          <div class="flex items-center gap-2.5">
+      <!-- Header with Baked Orb Logo + Sync + Run Scan -->
+      <header class="flex items-center justify-between gap-2 pb-5 border-b border-white/[0.09]">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
             <canvas id="header-orb-logo" class="w-5 h-5 rounded-full shrink-0"></canvas>
-            <h1 class="text-[22px] font-semibold tracking-[-0.03em] text-white leading-none">Value Engine</h1>
-            <span id="slate-week-badge" class="tnum text-[11px] font-medium text-[#A1A1AA] border border-white/[0.14] rounded-md px-2 py-0.5 tracking-wide">2026-W49</span>
+            <h1 class="text-[21px] font-semibold tracking-[-0.03em] text-white leading-none truncate">Value Engine</h1>
+            <span id="slate-week-badge" class="tnum text-[11px] font-medium text-[#A1A1AA] border border-white/[0.14] rounded-md px-2 py-0.5 tracking-wide shrink-0">2026-W49</span>
           </div>
-          <p class="text-[12px] text-[#636366] mt-1.5 tracking-[-0.01em]">Weekly Buffett-grade limit order execution</p>
+          <p id="slate-sub-status" class="text-[11px] font-mono text-[#636366] mt-1.5 truncate">2026-W49 · $85 Eq / $15 Vault</p>
         </div>
-        <button id="btn-header-sync" type="button" class="min-h-[44px] px-3.5 rounded-xl bg-[#0E0E10] border border-white/[0.09] hover:border-white/25 active:bg-[#161618] text-[13px] font-medium text-[#D4D4D8] hover:text-white transition-colors flex items-center gap-2">
-          <svg id="sync-icon" class="w-3.5 h-3.5 text-[#A1A1AA]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
-            <path d="M3 3v5h5" />
-            <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
-            <path d="M16 16h5v5" />
-          </svg>
-          <span id="sync-btn-label">Sync</span>
-        </button>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="btn-header-sync" type="button" class="min-h-[40px] px-3 rounded-xl bg-[#0E0E10] border border-white/[0.09] hover:border-white/25 active:bg-[#161618] text-[12px] font-medium text-[#D4D4D8] hover:text-white transition-colors flex items-center gap-1.5">
+            <svg id="sync-icon" class="w-3.5 h-3.5 text-[#A1A1AA]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+              <path d="M3 3v5h5" />
+              <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+              <path d="M16 16h5v5" />
+            </svg>
+            <span id="sync-btn-label">Sync</span>
+          </button>
+
+          <button id="btn-header-scan" type="button" class="min-h-[40px] px-3 rounded-xl bg-white text-black text-[12px] font-semibold hover:bg-[#E4E4E7] active:scale-[0.98] transition-all">
+            Run Scan
+          </button>
+        </div>
       </header>
 
-      <!-- CENTERPIECE: TACTICAL VALUATION ORB -->
+      <!-- CENTERPIECE: 3D QUANTUM POINT-CLOUD + VALUATION ORB -->
       <div class="mt-5 bg-[#0E0E10] border border-white/[0.09] rounded-2xl overflow-hidden">
-        <!-- Interactive Canvas Viewport -->
-        <div id="orb-container" class="relative w-full h-[236px] select-none cursor-ew-resize" style="touch-action: pan-y;">
+        <div id="orb-container" class="relative w-full h-[244px] select-none cursor-grab active:cursor-grabbing" style="touch-action: pan-y;">
           <canvas id="valuation-orb-canvas" class="block w-full h-full"></canvas>
 
-          <!-- Top-Left Minimal Mode Label -->
+          <!-- Top-Left Mode Readout -->
           <div class="absolute top-3.5 left-4 pointer-events-none">
             <div id="orb-mode-kicker" class="text-[10px] uppercase tracking-[0.14em] text-[#636366] font-medium">Live Telemetry</div>
             <div id="orb-mode-sub" class="tnum text-[12px] text-[#A1A1AA] mt-0.5">Avg Discount · 3.00%</div>
           </div>
 
-          <!-- Top-Right Interactive Reset Button (visible only when scrubbing != 0%) -->
+          <!-- Top-Right Reset Button when Simulating Drawdown -->
           <div id="orb-reset-wrap" class="absolute top-3 right-3 hidden">
             <button id="btn-orb-reset" type="button" class="min-h-[34px] px-3 rounded-lg bg-[#161618] border border-white/20 text-[11px] font-medium text-white hover:bg-white hover:text-black transition-colors">
               Reset to Live
             </button>
           </div>
 
-          <!-- Subtle Bottom Scrubber Cue -->
+          <!-- Scan Countdown Overlay -->
+          <div id="sphere-scan-overlay" class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center opacity-0 transition-opacity duration-300">
+            <div class="px-4 py-2 rounded-xl bg-black/90 border border-white/25 text-center">
+              <div id="sphere-scan-timer" class="font-mono text-sm font-semibold text-white tnum">35s</div>
+              <div id="sphere-scan-label" class="text-[9px] tracking-[0.2em] uppercase text-[#A1A1AA] mt-0.5">Dispatching</div>
+            </div>
+          </div>
+
+          <!-- Bottom Interaction Hint -->
           <div class="absolute bottom-2.5 inset-x-0 flex justify-center pointer-events-none">
-            <span id="orb-hint-label" class="text-[11px] text-[#636366] tracking-[-0.01em]">Drag orb horizontally to test S&amp;P 500 drawdowns</span>
+            <span id="orb-hint-label" class="text-[11px] text-[#636366] tracking-[-0.01em]">Flick orb to spin · Drag horizontally to test drawdowns</span>
           </div>
         </div>
 
         <!-- Dynamic Orb Telemetry Strip -->
         <div class="border-t border-white/[0.09] bg-[#161618]/60 px-4 py-3.5">
-          <!-- Mode A: At Rest (0% Simulated Drawdown) -->
           <div id="orb-telemetry-live">
             <div class="flex items-center justify-between gap-2">
               <h2 id="gate-title" class="text-[14px] font-semibold text-white tracking-[-0.01em]">60/40 Cross-Theme Split Active</h2>
@@ -196,9 +203,12 @@
             <p id="gate-desc" class="text-[12px] text-[#A1A1AA] leading-relaxed mt-1">
               60% ($51) routed to MU (AI_Infra) and 40% ($34) to MCO (Fin_Toll). #3 stands by as slippage guard.
             </p>
+            <div id="governance-strip" class="mt-2.5 pt-2.5 border-t border-white/[0.07] flex items-start justify-between gap-2 text-[11px] font-mono">
+              <span class="text-[10px] uppercase tracking-wider text-[#636366] shrink-0">Guardrails</span>
+              <span id="governance-strip-text" class="text-[#A1A1AA] text-right">NVDA (Quarantine) · ASML (Non-ISA) · TSM (Non-ISA) · ISRG (25% Cap)</span>
+            </div>
           </div>
 
-          <!-- Mode B: Active Drawdown Simulation (< 0%) -->
           <div id="orb-telemetry-sim" class="hidden">
             <div class="grid grid-cols-3 gap-2">
               <div>
@@ -228,11 +238,9 @@
       </div>
 
       <!-- 3 Execution Cards Container -->
-      <div id="slate-cards-container" class="space-y-3.5">
-        <!-- Rendered dynamically by JS -->
-      </div>
+      <div id="slate-cards-container" class="space-y-3.5"></div>
 
-      <!-- Weekly Capital Summary Footer -->
+      <!-- Weekly Capital Summary Footer ($100/wk) -->
       <div class="mt-5 bg-[#0E0E10] border border-white/[0.09] rounded-2xl p-4">
         <div class="flex items-center justify-between mb-3">
           <div>
@@ -259,17 +267,33 @@
           Log $<span id="btn-commit-amount" class="tnum">15.00</span> to Dry Powder Reserve
         </button>
       </div>
+
+      <!-- Raw ntfy.sh Telemetry Drawer -->
+      <div class="mt-3.5 bg-[#0E0E10] border border-white/[0.09] rounded-2xl overflow-hidden">
+        <button id="btn-toggle-raw-log" type="button" class="w-full px-4 py-3.5 flex items-center justify-between text-left hover:bg-white/[0.02] transition-colors">
+          <span class="text-[12px] font-medium text-[#A1A1AA]">Raw ntfy.sh Broadcast Stream</span>
+          <span id="raw-log-toggle-label" class="text-[11px] font-mono text-[#636366]">Inspect</span>
+        </button>
+        <div id="raw-log-drawer" class="hidden border-t border-white/[0.09] bg-[#09090B] px-4 py-3.5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-mono uppercase tracking-wider text-[#636366]">ASCII Stream</span>
+            <button id="btn-copy-raw-log" type="button" class="px-2.5 py-1 rounded-md bg-[#161618] border border-white/15 text-[11px] font-mono text-white hover:bg-white hover:text-black transition-colors">
+              Copy Stream
+            </button>
+          </div>
+          <pre id="raw-log-pre" class="selectable font-mono text-[11px] text-[#A1A1AA] whitespace-pre-wrap leading-relaxed overflow-x-auto"></pre>
+        </div>
+      </div>
     </section>
 
     <!-- ====================================================== -->
-    <!-- TAB 2: VAULT (INTUITIVE CASH RESERVE)                  -->
+    <!-- TAB 2: VAULT (RESERVE, 20% CAP MONITOR & DRAWDOWN)     -->
     <!-- ====================================================== -->
     <section id="tab-vault" class="tab-panel px-5 pt-6">
 
-      <!-- Header -->
       <header class="pb-5 border-b border-white/[0.09]">
         <h1 class="text-[22px] font-semibold tracking-[-0.03em] text-white leading-none">Vault</h1>
-        <p class="text-[12px] text-[#636366] mt-1.5">Cash held strictly for major market pullbacks</p>
+        <p class="text-[12px] text-[#636366] mt-1.5">Cash reserve, 20% position cap guard, and pullback tranches</p>
       </header>
 
       <!-- 1. Hero Reserve Card -->
@@ -286,7 +310,6 @@
           $1.18
         </div>
 
-        <!-- Primary Monochrome Action Buttons -->
         <div class="grid grid-cols-2 gap-2.5 mt-5">
           <button id="btn-toggle-adjust" type="button" class="min-h-[44px] rounded-xl bg-white text-black font-medium text-[13px] hover:bg-[#E4E4E7] active:scale-[0.99] transition-all">
             + Adjust Balance
@@ -296,7 +319,6 @@
           </button>
         </div>
 
-        <!-- Clean Inline Balance Adjustment Drawer -->
         <div id="vault-adjust-drawer" class="hidden mt-4 pt-4 border-t border-white/[0.09]">
           <div class="grid grid-cols-3 gap-1.5 bg-[#09090B] p-1 rounded-xl border border-white/[0.09]">
             <button type="button" data-adjust-mode="deposit" class="adjust-mode-btn min-h-[36px] rounded-lg text-[12px] font-medium bg-white text-black transition-colors">Deposit</button>
@@ -332,7 +354,6 @@
           <span class="tnum text-[13px] font-medium text-white">$100 / wk</span>
         </div>
 
-        <!-- Monochrome Segmented Progress Bar -->
         <div class="w-full h-2.5 bg-[#161618] rounded-full overflow-hidden flex mt-4 border border-white/[0.06]">
           <div class="h-full bg-white" style="width: 85%;"></div>
           <div class="h-full bg-[#52525B]" style="width: 15%;"></div>
@@ -356,7 +377,19 @@
         </div>
       </div>
 
-      <!-- 3. Interactive Drawdown Deployment Plan -->
+      <!-- 3. Live 20% ISA Position Cap Monitor -->
+      <div class="mt-4 bg-[#0E0E10] border border-white/[0.09] rounded-2xl p-4">
+        <div class="flex items-baseline justify-between mb-3">
+          <div>
+            <h2 class="text-[14px] font-semibold text-white tracking-[-0.01em]">ISA Position Weights</h2>
+            <p class="text-[11px] text-[#636366] mt-0.5">20% single-stock cap guardrail</p>
+          </div>
+          <span id="holdings-total-display" class="tnum text-[12px] font-medium text-[#A1A1AA]">$512.65</span>
+        </div>
+        <div id="holdings-cap-list" class="space-y-3"></div>
+      </div>
+
+      <!-- 4. Interactive Drawdown Deployment Plan -->
       <div class="mt-4 bg-[#0E0E10] border border-white/[0.09] rounded-2xl p-4">
         <div class="flex items-start justify-between">
           <div>
@@ -380,7 +413,6 @@
           </div>
         </div>
 
-        <!-- 3 Deployment Ladder Cards -->
         <div class="space-y-2.5 mt-4">
           <div id="tier-card-1" class="rounded-xl p-3.5 bg-[#161618] border border-white/[0.09] transition-all flex items-center justify-between">
             <div>
@@ -426,7 +458,7 @@
         </div>
       </div>
 
-      <!-- 4. Recent Reserve Activity Log -->
+      <!-- 5. Recent Reserve Activity Log -->
       <div class="mt-4 bg-[#0E0E10] border border-white/[0.09] rounded-2xl p-4">
         <div class="flex items-center justify-between mb-3">
           <div>
@@ -438,9 +470,7 @@
           </button>
         </div>
 
-        <div id="vault-log-list" class="divide-y divide-white/[0.07]">
-          <!-- Rendered dynamically by JS -->
-        </div>
+        <div id="vault-log-list" class="divide-y divide-white/[0.07]"></div>
       </div>
     </section>
 
@@ -449,7 +479,6 @@
     <!-- ====================================================== -->
     <section id="tab-universe" class="tab-panel px-5 pt-6">
 
-      <!-- Header -->
       <header class="pb-5 border-b border-white/[0.09]">
         <div class="flex items-center justify-between">
           <h1 class="text-[22px] font-semibold tracking-[-0.03em] text-white leading-none">Universe</h1>
@@ -458,7 +487,6 @@
         <p class="text-[12px] text-[#636366] mt-1.5">Durable businesses screened weekly for valuation safety</p>
       </header>
 
-      <!-- Monochrome Search Input -->
       <div class="mt-4 relative">
         <svg class="w-4 h-4 text-[#636366] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="11" cy="11" r="8"></circle>
@@ -467,17 +495,9 @@
         <input id="universe-search" type="text" placeholder="Search ticker, company, or moat..." class="w-full min-h-[44px] bg-[#0E0E10] border border-white/[0.09] focus:border-white/35 rounded-xl pl-10 pr-4 text-[14px] text-white placeholder-[#636366] focus:outline-none transition-colors" />
       </div>
 
-      <!-- Static Horizontal Theme Filter Tabs -->
-      <div id="universe-theme-tabs" class="mt-3.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 border-b border-white/[0.09]">
-        <!-- Rendered dynamically by JS -->
-      </div>
+      <div id="universe-theme-tabs" class="mt-3.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 border-b border-white/[0.09]"></div>
+      <div id="universe-list" class="mt-3.5 space-y-2.5"></div>
 
-      <!-- Watchlist Rows -->
-      <div id="universe-list" class="mt-3.5 space-y-2.5">
-        <!-- Rendered dynamically by JS -->
-      </div>
-
-      <!-- Bottom Card: Buffett Charter Principles -->
       <div class="mt-6 bg-[#0E0E10] border border-white/[0.09] rounded-2xl p-4">
         <div class="pb-3 border-b border-white/[0.09]">
           <h2 class="text-[14px] font-semibold text-white tracking-[-0.01em]">Buffett Charter Principles</h2>
@@ -525,13 +545,11 @@
     <!-- ====================================================== -->
     <section id="tab-system" class="tab-panel px-5 pt-6">
 
-      <!-- Header -->
       <header class="pb-5 border-b border-white/[0.09]">
         <h1 class="text-[22px] font-semibold tracking-[-0.03em] text-white leading-none">System</h1>
-        <p class="text-[12px] text-[#636366] mt-1.5">Live repository sync, offline import, and device alerts</p>
+        <p class="text-[12px] text-[#636366] mt-1.5">Live repository sync, workflow scan dispatch, and alerts</p>
       </header>
 
-      <!-- 1. GitHub Repository Sync (Private Repo PAT Enabled) -->
       <div class="mt-5 bg-[#0E0E10] border border-white/[0.09] rounded-2xl p-4">
         <div class="flex items-start justify-between">
           <div>
@@ -583,7 +601,6 @@
         </div>
       </div>
 
-      <!-- 2. Manual State JSON Paste / Apply -->
       <div class="mt-4 bg-[#0E0E10] border border-white/[0.09] rounded-2xl p-4">
         <div class="flex items-start justify-between">
           <div>
@@ -604,7 +621,6 @@
         </div>
       </div>
 
-      <!-- 3. ntfy.sh Push Notifications -->
       <div class="mt-4 bg-[#0E0E10] border border-white/[0.09] rounded-2xl p-4">
         <div>
           <h2 class="text-[14px] font-semibold text-white tracking-[-0.01em]">ntfy.sh Push Alerts</h2>
@@ -622,7 +638,6 @@
         </div>
       </div>
 
-      <!-- 4. Export & Maintenance -->
       <div class="mt-4 bg-[#0E0E10] border border-white/[0.09] rounded-2xl p-4">
         <div>
           <h2 class="text-[14px] font-semibold text-white tracking-[-0.01em]">Export &amp; Reset</h2>
@@ -686,152 +701,57 @@
   </div>
 
   <script>
-    /**
-     * =========================================================================
-     * VALUE ENGINE — CLIENT APPLICATION LOGIC
-     * Pure Monochrome Apple HIG Architecture · $100/Week Calibration
-     * =========================================================================
-     */
-
     const WEEKLY_TOTAL = 100.0;
     const WEEKLY_EQUITY_CAP = 85.0;
     const BASE_VAULT = 15.0;
+    const MAX_POSITION_WEIGHT = 0.20;
 
-    // -------------------------------------------------------------------------
-    // 1. STATIC DOMAIN METADATA (EXACT 15 TICKERS FROM MOAT_WATCHLIST)
-    // -------------------------------------------------------------------------
     const ELITE_UNIVERSE = [
-      {
-        ticker: "NVDA",
-        name: "NVIDIA Corporation",
-        theme: "AI_Infra",
-        max_fpe: 35.0,
-        note: "",
-        moat: "Full-stack CUDA software lock-in and dominant data-center AI compute architecture."
-      },
-      {
-        ticker: "ASML",
-        name: "ASML Holding N.V.",
-        theme: "AI_Infra",
-        max_fpe: 32.0,
-        note: "ADR · Check ISA",
-        moat: "Sole global monopoly on extreme ultraviolet lithography systems for leading-edge silicon."
-      },
-      {
-        ticker: "TSM",
-        name: "Taiwan Semiconductor",
-        theme: "AI_Infra",
-        max_fpe: 28.0,
-        note: "ADR · Check ISA",
-        moat: "Irreplaceable advanced-node foundry scale manufacturing the world's premier chips."
-      },
-      {
-        ticker: "AVGO",
-        name: "Broadcom Inc.",
-        theme: "AI_Infra",
-        max_fpe: 35.0,
-        note: "",
-        moat: "Custom AI accelerators, high-speed switching silicon, and sticky enterprise infrastructure software."
-      },
-      {
-        ticker: "AMD",
-        name: "Advanced Micro Devices",
-        theme: "AI_Infra",
-        max_fpe: 38.0,
-        note: "",
-        moat: "High-margin server CPU leadership and credible second-source accelerator platform."
-      },
-      {
-        ticker: "MU",
-        name: "Micron Technology",
-        theme: "AI_Infra",
-        max_fpe: 22.0,
-        note: "",
-        moat: "High-bandwidth memory oligopoly essential for modern AI training and inference clusters."
-      },
-      {
-        ticker: "VRT",
-        name: "Vertiv Holdings",
-        theme: "AI_Infra",
-        max_fpe: 38.0,
-        note: "",
-        moat: "Mission-critical thermal cooling and power systems embedded inside dense AI data centers."
-      },
-      {
-        ticker: "ETN",
-        name: "Eaton Corporation",
-        theme: "Grid_Power",
-        max_fpe: 34.0,
-        note: "",
-        moat: "Multi-decade electrical grid modernization and industrial power distribution tollbooth."
-      },
-      {
-        ticker: "GOOGL",
-        name: "Alphabet Inc.",
-        theme: "Cloud_Moat",
-        max_fpe: 26.0,
-        note: "",
-        moat: "Global search distribution, YouTube scale, and vertically integrated custom TPU cloud."
-      },
-      {
-        ticker: "META",
-        name: "Meta Platforms",
-        theme: "Cloud_Moat",
-        max_fpe: 28.0,
-        note: "",
-        moat: "Unrivaled 3B+ daily social graph generating exceptional advertising cash conversion."
-      },
-      {
-        ticker: "PANW",
-        name: "Palo Alto Networks",
-        theme: "Cyber_Toll",
-        max_fpe: 50.0,
-        note: "",
-        moat: "Consolidated enterprise cybersecurity platform with deep switching costs and recurring FCF."
-      },
-      {
-        ticker: "ISRG",
-        name: "Intuitive Surgical",
-        theme: "Healthcare",
-        max_fpe: 55.0,
-        note: "",
-        moat: "Installed da Vinci surgical robot fleet driving recurring high-margin procedure consumables."
-      },
-      {
-        ticker: "TMO",
-        name: "Thermo Fisher Scientific",
-        theme: "Healthcare",
-        max_fpe: 28.0,
-        note: "",
-        moat: "Indispensable instruments and recurring laboratory consumables across global life sciences."
-      },
-      {
-        ticker: "V",
-        name: "Visa Inc.",
-        theme: "Fin_Toll",
-        max_fpe: 30.0,
-        note: "",
-        moat: "Asset-light global payment rails collecting high-margin royalties on everyday commerce."
-      },
-      {
-        ticker: "MCO",
-        name: "Moody's Corporation",
-        theme: "Fin_Toll",
-        max_fpe: 34.0,
-        note: "",
-        moat: "Regulatory-entrenched credit rating duopoly with durable global bond issuance pricing power."
-      }
+      { ticker: "NVDA", name: "NVIDIA Corporation", theme: "AI_Infra", max_fpe: 35.0, note: "", moat: "Full-stack CUDA software lock-in and dominant data-center AI compute architecture." },
+      { ticker: "ASML", name: "ASML Holding N.V.", theme: "AI_Infra", max_fpe: 32.0, note: "ADR · Check ISA", moat: "Sole global monopoly on extreme ultraviolet lithography systems for leading-edge silicon." },
+      { ticker: "TSM", name: "Taiwan Semiconductor", theme: "AI_Infra", max_fpe: 28.0, note: "ADR · Check ISA", moat: "Irreplaceable advanced-node foundry scale manufacturing the world's premier chips." },
+      { ticker: "AVGO", name: "Broadcom Inc.", theme: "AI_Infra", max_fpe: 35.0, note: "", moat: "Custom AI accelerators, high-speed switching silicon, and sticky enterprise infrastructure software." },
+      { ticker: "AMD", name: "Advanced Micro Devices", theme: "AI_Infra", max_fpe: 38.0, note: "", moat: "High-margin server CPU leadership and credible second-source accelerator platform." },
+      { ticker: "MU", name: "Micron Technology", theme: "AI_Infra", max_fpe: 22.0, note: "", moat: "High-bandwidth memory oligopoly essential for modern AI training and inference clusters." },
+      { ticker: "VRT", name: "Vertiv Holdings", theme: "AI_Infra", max_fpe: 38.0, note: "", moat: "Mission-critical thermal cooling and power systems embedded inside dense AI data centers." },
+      { ticker: "ETN", name: "Eaton Corporation", theme: "Grid_Power", max_fpe: 34.0, note: "", moat: "Multi-decade electrical grid modernization and industrial power distribution tollbooth." },
+      { ticker: "GOOGL", name: "Alphabet Inc.", theme: "Cloud_Moat", max_fpe: 26.0, note: "", moat: "Global search distribution, YouTube scale, and vertically integrated custom TPU cloud." },
+      { ticker: "META", name: "Meta Platforms", theme: "Cloud_Moat", max_fpe: 28.0, note: "", moat: "Unrivaled 3B+ daily social graph generating exceptional advertising cash conversion." },
+      { ticker: "PANW", name: "Palo Alto Networks", theme: "Cyber_Toll", max_fpe: 50.0, note: "", moat: "Consolidated enterprise cybersecurity platform with deep switching costs and recurring FCF." },
+      { ticker: "ISRG", name: "Intuitive Surgical", theme: "Healthcare", max_fpe: 55.0, note: "", moat: "Installed da Vinci surgical robot fleet driving recurring high-margin procedure consumables." },
+      { ticker: "TMO", name: "Thermo Fisher Scientific", theme: "Healthcare", max_fpe: 28.0, note: "", moat: "Indispensable instruments and recurring laboratory consumables across global life sciences." },
+      { ticker: "V", name: "Visa Inc.", theme: "Fin_Toll", max_fpe: 30.0, note: "", moat: "Asset-light global payment rails collecting high-margin royalties on everyday commerce." },
+      { ticker: "MCO", name: "Moody's Corporation", theme: "Fin_Toll", max_fpe: 34.0, note: "", moat: "Regulatory-entrenched credit rating duopoly with durable global bond issuance pricing power." }
     ];
 
     const UNIVERSE_BY_TICKER = Object.fromEntries(ELITE_UNIVERSE.map(item => [item.ticker, item]));
     const THEME_FILTERS = ["All", "AI_Infra", "Grid_Power", "Cloud_Moat", "Cyber_Toll", "Healthcare", "Fin_Toll"];
 
-    // Preloaded Week 2026-W49 Seed ($100/week calibrated)
+    const DEFAULT_RAW_STREAM = `Week: 2026-W49 | Dry Powder Route: $15.00
+Routing: 60/40 Cross-Theme Split Active ($51 / $34)
+
+#1 MU (AI_Infra) | Score: 84.78
+  Limit: $692.54 (Spot: $726.32)
+  Order: $51.00 (~0.0736 shs)
+
+#2 MCO (Fin_Toll) | Score: 74.41
+  Limit: $486.20 (Spot: $492.21)
+  Order: $34.00 (~0.0699 shs)
+
+#3 AVGO (AI_Infra) | Score: 84.35
+  Limit: $307.85 (Spot: $317.79)
+  Order: $51.00 (~0.1657 shs)
+
+Guardrails Filtered: NVDA (Quarantine), ASML (Non-ISA), TSM (Non-ISA), ISRG (25% Cap)`;
+
     const DEFAULT_STATE = {
       last_run_week: "2026-W49",
       dry_powder_usd: 1.18,
+      isHold: false,
       gate_title: "60/40 Cross-Theme Split Active",
       gate_desc: "60% ($51) routed to MU (AI_Infra) and 40% ($34) to MCO (Fin_Toll). #3 stands by as slippage guard.",
+      skipped_governance: ["NVDA (Quarantine)", "ASML (Non-ISA)", "TSM (Non-ISA)", "ISRG (25% Cap)"],
+      raw_stream: DEFAULT_RAW_STREAM,
       holdings_usd: {
         NVDA: 181.33,
         ISRG: 128.74,
@@ -899,15 +819,12 @@
     ];
 
     const STORAGE_KEYS = {
-      STATE: "ve_monochrome_state_v2",
-      STATUSES: "ve_monochrome_statuses_v2",
-      LOG: "ve_monochrome_vault_log_v2",
-      SETTINGS: "ve_monochrome_settings_v2"
+      STATE: "ve_monochrome_state_v3",
+      STATUSES: "ve_monochrome_statuses_v3",
+      LOG: "ve_monochrome_vault_log_v3",
+      SETTINGS: "ve_monochrome_settings_v3"
     };
 
-    // -------------------------------------------------------------------------
-    // 2. APPLICATION STATE
-    // -------------------------------------------------------------------------
     let appState = loadFromStorage(STORAGE_KEYS.STATE, structuredCloneSafe(DEFAULT_STATE));
     let cardStatuses = loadFromStorage(STORAGE_KEYS.STATUSES, {});
     let vaultLog = loadFromStorage(STORAGE_KEYS.LOG, structuredCloneSafe(DEFAULT_LOG));
@@ -930,10 +847,8 @@
     let resetConfirmArmed = false;
     let clearLogArmed = false;
     let toastTimeout = null;
+    let scanTimerInterval = null;
 
-    // -------------------------------------------------------------------------
-    // 3. UTILITY HELPERS
-    // -------------------------------------------------------------------------
     function structuredCloneSafe(obj) {
       return JSON.parse(JSON.stringify(obj));
     }
@@ -1035,24 +950,32 @@
       return false;
     }
 
+    function getHoldingsTotal() {
+      return Object.values(appState.holdings_usd || {}).reduce((acc, v) => {
+        const n = Number(v);
+        return acc + (Number.isFinite(n) && n > 0 ? n : 0);
+      }, 0);
+    }
+
+    function getTickerWeightPct(ticker) {
+      const total = getHoldingsTotal();
+      if (total <= 0) return 0;
+      const val = Number((appState.holdings_usd || {})[ticker] || 0);
+      return Number.isFinite(val) && val > 0 ? (val / total) * 100 : 0;
+    }
+
     function getDrawdownTranche(ddPercent) {
       const balance = Math.max(0, Number(appState.dry_powder_usd) || 0);
-      if (ddPercent >= 25) {
-        return { tierIndex: 3, label: "Tranche 3 · 100%", pct: 1.0, unlocked: balance };
-      }
-      if (ddPercent >= 15) {
-        return { tierIndex: 2, label: "Tranche 2 · 50%", pct: 0.50, unlocked: balance * 0.50 };
-      }
-      if (ddPercent >= 10) {
-        return { tierIndex: 1, label: "Tranche 1 · 25%", pct: 0.25, unlocked: balance * 0.25 };
-      }
+      if (ddPercent >= 25) return { tierIndex: 3, label: "Tranche 3 · 100%", pct: 1.0, unlocked: balance };
+      if (ddPercent >= 15) return { tierIndex: 2, label: "Tranche 2 · 50%", pct: 0.50, unlocked: balance * 0.50 };
+      if (ddPercent >= 10) return { tierIndex: 1, label: "Tranche 1 · 25%", pct: 0.25, unlocked: balance * 0.25 };
       return { tierIndex: 0, label: "Standby · 0%", pct: 0.0, unlocked: 0.0 };
     }
 
     function computeWeeklyRoutingTotals() {
       const candidates = Array.isArray(appState.candidates) ? appState.candidates : [];
 
-      if (candidates.length === 0) {
+      if (candidates.length === 0 || appState.isHold) {
         return {
           activeEquity: 0,
           activeCount: 0,
@@ -1080,8 +1003,7 @@
           const st = getCardStatus(c.ticker);
           if (st === "executed" && activeEquity < WEEKLY_EQUITY_CAP) {
             const room = WEEKLY_EQUITY_CAP - activeEquity;
-            const alloc = Math.min(room, Number(c.allocation_usd) || 0);
-            activeEquity += alloc;
+            activeEquity += Math.min(room, Number(c.allocation_usd) || 0);
             activeCount++;
           }
         }
@@ -1110,12 +1032,8 @@
       return valid > 0 ? sum / valid : 0;
     }
 
-    // -------------------------------------------------------------------------
-    // 4. BIDIRECTIONAL DRAWDOWN SYNC (ORB <-> VAULT SLIDER)
-    // -------------------------------------------------------------------------
     function setSimulatedDrawdown(val) {
-      const clamped = Math.max(0, Math.min(30, Math.round(val * 2) / 2));
-      simulatedDrawdown = clamped;
+      simulatedDrawdown = Math.max(0, Math.min(30, Math.round(val * 2) / 2));
       syncDrawdownUI();
     }
 
@@ -1146,7 +1064,7 @@
         resetWrap.classList.add("hidden");
         kicker.textContent = "Live Telemetry";
         modeSub.textContent = `Avg Discount · ${computeAverageDiscountPct().toFixed(2)}%`;
-        hint.textContent = "Drag orb horizontally to test S&P 500 drawdowns";
+        hint.textContent = "Flick orb to spin · Drag horizontally to test drawdowns";
       }
 
       const slider = document.getElementById("vault-drawdown-slider");
@@ -1179,17 +1097,29 @@
       }
     }
 
-    // -------------------------------------------------------------------------
-    // 5. RENDER FUNCTIONS
-    // -------------------------------------------------------------------------
     function renderSlate() {
       const weekStr = appState.last_run_week || "2026-W49";
       document.getElementById("slate-week-badge").textContent = weekStr;
+      document.getElementById("slate-sub-status").textContent =
+        `${weekStr} · $85 Eq / $15 Vault · Vault ${formatCurrency(appState.dry_powder_usd)}`;
       document.getElementById("gate-title").textContent = appState.gate_title || "Weekly Routing Active";
       document.getElementById("gate-desc").textContent = stripHtml(appState.gate_desc || "No routing notes provided.");
 
+      const govStrip = document.getElementById("governance-strip");
+      const govText = document.getElementById("governance-strip-text");
+      const skipped = Array.isArray(appState.skipped_governance) ? appState.skipped_governance : [];
+      if (skipped.length > 0) {
+        govStrip.classList.remove("hidden");
+        govText.textContent = skipped.join(" · ");
+      } else {
+        govStrip.classList.add("hidden");
+      }
+
+      document.getElementById("raw-log-pre").textContent = appState.raw_stream || DEFAULT_RAW_STREAM;
+
       const totals = computeWeeklyRoutingTotals();
-      document.getElementById("slate-split-pill").textContent = `${formatCurrency(totals.activeEquity).replace(".00", "")} / ${formatCurrency(totals.totalVaultRoute).replace(".00", "")}`;
+      document.getElementById("slate-split-pill").textContent =
+        `${formatCurrency(totals.activeEquity).replace(".00", "")} / ${formatCurrency(totals.totalVaultRoute).replace(".00", "")}`;
       document.getElementById("summary-active-equity").textContent = formatCurrency(totals.activeEquity);
       document.getElementById("summary-active-sub").textContent = `${totals.activeCount} active limit ${totals.activeCount === 1 ? "ticket" : "tickets"}`;
       document.getElementById("summary-vault-route").textContent = formatCurrency(totals.totalVaultRoute);
@@ -1199,12 +1129,12 @@
       const container = document.getElementById("slate-cards-container");
       const candidates = Array.isArray(appState.candidates) ? appState.candidates : [];
 
-      if (candidates.length === 0) {
+      if (candidates.length === 0 || appState.isHold) {
         container.innerHTML = `
           <div class="bg-[#0E0E10] border border-white/[0.09] rounded-2xl p-6 text-center">
-            <div class="text-[15px] font-semibold text-white">100% Cash Preservation</div>
+            <div class="text-[15px] font-semibold text-white">100% Cash Preservation (HOLD)</div>
             <p class="text-[12px] text-[#A1A1AA] mt-1.5 leading-relaxed">
-              No stocks cleared Buffett margin-of-safety filters this week. Full $100.00 routes cleanly to Dry Powder Reserve.
+              No stocks cleared Buffett quality and 20% cap filters this week. Full $100.00 routes cleanly to Dry Powder Reserve.
             </p>
           </div>
         `;
@@ -1232,6 +1162,7 @@
         const discountPct = spot > 0 ? (((spot - limit) / spot) * 100).toFixed(2) : "0.00";
         const sharesLabel = c.shares || (limit > 0 ? `~${(alloc / limit).toFixed(4)} shs` : "—");
         const rankNum = String(c.rank || (idx + 1)).padStart(2, "0");
+        const wtPct = getTickerWeightPct(c.ticker);
 
         return `
           <article class="bg-[#0E0E10] border ${isExecuted ? "border-white/35" : "border-white/[0.09]"} rounded-2xl overflow-hidden transition-opacity duration-200 ${isSkipped ? "opacity-45" : "opacity-100"}">
@@ -1241,6 +1172,7 @@
                   <span class="tnum text-[11px] font-mono text-[#636366]">${rankNum}</span>
                   <span class="text-[18px] font-semibold tracking-[-0.02em] text-white">${c.ticker}</span>
                   <span class="text-[11px] text-[#A1A1AA] border border-white/[0.1] rounded px-1.5 py-0.5">${c.theme || meta.theme}</span>
+                  ${wtPct > 0 ? `<span class="tnum text-[10px] text-[#A1A1AA] border border-white/[0.1] rounded px-1.5 py-0.5">${wtPct.toFixed(1)}% wt</span>` : ""}
                   ${meta.note ? `<span class="text-[10px] text-[#A1A1AA] border border-white/[0.12] rounded px-1.5 py-0.5">${meta.note}</span>` : ""}
                 </div>
                 <div class="text-[12px] text-[#A1A1AA] mt-0.5 truncate">${meta.name}</div>
@@ -1326,6 +1258,7 @@
         btn.addEventListener("click", () => {
           const val = btn.getAttribute("data-copy-limit");
           copyTextToClipboard(val);
+          OrbEngine.pulse(1.65);
           const original = btn.textContent;
           btn.textContent = "Copied";
           btn.classList.add("bg-white", "text-black");
@@ -1349,9 +1282,55 @@
       syncDrawdownUI();
     }
 
+    function renderHoldingsCapMonitor() {
+      const container = document.getElementById("holdings-cap-list");
+      const totalEl = document.getElementById("holdings-total-display");
+      if (!container) return;
+
+      const total = getHoldingsTotal();
+      totalEl.textContent = formatCurrency(total);
+
+      const entries = Object.entries(appState.holdings_usd || {})
+        .map(([ticker, usd]) => ({ ticker, usd: Number(usd) || 0 }))
+        .filter(x => x.usd > 0)
+        .sort((a, b) => b.usd - a.usd);
+
+      if (entries.length === 0) {
+        container.innerHTML = `<div class="text-xs text-[#636366] font-mono">No holdings_usd recorded in state JSON.</div>`;
+        return;
+      }
+
+      container.innerHTML = entries.map(item => {
+        const pct = total > 0 ? (item.usd / total) * 100 : 0;
+        const barWidth = Math.min(100, (pct / 40) * 100);
+        const isCapped = pct >= MAX_POSITION_WEIGHT * 100;
+        const tag = isCapped ? "20% Cap" : "Open";
+
+        return `
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between font-mono text-xs tnum">
+              <div class="flex items-center gap-2">
+                <span class="font-semibold text-white">${item.ticker}</span>
+                <span class="text-[10px] text-[#636366]">${tag}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-[#A1A1AA]">${formatCurrency(item.usd)}</span>
+                <span class="font-semibold text-white w-11 text-right">${pct.toFixed(1)}%</span>
+              </div>
+            </div>
+            <div class="relative w-full h-1.5 bg-[#161618] rounded-full overflow-hidden">
+              <div class="h-full ${isCapped ? "bg-white" : "bg-[#71717A]"}" style="width: ${barWidth.toFixed(1)}%"></div>
+              <div class="absolute top-0 bottom-0 left-1/2 w-[1px] bg-white/50"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
     function renderVault() {
       const balance = Math.max(0, Number(appState.dry_powder_usd) || 0);
       document.getElementById("vault-hero-balance").textContent = formatCurrency(balance);
+      renderHoldingsCapMonitor();
 
       const logList = document.getElementById("vault-log-list");
       if (!vaultLog || vaultLog.length === 0) {
@@ -1422,6 +1401,7 @@
 
       listEl.innerHTML = filtered.map(item => {
         const inSlate = rankedTickers.has(item.ticker);
+        const wtPct = getTickerWeightPct(item.ticker);
         return `
           <div class="bg-[#0E0E10] border ${inSlate ? "border-white/25" : "border-white/[0.09]"} rounded-2xl p-4">
             <div class="flex items-start justify-between gap-3">
@@ -1430,6 +1410,7 @@
                   <span class="text-[15px] font-semibold text-white tracking-[-0.01em]">${item.ticker}</span>
                   <span class="text-[11px] text-[#A1A1AA] border border-white/[0.1] rounded px-1.5 py-0.5">${item.theme}</span>
                   ${inSlate ? `<span class="tnum text-[10px] font-medium text-white border border-white/40 rounded px-1.5 py-0.5">In ${shortWeek} Slate</span>` : ""}
+                  ${wtPct > 0 ? `<span class="tnum text-[10px] text-[#A1A1AA] border border-white/[0.1] rounded px-1.5 py-0.5">${wtPct.toFixed(1)}% wt</span>` : ""}
                   ${item.note ? `<span class="text-[10px] text-[#A1A1AA] bg-[#161618] border border-white/[0.1] rounded px-1.5 py-0.5">${item.note}</span>` : ""}
                 </div>
                 <div class="text-[12px] text-[#A1A1AA] mt-0.5">${item.name}</div>
@@ -1471,18 +1452,11 @@
       renderSystem();
     }
 
-    // -------------------------------------------------------------------------
-    // 6. VAULT MUTATIONS
-    // -------------------------------------------------------------------------
     function recordVaultChange(delta, newBalance, label) {
       appState.dry_powder_usd = Math.max(0, Math.round(newBalance * 100) / 100);
       saveToStorage(STORAGE_KEYS.STATE, appState);
 
-      const nowStr = new Date().toLocaleDateString("en-US", {
-        month: "short",
-        day: "numeric",
-        year: "numeric"
-      });
+      const nowStr = new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
       vaultLog.unshift({
         id: "tx-" + Date.now(),
         label: label || "Reserve Adjustment",
@@ -1495,25 +1469,86 @@
       renderSlate();
     }
 
-    // -------------------------------------------------------------------------
-    // 7. GITHUB LIVE SYNC (PRIVATE PAT API + RAW FALLBACK) & WORKFLOW TRIGGER
-    // -------------------------------------------------------------------------
-    function applyImportedState(parsed, sourceLabel) {
-      if (!parsed || typeof parsed !== "object") {
-        throw new Error("Invalid JSON object.");
+    function parseNtfyBroadcast(rawText) {
+      const weekMatch = rawText.match(/Week:\s*([0-9A-Za-z-_]+)/i) || rawText.match(/202\d-W\d+/i);
+      const cycle = weekMatch ? (weekMatch[1] || weekMatch[0]) : "2026-W49";
+      const isHold = /Action:\s*HOLD/i.test(rawText);
+      const isSplit = /60\/40/i.test(rawText) && !/bypassed/i.test(rawText);
+
+      const lines = rawText.split(/\r?\n/);
+      const candidates = [];
+      let current = null;
+      let skipped_governance = [];
+
+      for (const line of lines) {
+        const govMatch = line.match(/(?:Guardrails Filtered|Filtered):\s*(.+)/i);
+        if (govMatch) {
+          skipped_governance = govMatch[1].split(",").map(s => s.trim()).filter(Boolean);
+          continue;
+        }
+        const headerMatch = line.match(/#([123])\s+([A-Z]{1,5})\s*(?:\(([^)]+)\))?\s*\|\s*Score:\s*([0-9.]+)/i);
+        if (headerMatch) {
+          if (current) candidates.push(current);
+          const rank = parseInt(headerMatch[1], 10);
+          const ticker = headerMatch[2].toUpperCase();
+          const uInfo = UNIVERSE_BY_TICKER[ticker] || { name: ticker, theme: "AI_Infra" };
+          const defaultOrderUsd = isSplit
+            ? (rank === 1 ? WEEKLY_EQUITY_CAP * 0.60 : WEEKLY_EQUITY_CAP * 0.40)
+            : WEEKLY_EQUITY_CAP;
+
+          current = {
+            rank,
+            ticker,
+            theme: headerMatch[3] || uInfo.theme,
+            mos_score: parseFloat(headerMatch[4]),
+            limit_price: 0,
+            spot_price: 0,
+            allocation_usd: +defaultOrderUsd.toFixed(2),
+            allocation: `$${defaultOrderUsd.toFixed(2)}`,
+            shares: "Active"
+          };
+          continue;
+        }
+        if (current) {
+          const limSpot = line.match(/Limit:\s*\$?([0-9.]+)\s*\(Spot:\s*\$?([0-9.]+)\)/i);
+          if (limSpot) {
+            current.limit_price = parseFloat(limSpot[1]);
+            current.spot_price = parseFloat(limSpot[2]);
+          }
+          const ordMatch = line.match(/Order:\s*(\$[0-9.]+)\s*\(([^)]+)\)/i);
+          if (ordMatch) {
+            const ordNum = parseFloat(ordMatch[1].replace("$", ""));
+            if (!isNaN(ordNum)) {
+              current.allocation_usd = ordNum;
+              current.allocation = `$${ordNum.toFixed(2)}`;
+            }
+            current.shares = ordMatch[2];
+          }
+        }
       }
-      const merged = {
+      if (current) candidates.push(current);
+      return { cycle, isHold, skipped_governance, raw_stream: rawText, candidates: candidates.slice(0, 3) };
+    }
+
+    function applyImportedState(parsed, sourceLabel) {
+      if (!parsed || typeof parsed !== "object") throw new Error("Invalid JSON object.");
+
+      const isHoldFlag = Boolean(
+        parsed.isHold ||
+        (Array.isArray(parsed.candidates) && parsed.candidates.length === 0 && /HOLD/i.test(String(parsed.gate_title || "")))
+      );
+
+      appState = {
         last_run_week: parsed.last_run_week || appState.last_run_week || "2026-W49",
-        dry_powder_usd: Number.isFinite(Number(parsed.dry_powder_usd))
-          ? Number(parsed.dry_powder_usd)
-          : appState.dry_powder_usd,
+        dry_powder_usd: Number.isFinite(Number(parsed.dry_powder_usd)) ? Number(parsed.dry_powder_usd) : appState.dry_powder_usd,
+        isHold: isHoldFlag,
         gate_title: parsed.gate_title || "Weekly Routing Active",
         gate_desc: stripHtml(parsed.gate_desc || ""),
-        holdings_usd: (parsed.holdings_usd && typeof parsed.holdings_usd === "object") ? parsed.holdings_usd : {},
+        skipped_governance: Array.isArray(parsed.skipped_governance) ? parsed.skipped_governance : appState.skipped_governance,
+        raw_stream: parsed.raw_stream || appState.raw_stream || DEFAULT_RAW_STREAM,
+        holdings_usd: (parsed.holdings_usd && typeof parsed.holdings_usd === "object") ? parsed.holdings_usd : appState.holdings_usd,
         candidates: Array.isArray(parsed.candidates) ? parsed.candidates : []
       };
-
-      appState = merged;
       saveToStorage(STORAGE_KEYS.STATE, appState);
 
       const timeStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
@@ -1521,17 +1556,18 @@
       saveToStorage(STORAGE_KEYS.SETTINGS, settings);
 
       renderAll();
-      showToast(`${sourceLabel} · ${merged.last_run_week}`);
+      showToast(`${sourceLabel} · ${appState.last_run_week}`);
     }
 
-    async function syncFromGithub() {
+    async function syncFromGithub(silent = false) {
       const repo = (document.getElementById("input-gh-repo").value || settings.repo || "osaul23/fridayvalueengine").trim();
       const branch = (document.getElementById("input-gh-branch").value || settings.branch || "main").trim();
       const path = (document.getElementById("input-gh-path").value || settings.path || "value_engine_state.json").trim();
       const pat = (document.getElementById("input-gh-pat").value || settings.pat || "").trim();
+      const topic = (document.getElementById("input-ntfy-topic").value || settings.ntfyTopic || "tradingengine").trim();
 
       if (!repo || !repo.includes("/")) {
-        showToast("Enter GitHub username/repo in System");
+        if (!silent) showToast("Enter GitHub username/repo in System");
         return;
       }
 
@@ -1539,6 +1575,7 @@
       settings.branch = branch;
       settings.path = path;
       settings.pat = pat;
+      settings.ntfyTopic = topic;
       saveToStorage(STORAGE_KEYS.SETTINGS, settings);
 
       const syncIcon = document.getElementById("sync-icon");
@@ -1547,6 +1584,9 @@
 
       syncIcon.classList.add("animate-spin");
       syncLabel.textContent = "Syncing";
+      OrbEngine.pulse(1.9);
+
+      let syncedJson = false;
 
       try {
         const [owner, repoName] = repo.split("/");
@@ -1555,37 +1595,59 @@
 
         if (pat) {
           const authRes = await fetch(apiUrl, {
-            headers: {
-              "Accept": "application/vnd.github+json",
-              "Authorization": `Bearer ${pat}`
-            },
+            headers: { "Accept": "application/vnd.github+json", "Authorization": `Bearer ${pat}` },
             cache: "no-store"
           });
-          if (!authRes.ok) {
-            throw new Error(`HTTP ${authRes.status} — check PAT permissions`);
-          }
+          if (!authRes.ok) throw new Error(`HTTP ${authRes.status}`);
           const payload = await authRes.json();
           data = JSON.parse(decodeBase64Utf8(payload.content));
         } else {
           const rawUrl = `https://raw.githubusercontent.com/${repo}/${branch}/${path}?t=${Date.now()}`;
           const rawRes = await fetch(rawUrl, { cache: "no-store" });
-          if (!rawRes.ok) {
-            throw new Error(`HTTP ${rawRes.status} — add PAT for private repo`);
-          }
+          if (!rawRes.ok) throw new Error(`HTTP ${rawRes.status}`);
           data = await rawRes.json();
         }
 
         applyImportedState(data, "GitHub Sync Complete");
+        syncedJson = true;
         if (feedback) {
           feedback.textContent = `Synced live JSON from ${repo} (${data.last_run_week || "OK"}).`;
           feedback.classList.remove("hidden");
         }
+
+        // Poll ntfy.sh for latest raw ASCII stream
+        if (topic) {
+          try {
+            const ntfyRes = await fetch(`https://ntfy.sh/${encodeURIComponent(topic)}/json?poll=1`, { cache: "no-store" });
+            if (ntfyRes.ok) {
+              const lines = (await ntfyRes.text()).trim().split(/\r?\n/).filter(Boolean);
+              for (let i = lines.length - 1; i >= 0; i--) {
+                try {
+                  const obj = JSON.parse(lines[i]);
+                  if (obj && obj.event === "message" && obj.message && (/#1\s+[A-Z]+/i.test(obj.message) || /Action:\s*HOLD/i.test(obj.message))) {
+                    appState.raw_stream = obj.message;
+                    const parsedStream = parseNtfyBroadcast(obj.message);
+                    if (parsedStream.skipped_governance.length > 0) {
+                      appState.skipped_governance = parsedStream.skipped_governance;
+                    }
+                    saveToStorage(STORAGE_KEYS.STATE, appState);
+                    document.getElementById("raw-log-pre").textContent = appState.raw_stream;
+                    renderSlate();
+                    break;
+                  }
+                } catch (e) {}
+              }
+            }
+          } catch (ntfyErr) {}
+        }
       } catch (err) {
-        const msg = err && err.message ? err.message : "Network error";
-        showToast(`Sync failed: ${msg}`);
-        if (feedback) {
-          feedback.textContent = `Sync error (${msg}). Verify your Fine-Grained PAT in System.`;
-          feedback.classList.remove("hidden");
+        if (!silent) {
+          const msg = err && err.message ? err.message : "Network error";
+          showToast(`Sync failed: ${msg}`);
+          if (feedback) {
+            feedback.textContent = `Sync error (${msg}). Check PAT in System.`;
+            feedback.classList.remove("hidden");
+          }
         }
       } finally {
         syncIcon.classList.remove("animate-spin");
@@ -1600,8 +1662,20 @@
 
       if (!pat || !repo.includes("/")) {
         showToast("Add GitHub PAT in System first");
+        switchTab("system");
         return;
       }
+
+      const overlay = document.getElementById("sphere-scan-overlay");
+      const timerEl = document.getElementById("sphere-scan-timer");
+      const labelEl = document.getElementById("sphere-scan-label");
+
+      switchTab("slate");
+      overlay.classList.remove("opacity-0");
+      overlay.classList.add("opacity-100");
+      timerEl.textContent = "35s";
+      labelEl.textContent = "Dispatching";
+      OrbEngine.pulse(2.4);
 
       const [owner, repoName] = repo.split("/");
       try {
@@ -1615,46 +1689,88 @@
           body: JSON.stringify({ ref: branch })
         });
         if (res.status !== 204 && !res.ok) throw new Error(`HTTP ${res.status}`);
-        showToast("Scan dispatched · sync in ~35s");
+        showToast("Scan dispatched · polling in 35s");
+
+        let remaining = 35;
+        if (scanTimerInterval) clearInterval(scanTimerInterval);
+        scanTimerInterval = setInterval(() => {
+          remaining -= 1;
+          timerEl.textContent = `${remaining}s`;
+          if (remaining === 24) labelEl.textContent = "Buffett Filter";
+          if (remaining === 12) labelEl.textContent = "ATR Limit Calc";
+          if (remaining === 4)  labelEl.textContent = "Syncing JSON";
+
+          if (remaining <= 0) {
+            clearInterval(scanTimerInterval);
+            overlay.classList.remove("opacity-100");
+            overlay.classList.add("opacity-0");
+            syncFromGithub(false);
+          }
+        }, 1000);
       } catch (err) {
+        overlay.classList.remove("opacity-100");
+        overlay.classList.add("opacity-0");
         showToast(`Dispatch failed: ${err.message}`);
       }
     }
 
     // -------------------------------------------------------------------------
-    // 8. TACTICAL VALUATION ORB (60FPS MONOCHROME 3D CANVAS + HARDCODED LOGO)
+    // 3D QUANTUM POINT-CLOUD + TACTICAL VALUATION ORB + BAKED LOGO
     // -------------------------------------------------------------------------
     const OrbEngine = (() => {
       let canvas, ctx, container;
       let width = 0, height = 0, dpr = 1;
-      let points = [];
-      let rotY = 0;
-      let rotX = 0.28;
+      let latticePoints = [];
+      let cloudPoints = [];
+      let rotY = 0.35;
+      let rotX = 0.24;
+      let velY = 0.0032;
+      let velX = 0;
+      let spinDirY = 1;
+      let pulseEnergy = 1.0;
       let targetTightness = 0;
       let currentTightness = 0;
+
       let isDragging = false;
       let dragStartX = 0;
       let dragStartY = 0;
       let dragStartDD = 0;
+      let lastMoveTime = 0;
+      let pointerDownTime = 0;
+      let totalDragDist = 0;
+      let instVelY = 0;
       let gestureLockedAxis = null;
 
-      function buildPoints(count) {
+      function buildFibonacci(count) {
         const pts = [];
         const goldenAngle = Math.PI * (3 - Math.sqrt(5));
         for (let i = 0; i < count; i++) {
           const y = 1 - (i / (count - 1)) * 2;
-          const radiusAtY = Math.sqrt(1 - y * y);
+          const radiusAtY = Math.sqrt(Math.max(0, 1 - y * y));
           const theta = goldenAngle * i;
           pts.push({
             x: Math.cos(theta) * radiusAtY,
             y: y,
-            z: Math.sin(theta) * radiusAtY
+            z: Math.sin(theta) * radiusAtY,
+            scatter: 0.99 + (i % 7) * 0.011
           });
         }
         return pts;
       }
 
-      // Renders the orb into a static 180x180 PNG logo for Apple Touch Icon, favicon & header badge
+      function drawTiltedRingOnCtx(targetCtx, cx, cy, rx, ry, tiltAngle, alpha, lineWidth, dashed) {
+        targetCtx.save();
+        targetCtx.translate(cx, cy);
+        targetCtx.rotate(tiltAngle);
+        targetCtx.beginPath();
+        if (dashed) targetCtx.setLineDash([2, 5]);
+        targetCtx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+        targetCtx.strokeStyle = `rgba(255, 255, 255, ${alpha})`;
+        targetCtx.lineWidth = lineWidth;
+        targetCtx.stroke();
+        targetCtx.restore();
+      }
+
       function bakeOrbLogo() {
         try {
           const size = 180;
@@ -1682,7 +1798,7 @@
 
           lCtx.beginPath();
           lCtx.arc(cx, cy, dialRadius, 0, Math.PI * 2);
-          lCtx.strokeStyle = "rgba(255, 255, 255, 0.20)";
+          lCtx.strokeStyle = "rgba(255, 255, 255, 0.22)";
           lCtx.lineWidth = 1.5;
           lCtx.stroke();
 
@@ -1693,7 +1809,7 @@
             lCtx.beginPath();
             lCtx.moveTo(cx + Math.cos(ang) * innerR, cy + Math.sin(ang) * innerR);
             lCtx.lineTo(cx + Math.cos(ang) * dialRadius, cy + Math.sin(ang) * dialRadius);
-            lCtx.strokeStyle = isMajor ? "rgba(255,255,255,0.45)" : "rgba(255,255,255,0.16)";
+            lCtx.strokeStyle = isMajor ? "rgba(255,255,255,0.48)" : "rgba(255,255,255,0.16)";
             lCtx.lineWidth = isMajor ? 1.8 : 1;
             lCtx.stroke();
           }
@@ -1702,12 +1818,8 @@
           drawTiltedRingOnCtx(lCtx, cx, cy, coreRadius * 1.18, coreRadius * 0.52, 0.52, 0.24, 1.2, true);
 
           const sphereGrad = lCtx.createRadialGradient(
-            cx - coreRadius * 0.34,
-            cy - coreRadius * 0.34,
-            coreRadius * 0.08,
-            cx,
-            cy,
-            coreRadius
+            cx - coreRadius * 0.34, cy - coreRadius * 0.34, coreRadius * 0.08,
+            cx, cy, coreRadius
           );
           sphereGrad.addColorStop(0, "rgba(240, 240, 245, 0.34)");
           sphereGrad.addColorStop(0.35, "rgba(80, 80, 88, 0.45)");
@@ -1727,22 +1839,21 @@
 
           const cosY = Math.cos(0.45);
           const sinY = Math.sin(0.45);
-          const cosX = Math.cos(0.28);
-          const sinX = Math.sin(0.28);
+          const cosX = Math.cos(0.24);
+          const sinX = Math.sin(0.24);
 
-          for (let i = 0; i < points.length; i++) {
-            const p = points[i];
+          for (let i = 0; i < cloudPoints.length; i++) {
+            const p = cloudPoints[i];
             const x1 = p.x * cosY - p.z * sinY;
             const z1 = p.z * cosY + p.x * sinY;
             const y2 = p.y * cosX - z1 * sinX;
             const z2 = z1 * cosX + p.y * sinX;
-
             if (z2 > -0.35) {
               const depth = (z2 + 1.5) / 2.5;
               const dotAlpha = Math.max(0.08, Math.min(0.92, (z2 + 0.35) * 0.68));
-              const dotSize = 1.1 + depth * 1.3;
+              const dotSize = 1.05 + depth * 1.2;
               lCtx.beginPath();
-              lCtx.arc(cx + x1 * coreRadius * 0.94, cy + y2 * coreRadius * 0.94, dotSize, 0, Math.PI * 2);
+              lCtx.arc(cx + x1 * coreRadius * 0.95 * p.scatter, cy + y2 * coreRadius * 0.95 * p.scatter, dotSize, 0, Math.PI * 2);
               lCtx.fillStyle = `rgba(255, 255, 255, ${dotAlpha})`;
               lCtx.fill();
             }
@@ -1766,19 +1877,6 @@
         } catch (err) {}
       }
 
-      function drawTiltedRingOnCtx(targetCtx, cx, cy, rx, ry, tiltAngle, alpha, lineWidth, dashed) {
-        targetCtx.save();
-        targetCtx.translate(cx, cy);
-        targetCtx.rotate(tiltAngle);
-        targetCtx.beginPath();
-        if (dashed) targetCtx.setLineDash([2, 5]);
-        targetCtx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
-        targetCtx.strokeStyle = `rgba(255, 255, 255, ${alpha})`;
-        targetCtx.lineWidth = lineWidth;
-        targetCtx.stroke();
-        targetCtx.restore();
-      }
-
       function resize() {
         if (!canvas || !container) return;
         const rect = container.getBoundingClientRect();
@@ -1792,8 +1890,10 @@
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
 
-      function drawTiltedRing(cx, cy, rx, ry, tiltAngle, alpha, lineWidth, dashed) {
-        drawTiltedRingOnCtx(ctx, cx, cy, rx, ry, tiltAngle, alpha, lineWidth, dashed);
+      function pulse(boost = 1.75) {
+        pulseEnergy = Math.max(pulseEnergy, boost);
+        velY += spinDirY * 0.018;
+        if (Math.abs(velY) > 0.16) velY = spinDirY * 0.16;
       }
 
       function frame(ts) {
@@ -1803,9 +1903,14 @@
         targetTightness = simulatedDrawdown > 0 ? (simulatedDrawdown / 30.0) : (discountNorm * 0.18);
         currentTightness += (targetTightness - currentTightness) * 0.1;
 
-        const baseSpeed = 0.0028 + currentTightness * 0.0075;
+        pulseEnergy += (1.0 - pulseEnergy) * 0.04;
+
         if (!isDragging) {
-          rotY += baseSpeed;
+          rotY += velY * pulseEnergy;
+          rotX += velX;
+          velX *= 0.988;
+          const idleY = spinDirY * (0.0030 + currentTightness * 0.005);
+          velY = idleY + (velY - idleY) * 0.988;
         }
 
         ctx.clearRect(0, 0, width, height);
@@ -1813,10 +1918,10 @@
         const cx = width * 0.5;
         const cy = height * 0.5;
         const breathe = Math.sin(ts * (0.0014 + currentTightness * 0.0025)) * (2.2 - currentTightness * 1.1);
-        const coreRadius = Math.min(width, height) * 0.255 + breathe;
+        const coreRadius = Math.min(width, height) * 0.252 + breathe;
 
         const halo = ctx.createRadialGradient(cx, cy, coreRadius * 0.35, cx, cy, coreRadius * 2.15);
-        halo.addColorStop(0, `rgba(255, 255, 255, ${0.075 + currentTightness * 0.055})`);
+        halo.addColorStop(0, `rgba(255, 255, 255, ${0.075 + currentTightness * 0.055 + (pulseEnergy - 1) * 0.04})`);
         halo.addColorStop(0.55, "rgba(180, 180, 190, 0.02)");
         halo.addColorStop(1, "rgba(0, 0, 0, 0)");
         ctx.fillStyle = halo;
@@ -1835,10 +1940,9 @@
           const ang = (i / 36) * Math.PI * 2 - Math.PI / 2;
           const isMajor = i % 9 === 0;
           const innerR = dialRadius - (isMajor ? 6 : 3);
-          const outerR = dialRadius;
           ctx.beginPath();
           ctx.moveTo(cx + Math.cos(ang) * innerR, cy + Math.sin(ang) * innerR);
-          ctx.lineTo(cx + Math.cos(ang) * outerR, cy + Math.sin(ang) * outerR);
+          ctx.lineTo(cx + Math.cos(ang) * dialRadius, cy + Math.sin(ang) * dialRadius);
           ctx.strokeStyle = isMajor ? "rgba(255,255,255,0.28)" : "rgba(255,255,255,0.10)";
           ctx.lineWidth = isMajor ? 1.2 : 0.8;
           ctx.stroke();
@@ -1858,32 +1962,12 @@
         }
 
         const ringSpread = 1 - currentTightness * 0.24;
-        drawTiltedRing(
-          cx, cy,
-          coreRadius * 1.34 * ringSpread,
-          coreRadius * 0.42 * ringSpread,
-          -0.36 + rotY * 0.12,
-          0.18 + currentTightness * 0.16,
-          1,
-          false
-        );
-        drawTiltedRing(
-          cx, cy,
-          coreRadius * 1.24 * ringSpread,
-          coreRadius * 0.56 * ringSpread,
-          0.52 - rotY * 0.09,
-          0.14 + currentTightness * 0.14,
-          1,
-          true
-        );
+        drawTiltedRingOnCtx(ctx, cx, cy, coreRadius * 1.34 * ringSpread, coreRadius * 0.42 * ringSpread, -0.36 + rotY * 0.12, 0.18 + currentTightness * 0.16, 1, false);
+        drawTiltedRingOnCtx(ctx, cx, cy, coreRadius * 1.24 * ringSpread, coreRadius * 0.56 * ringSpread, 0.52 - rotY * 0.09, 0.14 + currentTightness * 0.14, 1, true);
 
         const sphereGrad = ctx.createRadialGradient(
-          cx - coreRadius * 0.34,
-          cy - coreRadius * 0.34,
-          coreRadius * 0.08,
-          cx,
-          cy,
-          coreRadius
+          cx - coreRadius * 0.34, cy - coreRadius * 0.34, coreRadius * 0.08,
+          cx, cy, coreRadius
         );
         sphereGrad.addColorStop(0, `rgba(235, 235, 240, ${0.26 + currentTightness * 0.10})`);
         sphereGrad.addColorStop(0.32, "rgba(72, 72, 78, 0.38)");
@@ -1906,23 +1990,37 @@
         const cosX = Math.cos(rotX + currentTightness * 0.32);
         const sinX = Math.sin(rotX + currentTightness * 0.32);
 
-        for (let i = 0; i < points.length; i++) {
-          const p = points[i];
+        // Inner precision lattice
+        for (let i = 0; i < latticePoints.length; i++) {
+          const p = latticePoints[i];
           const x1 = p.x * cosY - p.z * sinY;
           const z1 = p.z * cosY + p.x * sinY;
           const y2 = p.y * cosX - z1 * sinX;
           const z2 = z1 * cosX + p.y * sinX;
-
-          const depth = (z2 + 1.5) / 2.5;
-          const px = cx + x1 * coreRadius * 0.94;
-          const py = cy + y2 * coreRadius * 0.94;
-
           if (z2 > -0.35) {
+            const depth = (z2 + 1.5) / 2.5;
             const dotAlpha = Math.max(0.05, Math.min(0.88, (z2 + 0.35) * 0.65));
             const dotSize = 0.75 + depth * 0.95;
             ctx.beginPath();
-            ctx.arc(px, py, dotSize, 0, Math.PI * 2);
+            ctx.arc(cx + x1 * coreRadius * 0.94, cy + y2 * coreRadius * 0.94, dotSize, 0, Math.PI * 2);
             ctx.fillStyle = `rgba(255, 255, 255, ${dotAlpha})`;
+            ctx.fill();
+          }
+        }
+
+        // Outer quantum corona point-cloud shell
+        for (let i = 0; i < cloudPoints.length; i++) {
+          const p = cloudPoints[i];
+          const x1 = p.x * cosY - p.z * sinY;
+          const z1 = p.z * cosY + p.x * sinY;
+          const y2 = p.y * cosX - z1 * sinX;
+          const z2 = z1 * cosX + p.y * sinX;
+          const limb = Math.pow(Math.max(0, 1 - Math.abs(z2)), 2.2);
+          if (limb > 0.12) {
+            const rShell = coreRadius * (1.03 * p.scatter);
+            ctx.beginPath();
+            ctx.arc(cx + x1 * rShell, cy + y2 * rShell, 0.8 + limb * 0.65, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(255, 255, 255, ${(limb * 0.42).toFixed(3)})`;
             ctx.fill();
           }
         }
@@ -1945,13 +2043,20 @@
         dragStartX = clientX;
         dragStartY = clientY;
         dragStartDD = simulatedDrawdown;
+        pointerDownTime = performance.now();
+        lastMoveTime = pointerDownTime;
+        totalDragDist = 0;
+        instVelY = 0;
         gestureLockedAxis = null;
       }
 
       function handlePointerMove(clientX, clientY, preventDefaultFn) {
         if (!isDragging) return;
+        const now = performance.now();
+        const dt = Math.max(now - lastMoveTime, 7);
         const dx = clientX - dragStartX;
         const dy = clientY - dragStartY;
+        totalDragDist += Math.hypot(dx, dy);
 
         if (!gestureLockedAxis && (Math.abs(dx) > 6 || Math.abs(dy) > 6)) {
           gestureLockedAxis = Math.abs(dx) >= Math.abs(dy) ? "x" : "y";
@@ -1960,19 +2065,33 @@
         if (gestureLockedAxis === "x") {
           if (preventDefaultFn) preventDefaultFn();
           const sensitivity = 30 / Math.max(180, width * 0.62);
-          let nextDD;
-          if (dragStartDD === 0 && dx > 0) {
-            nextDD = dx * sensitivity;
-          } else {
-            nextDD = dragStartDD - dx * sensitivity;
-          }
-          rotY += dx * 0.0008;
+          const deltaFromStart = clientX - dragStartX;
+          let nextDD = dragStartDD === 0 && deltaFromStart > 0
+            ? deltaFromStart * sensitivity
+            : dragStartDD - deltaFromStart * sensitivity;
           setSimulatedDrawdown(nextDD);
+
+          const stepDx = clientX - (lastMoveX ?? clientX);
+          instVelY = (stepDx / dt) * 0.032;
+          rotY += stepDx * 0.006;
         }
+        lastMoveX = clientX;
+        lastMoveTime = now;
       }
 
+      let lastMoveX = 0;
+
       function handlePointerUp() {
+        if (!isDragging) return;
         isDragging = false;
+        const elapsed = performance.now() - pointerDownTime;
+
+        if (elapsed < 240 && totalDragDist < 9) {
+          pulse(1.85);
+        } else if (Math.abs(instVelY) > 0.004) {
+          velY = Math.max(-0.18, Math.min(0.18, instVelY * 1.4));
+          spinDirY = Math.sign(velY) || 1;
+        }
         gestureLockedAxis = null;
       }
 
@@ -1981,12 +2100,14 @@
         container = document.getElementById("orb-container");
         if (!canvas || !container) return;
         ctx = canvas.getContext("2d");
-        points = buildPoints(130);
+        latticePoints = buildFibonacci(130);
+        cloudPoints = buildFibonacci(460);
         bakeOrbLogo();
         resize();
 
         container.addEventListener("mousedown", (e) => {
           if (e.target.closest("button")) return;
+          lastMoveX = e.clientX;
           handlePointerDown(e.clientX, e.clientY);
         });
         window.addEventListener("mousemove", (e) => {
@@ -1997,6 +2118,7 @@
         container.addEventListener("touchstart", (e) => {
           if (e.target.closest("button")) return;
           if (e.touches.length === 1) {
+            lastMoveX = e.touches[0].clientX;
             handlePointerDown(e.touches[0].clientX, e.touches[0].clientY);
           }
         }, { passive: true });
@@ -2021,12 +2143,9 @@
         requestAnimationFrame(frame);
       }
 
-      return { init, resize, bakeOrbLogo };
+      return { init, resize, pulse, bakeOrbLogo };
     })();
 
-    // -------------------------------------------------------------------------
-    // 9. NAVIGATION & INTERACTION WIRING
-    // -------------------------------------------------------------------------
     function switchTab(tabName) {
       activeTab = tabName;
       document.querySelectorAll(".tab-panel").forEach(panel => {
@@ -2048,25 +2167,30 @@
 
     function bindEvents() {
       document.querySelectorAll(".nav-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          switchTab(btn.getAttribute("data-tab"));
-        });
+        btn.addEventListener("click", () => switchTab(btn.getAttribute("data-tab")));
       });
 
-      document.getElementById("btn-header-sync").addEventListener("click", syncFromGithub);
+      document.getElementById("btn-header-sync").addEventListener("click", () => syncFromGithub(false));
+      document.getElementById("btn-header-scan").addEventListener("click", triggerLiveScan);
 
-      document.getElementById("btn-orb-reset").addEventListener("click", () => {
-        setSimulatedDrawdown(0);
+      document.getElementById("btn-orb-reset").addEventListener("click", () => setSimulatedDrawdown(0));
+
+      document.getElementById("btn-toggle-raw-log").addEventListener("click", () => {
+        const drawer = document.getElementById("raw-log-drawer");
+        const label = document.getElementById("raw-log-toggle-label");
+        drawer.classList.toggle("hidden");
+        label.textContent = drawer.classList.contains("hidden") ? "Inspect" : "Hide";
+      });
+
+      document.getElementById("btn-copy-raw-log").addEventListener("click", () => {
+        copyTextToClipboard(appState.raw_stream || DEFAULT_RAW_STREAM);
+        showToast("Copied ntfy.sh stream");
       });
 
       document.getElementById("btn-commit-week-vault").addEventListener("click", () => {
         const totals = computeWeeklyRoutingTotals();
         const nextBal = (Number(appState.dry_powder_usd) || 0) + totals.totalVaultRoute;
-        recordVaultChange(
-          totals.totalVaultRoute,
-          nextBal,
-          `${appState.last_run_week || "Weekly"} Reserve Route`
-        );
+        recordVaultChange(totals.totalVaultRoute, nextBal, `${appState.last_run_week || "Weekly"} Reserve Route`);
         showToast(`Logged +${formatCurrency(totals.totalVaultRoute)} to Vault`);
       });
 
@@ -2136,9 +2260,7 @@
       document.getElementById("vault-drawdown-slider").addEventListener("input", (e) => {
         setSimulatedDrawdown(parseFloat(e.target.value) || 0);
       });
-      document.getElementById("btn-vault-slider-reset").addEventListener("click", () => {
-        setSimulatedDrawdown(0);
-      });
+      document.getElementById("btn-vault-slider-reset").addEventListener("click", () => setSimulatedDrawdown(0));
 
       const clearLogBtn = document.getElementById("btn-clear-log");
       clearLogBtn.addEventListener("click", () => {
@@ -2195,7 +2317,7 @@
         saveToStorage(STORAGE_KEYS.SETTINGS, settings);
       });
 
-      document.getElementById("btn-system-sync").addEventListener("click", syncFromGithub);
+      document.getElementById("btn-system-sync").addEventListener("click", () => syncFromGithub(false));
       document.getElementById("btn-run-scan").addEventListener("click", triggerLiveScan);
 
       document.getElementById("btn-load-current-json").addEventListener("click", () => {
@@ -2228,9 +2350,7 @@
         try {
           const res = await fetch(`https://ntfy.sh/${encodeURIComponent(topic)}`, {
             method: "POST",
-            headers: {
-              "Title": `Value Engine Test (${appState.last_run_week || "W49"})`
-            },
+            headers: { "Title": `Value Engine Test (${appState.last_run_week || "W49"})` },
             body: `Connection verified. Dry Powder Reserve: ${formatCurrency(appState.dry_powder_usd)}.`
           });
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -2296,15 +2416,12 @@
       });
     }
 
-    // -------------------------------------------------------------------------
-    // 10. INITIALIZATION ON WINDOW LOAD
-    // -------------------------------------------------------------------------
     window.onload = function () {
       bindEvents();
       renderAll();
       OrbEngine.init();
       if (settings.pat) {
-        syncFromGithub();
+        syncFromGithub(true);
       }
     };
   </script>
